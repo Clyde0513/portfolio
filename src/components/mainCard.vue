@@ -197,7 +197,7 @@ onMounted(() => {
           <h3>Clyde Villacrusis</h3>
           <p>UCLA 3rd Year Computer Science student, in addition to majoring in Linguistics and CS</p>
           <div class="status-badge">
-            <span>{{ getRandomEmoji() }} Currently: Developing my Client's Website</span>
+            <span>{{ getRandomEmoji() }} Currently: Developing Web App that uses OCR in my UCLA Health Internship</span>
           </div>
           <div class="button-container">
             <router-link to="/projects" class="tech-button">Projects</router-link>
@@ -248,9 +248,16 @@ onMounted(() => {
             <br />
             <br />
             <b>I am currently interning at UCLA Health to develop an AI application that translates unorganized
-              blood pressure data into a cleaned and organized format. Currently, the tools I am using are OCR tools,
-              smart on Fire, and ChatGPT enterprise models. When the AI application is complete, I hope to see a growth
+              blood pressure data into a cleaned and organized format. Currently, the tools I am using are HandwrittenOCR tools,
+              next.JS, and ChatGPT enterprise models. When the AI application is complete, I hope to see a growth
               in the number of patients that are able to get their blood pressure data organized and cleaned.</b>
+            <br />
+            <br />
+            <b>I am also co-developing 2 other projects in Pilipinos In Engineering and Sciences, one of which
+            is an interactive Tagalog learning app, "Liwanag", that helps users learn Tagalog through 
+            character-driven storytelling with educational content. This app is being developed in React-Native and TypeScript.
+            The other project is a website that is being developed to revamp an old PIES website with meaningful UI and UX design that fits the club's aesthethic and mobile friendly as well. 
+            This website is being developed in TypeScript and Next.JS. </b>
             <br />
             <br />
             At the moment, I am a part of KAWAN (Filipino-Catholic Club) as an Associate Executive Director and PIES (Pilipino in Engineering and Sciences) here at UCLA. Being a part of these clubs have helped me come out
