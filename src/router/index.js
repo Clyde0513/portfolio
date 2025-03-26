@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import mainCard from '../components/mainCard.vue';
 import projectCard from '../components/projectCard.vue';
 import research from '../components/research.vue';
+import InternshipCard from '../components/InternshipCard.vue';
 
 const routes = [
   { path: '/', name: 'Clyde\'s website', component: mainCard, meta: {title: 'Clyde\'s website'} },
@@ -16,6 +17,11 @@ const routes = [
     path: '/checkers',
     name: 'checkers',
     component: () => import('../components/checkersPage.vue')
+  },
+  {
+    path: '/internships',
+    name: 'Internships',
+    component: InternshipCard
   }
 ];
 

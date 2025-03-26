@@ -42,7 +42,7 @@
 <script>
 import reyna from '../assets/reyna.png'
 import minecraft from '../assets/mc-removebg-preview.png'
-import queenOfTears from '../assets/queenoftears.png'
+// import queenOfTears from '../assets/queenoftears.png'
 import loveNextDoor from '../assets/lovenextdoor.png'
 import simbanggabi from '../assets/2ndsimbanggabi.png'
 import spcn from '../assets/SPCN.png'
@@ -65,7 +65,7 @@ export default {
                     title: 'K-Dramas',
                     description: 'I\'m an avid K-drama viewer! Some of my favorites include fantasies and romantic comedies.',
                     images: [
-                        { src: queenOfTears, alt: 'K-Drama 1' },
+                        // { src: queenOfTears, alt: 'K-Drama 1' },
                         { src: loveNextDoor, alt: 'K-Drama 2' }
                     ]
                 },

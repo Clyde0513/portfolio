@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 // import { config } from '../utils/envUtility';
-
+// import Spline from '@splinetool/vue-spline/next';
 const error = ref(null);
 
 const getApiUrl = () => {
@@ -190,6 +190,11 @@ onMounted(() => {
         {{ isDarkMode ? '☀️' : '🌙' }}
       </div>
     </div>
+
+    <!-- <div class="spline-container">
+      <Spline scene="https://prod.spline.design/pocnpPVbUjkc7D-P/scene.splinecode" />
+    </div> -->
+
     <div class="main-container">
       <div class="container-one">
         <div class="profile">
@@ -198,6 +203,9 @@ onMounted(() => {
           <p>UCLA 3rd Year Computer Science student, in addition to majoring in Linguistics and CS</p>
           <div class="status-badge">
             <span>{{ getRandomEmoji() }} Currently: Developing Web App that uses OCR in my UCLA Health Internship</span>
+          </div>
+          <div class="button-container">
+            <router-link to="/internships" class="tech-button">Internships</router-link>
           </div>
           <div class="button-container">
             <router-link to="/projects" class="tech-button">Projects</router-link>
@@ -253,13 +261,13 @@ onMounted(() => {
               in the number of patients that are able to get their blood pressure data organized and cleaned.</b>
             <br />
             <br />
-            <b>I am also co-developing 2 other projects in Pilipinos In Engineering and Sciences, one of which
+            <!-- <b>I am also co-developing 2 other projects in Pilipinos In Engineering and Sciences, one of which
             is an interactive Tagalog learning app, "Liwanag", that helps users learn Tagalog through 
             character-driven storytelling with educational content. This app is being developed in React-Native and TypeScript.
             The other project is a website that is being developed to revamp an old PIES website with meaningful UI and UX design that fits the club's aesthethic and mobile friendly as well. 
-            This website is being developed in TypeScript and Next.JS. </b>
-            <br />
-            <br />
+            This website is being developed in TypeScript and Next.JS. </b> -->
+            <!-- <br />
+            <br /> -->
             At the moment, I am a part of KAWAN (Filipino-Catholic Club) as an Associate Executive Director and PIES (Pilipino in Engineering and Sciences) here at UCLA. Being a part of these clubs have helped me come out
             of my shell and socialize/network with other like-minded and diverse peers. They've helped me grow as a person and are very welcoming in new and old peers!
           </p>
@@ -725,12 +733,26 @@ img {
   z-index: 1000;
 }
 
+.spline-container {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30vw; 
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none; /* Allows clicking through the spline if needed */
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media only screen and (max-width: 950px) {
+  .spline-container {
+    display: none; /* Hide on mobile or adjust as needed */
+  }
   .main-container {
     width: 95%;
   }

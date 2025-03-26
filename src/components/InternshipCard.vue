@@ -1,0 +1,645 @@
+<template>
+    <div class="page-container" :class="theme">
+        <canvas class="particles"></canvas>
+        <div class="theme-toggle" @click="toggleTheme">
+            {{ theme === 'dark' ? '☀️' : '🌙' }}
+        </div>
+        <div class="back-button" @click="$router.push('/')">← Go Back</div>
+        <div class="progress-bar" :style="{ width: scrollProgress + '%' }"></div>
+        <div class="main-container">
+            <div class="internship-card" 
+                 v-for="(internship, index) in internships" 
+                 v-bind:key="index"
+                 :style="{ animationDelay: index * 0.2 + 's' }"
+                 @click="toggleInternship(index)">
+                <div class="card-content">  
+                    <h2 class="dropdown-title">
+                        {{ internship.company }}
+                        <span class="position-title">{{ internship.position }}</span>
+                        <span class="date-badge">{{ internship.period }}</span>
+                    </h2>
+                    
+                    <transition
+                        name="slide-fade"
+                        @enter="startTransition"
+                        @leave="endTransition"
+                    >
+                        <div v-show="activeIndex === index" 
+                             :class="['dropdown-content', { 'visible': activeIndex === index }]"
+                             @click.stop>
+                            <div class="internship-details">
+                                <img v-if="internship.logo" :src="internship.logo" alt="Company Logo" class="company-logo">
+                                <div class="description">
+                                    <div v-for="(point, pointIndex) in internship.description" 
+                                         :key="pointIndex" 
+                                         class="description-card"
+                                         :style="{ animationDelay: `${0.2 + (pointIndex * 0.1)}s` }">
+                                        <div class="description-icon">
+                                            <span v-if="pointIndex === 0">🚀</span>
+                                            <span v-else-if="pointIndex === 1">💻</span>
+                                            <span v-else-if="pointIndex === 2">🔍</span>
+                                            <span v-else-if="pointIndex === 3">👥</span>
+                                            <span v-else>📝</span>
+                                        </div>
+                                        <p class="description-text">{{ point }}</p>
+                                    </div>
+                                </div>
+                                <div class="tech-stack" v-if="internship.technologies && internship.technologies.length">
+                                    <h3>Technologies Used:</h3>
+                                    <div class="tech-tags">
+                                        <span v-for="(tech, techIndex) in internship.technologies" 
+                                              :key="techIndex" 
+                                              class="tech-tag">
+                                            {{ tech }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="gallery" v-if="internship.images && internship.images.length">
+                                    <img v-for="(image, imgIndex) in internship.images" 
+                                         :key="imgIndex" 
+                                         :src="image" 
+                                         :class="['gallery-image', `internship-${imgIndex}-image`]" 
+                                         alt="Internship work sample">
+                                </div>
+                            </div>
+                        </div>
+                    </transition>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import UCLALogo from '@/assets/UCLA-HealthSystem-Logo-RGB.png';
+import PIESLogo from '@/assets/pies.png';
+import PIESLogo1 from '@/assets/pies1.png';
+import UCLAHealth from '@/assets/UCLA_Health.png';
+import UCLAHealth1 from '@/assets/UCLA_Health1.png';
+import UCLAHealth2 from '@/assets/UCLA_Health2.png';
+
+
+export default {
+    data() {
+        return {
+            theme: 'dark',
+            internships: [
+                {
+                    company: "UCLA Health",
+                    position: "Software Development Intern",
+                    period: "July 2024 - Present",
+                    logo: UCLALogo, 
+                    description: [
+                        "Developing an AI application that translates unorganized blood pressure data into a cleaned and organized format",
+                        "Utilizing HandwrittenOCR tools, Next.js, and ChatGPT enterprise models",
+                        "Focused on improving data processing efficiency for healthcare providers",
+                        "Collaborating with a team of 4 developers and 2 doctors",
+                        "Currently in the development phase of the project"
+                    ],
+                    technologies: ["Next.js", "OCR", "Typescript", "Python"],
+                    images: [UCLAHealth, UCLAHealth1, UCLAHealth2]
+                },
+                {
+                    company: "Pilipinos In Engineering and Sciences",
+                    position: "Projects Co-Developer",
+                    period: "June 2025 - Present",
+                    logo: PIESLogo,
+                    description: [
+                        "Co-developing 'Liwanag', an interactive Tagalog learning app using character-driven storytelling",
+                        "Building the application with React Native and TypeScript",
+                        "Revamping the PIES website with improved UI/UX design in TypeScript and Next.js",
+                        "Collaborating with a team of 3 frontend developers, 4 backend developers, and other interns",
+                        "Currently in the development phase of the project"
+                    ],
+                    technologies: ["React Native", "TypeScript", "Next.js"],
+                    images: [PIESLogo1]
+                }
+              
+            ],
+            activeIndex: null,
+            scrollProgress: 0
+        }
+    },
+    mounted() {
+        this.initParticles();
+        window.addEventListener('scroll', this.updateScrollProgress);
+        this.theme = localStorage.getItem('theme') || 'dark';
+    },
+    beforeUnmount() {
+        window.removeEventListener('scroll', this.updateScrollProgress);
+    },
+    methods: {
+        toggleInternship(index) {
+            this.activeIndex = this.activeIndex === index ? null : index;
+        },
+        startTransition(el) {
+            const height = el.scrollHeight;
+            el.style.height = '0';
+            el.offsetHeight; // force reflow
+            el.style.height = height + 'px';
+        },
+        endTransition(el) {
+            el.style.height = el.scrollHeight + 'px';
+            el.offsetHeight; // force reflow
+            el.style.height = '0';
+        },
+        initParticles() {
+            const canvas = document.querySelector('.particles');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            
+            const resizeCanvas = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 3 - 1.5;
+                    this.speedY = Math.random() * 3 - 1.5;
+                    this.opacity = Math.random() * 0.5 + 0.3;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(52, 152, 219, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            const createParticles = () => {
+                for (let i = 0; i < 50; i++) {
+                    particles.push(new Particle());
+                }
+            };
+
+            const animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                requestAnimationFrame(animate);
+            };
+
+            createParticles();
+            animate();
+        },
+        updateScrollProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            this.scrollProgress = (scrollTop / docHeight) * 100;
+        },
+        toggleTheme() {
+            this.theme = this.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', this.theme);
+        }
+    }
+}
+</script>
+
+<style scoped>
+.page-container {
+    min-height: 100vh;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.page-container.dark {
+    background-color: #163f4b;
+    color: white;
+}
+
+.page-container.light {
+    background-color: #e0e8f1;
+    color: #333;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.main-container {
+    max-width: 900px;
+    margin: 80px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.internship-card {
+    background-color: rgba(119, 163, 187, 0.9);
+    border-radius: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.internship-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.dropdown-title {
+    font-size: 1.5rem;
+    color: #0f4f79;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.position-title {
+    font-size: 1rem;
+    color: #0365c7;
+    font-weight: bolder;
+    margin-left: 8px;
+}
+
+.date-badge {
+    margin-left: auto;
+    background: rgba(41, 128, 185, 0.2);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #2c3e50;
+}
+
+.dropdown-title:hover {
+    color: #2980b9;
+    transform: translateX(10px);
+}
+
+.dropdown-content {
+    overflow: hidden;
+    transition: height 0.3s ease-out;
+    height: 0;
+    background-color: rgba(92, 170, 198, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 0.5rem;
+}
+
+.dropdown-content.visible {
+    height: auto;
+    padding: 1.5rem;
+}
+
+.internship-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.company-logo {
+    max-width: 300px;
+    max-height: 80px;
+    object-fit: contain;
+    align-self: center;
+    margin-bottom: 1rem;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.description-card {
+    display: flex;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.5s ease forwards;
+    border-left: 4px solid #3498db;
+}
+
+.description-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.description-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.description-text {
+    color: #03181d;
+    line-height: 1.6;
+    font-size: 1rem;
+    margin: 0;
+    flex: 1;
+}
+
+/* Dark and Light mode specific styles for descriptions */
+.light .description-card {
+    background: rgba(41, 128, 185, 0.1);
+    border-left: 4px solid #2980b9;
+}
+
+.light .description-text {
+    color: #333;
+}
+
+.light .description-card:hover {
+    background: rgba(41, 128, 185, 0.2);
+}
+
+.description-point {
+    display: none;
+}
+
+/* Responsive styles for description cards */
+@media (max-width: 768px) {
+    .description-card {
+        padding: 0.8rem;
+    }
+    
+    .description-icon {
+        font-size: 1.3rem;
+        margin-right: 0.8rem;
+    }
+}
+
+.tech-stack {
+    margin-top: 1rem;
+}
+
+.tech-stack h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #0f4f79;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tech-tag {
+    background: rgba(41, 128, 185, 0.2);
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    color: #0f4f79;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.gallery-image {
+    width: 75%;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+    display: block;
+    margin: 0 auto; /* Centers the image horizontally */
+}
+
+/* Custom styling for UCLA Health internship images */
+/* .internship-0-image {
+    max-width: 85%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(52, 152, 219, 0.5);
+}
+
+/* First image in UCLA Health - potentially the logo */
+/* .internship-0-image:first-child {
+    max-width: 300px;
+    max-height: 120px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
+    border: none;
+} */
+
+/* Custom styling for PIES internship images */
+/* .internship-1-image {
+    max-width: 70%;
+    border-radius: 30px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    border: 3px solid rgba(41, 128, 185, 0.3);
+} */
+
+/* First image in PIES - potentially the logo */
+/* .internship-1-image:first-child {
+    max-width: 250px;
+    max-height: 100px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    border: none;
+    box-shadow: none;
+} */ 
+
+/* Hover effects for each internship */
+.internship-0-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.internship-1-image:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive adjustments for gallery images */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .internship-0-image,
+    .internship-1-image {
+        max-width: 100%;
+    }
+}
+
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 0.75rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    color: rgb(146, 169, 203);
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background-color: #2980b9;
+    z-index: 101;
+    transition: width 0.25s ease;
+}
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+    transition: all 0.5s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+    height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* Dark and Light mode specific styles */
+.light .internship-card {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.light .dropdown-title {
+    color: #2980b9;
+}
+
+.light .dropdown-content {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.light .description-point {
+    color: #333;
+}
+
+.light .tech-tag {
+    background: rgba(41, 128, 185, 0.1);
+    color: #2980b9;
+}
+
+.light .back-button {
+    color: #2980b9;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        padding: 1rem;
+        margin-top: 100px;
+    }
+    
+    .dropdown-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .date-badge {
+        margin-left: 0;
+    }
+    
+    .tech-tags {
+        justify-content: center;
+    }
+}
+</style>
