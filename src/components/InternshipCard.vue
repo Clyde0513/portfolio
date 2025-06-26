@@ -54,6 +54,12 @@
                                         </span>
                                     </div>
                                 </div>
+                                <div class="project-link" v-if="internship.projectLink">
+                                    <h3>Project Link:</h3>
+                                    <a :href="internship.projectLink" target="_blank" rel="noopener noreferrer" class="link-button">
+                                        🔗 View Live Project
+                                    </a>
+                                </div>
                                 <div class="gallery" v-if="internship.images && internship.images.length">
                                     <img v-for="(image, imgIndex) in internship.images" 
                                          :key="imgIndex" 
@@ -77,7 +83,20 @@ import PIESLogo1 from '@/assets/pies1.png';
 import UCLAHealth from '@/assets/UCLA_Health.png';
 import UCLAHealth1 from '@/assets/UCLA_Health1.png';
 import UCLAHealth2 from '@/assets/UCLA_Health2.png';
-
+import AIA from '@/assets/aia-removebg-preview.png';
+import aia_intro from '@/assets/aia_intro.png';
+import aia_main from '@/assets/aia_main.png';
+import aia_main1 from '@/assets/aia_main1.png';
+import aia_middle from '@/assets/aia_middle.png';
+import aia_login from '@/assets/aia_login.png';
+import qcsaLogo from '@/assets/qcsa_logo-removebg-preview.png';
+import fetch from '@/assets/fetch.png';
+import original_protein from '@/assets/original_protein.png';
+import preprocessing from '@/assets/preprocessing.png';
+import CNN from '@/assets/CNN.png';
+import quantumLayer from '@/assets/QuantumLayer.png';
+import qcsa_qdw from '@/assets/qcsa-qdw.png';
+import sponsors from '@/assets/sponsors.png';
 
 export default {
     data() {
@@ -87,32 +106,75 @@ export default {
                 {
                     company: "UCLA Health",
                     position: "Software Development Intern",
-                    period: "July 2024 - Present",
+                    period: "Sept 2024 - May 2025",
                     logo: UCLALogo, 
                     description: [
-                        "Developing an AI application that translates unorganized blood pressure data into a cleaned and organized format",
-                        "Utilizing HandwrittenOCR tools, Next.js, and ChatGPT enterprise models",
+                        "Developed AI application that translates unorganized blood pressure data into a cleaned and organized format",
+                        "Utilized HandwrittenOCR tools, Next.js, and ChatGPT enterprise models",
                         "Focused on improving data processing efficiency for healthcare providers",
-                        "Collaborating with a team of 4 developers and 2 doctors",
-                        "Currently in the development phase of the project"
+                        "Collaborated with a team of 4 developers and 2 doctors",
+                        "Presented the application to healthcare executives in May 2025, received positive feedback",
                     ],
                     technologies: ["Next.js", "OCR", "Typescript", "Python"],
-                    images: [UCLAHealth, UCLAHealth1, UCLAHealth2]
+                    images: [UCLAHealth, UCLAHealth1, UCLAHealth2],
+                    projectLink: "https://blood-pressure-ocr.vercel.app"
                 },
                 {
                     company: "Pilipinos In Engineering and Sciences",
                     position: "Projects Co-Developer",
-                    period: "June 2025 - Present",
+                    period: "Jan 2025 - May 2025",
                     logo: PIESLogo,
                     description: [
-                        "Co-developing 'Liwanag', an interactive Tagalog learning app using character-driven storytelling",
-                        "Building the application with React Native and TypeScript",
-                        "Revamping the PIES website with improved UI/UX design in TypeScript and Next.js",
-                        "Collaborating with a team of 3 frontend developers, 4 backend developers, and other interns",
-                        "Currently in the development phase of the project"
+                        "Co-developed 'Liwanag', an interactive Tagalog learning app using character-driven storytelling",
+                        "Built the application with React Native and TypeScript",
+                        "Revamped the PIES website with improved UI/UX design in TypeScript and Next.js",
+                        "Collaborated with a team of 3 frontend developers, 4 backend developers, and other interns",
+                        "The Project is currently in the development phase and will be continued in July 2025"
                     ],
                     technologies: ["React Native", "TypeScript", "Next.js"],
                     images: [PIESLogo1]
+                },
+                {
+                    company: "The American Institute of Architects (AIA)",
+                    position: "Project Lead Software Development",
+                    period: "Jun 2025 - Present",
+                    logo: AIA, 
+                    description: [
+                        "Led as project lead for a 9+ person team, driving development of a Next.js-based architect discovery platform (Palisades Architects Connection)",
+                        "Implemented CI/CD workflows on Vercel and git, collaborating directly with AIA developers and designers to align feature requirements and target a summer 2025 deployment",
+                        "Facilitated cross-functional communication—setting milestones, coordinating frontend/backend efforts, and ensuring the site is on track for deployment"
+                    ],
+                    technologies: ["Next.js", "Vercel", "Git", "CI/CD"],
+                    images: [aia_intro, aia_middle,aia_main, aia_main1,  aia_login],
+                    projectLink: "https://architectconnect.vercel.app//"
+                },
+                {
+                    company: "Quantum Computing Student Association, UCLA",
+                    position: "Web Developer",
+                    period: "Jun 2025 - Present",
+                    logo: qcsaLogo, 
+                    description: [
+                        "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
+                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launching Fall 2025",
+                        "Currently implementing and designing the website's user interface, focusing on responsive design and accessibility",
+                    ],
+                    technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
+                    images: [qcsa_qdw, sponsors], 
+                },
+                {
+                    company: "Fetch.ai",
+                    position: "Student Researcher",
+                    period: "May 2025 - Present",
+                    logo: fetch, // Add Fetch.ai logo if available
+                    description: [
+                        "Preprocessed and validated 230+ protein-ligand complexes from PDBBind database, implementing 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel",
+                        "Engineered feature extraction workflow using OpenBabel, jupyter notebooks, and RDkit to encode atomic properties including hybridization states, partial charges, and Van der Waals radii into sparse 3D matrices with Gaussian blur preprocessing",
+                        "Building classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting RMSE and correlation metrics for model evaluation",
+                        "Currently implementing a hybrid quantum-classical CNN approach to try to reduce model complexity by 20% while maintaining prediction accuracy, replacing classical convolutional layers with quantum circuits using FRQI encoding",
+                        "Collaborating with 5-member development team to replicate and extend Nature Scientific Reports methodology for drug discovery applications beyond original dataset scope"
+                    ],
+                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "CNN", "Quantum Computing", "Chimera"],
+                    images: [original_protein, preprocessing, CNN, quantumLayer] // Add project images if available
                 }
               
             ],
@@ -445,6 +507,53 @@ export default {
     border-radius: 30px;
     font-size: 0.8rem;
     color: #0f4f79;
+}
+
+.project-link {
+    margin-top: 1rem;
+}
+
+.project-link h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #0f4f79;
+}
+
+.link-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.link-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    background: linear-gradient(135deg, #2980b9, #1f5582);
+}
+
+.link-button:active {
+    transform: translateY(0);
+}
+
+/* Light mode styles for project link */
+.light .project-link h3 {
+    color: #2980b9;
+}
+
+.light .link-button {
+    background: linear-gradient(135deg, #2980b9, #1f5582);
+}
+
+.light .link-button:hover {
+    background: linear-gradient(135deg, #1f5582, #174c73);
 }
 
 .gallery {

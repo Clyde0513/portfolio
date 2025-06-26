@@ -200,9 +200,9 @@ onMounted(() => {
         <div class="profile">
           <img src="../assets/me.png" alt="my photo">
           <h3>Clyde Villacrusis</h3>
-          <p>UCLA 3rd Year Computer Science student, in addition to majoring in Linguistics and CS</p>
+          <p>UCLA 4th Year Computer Science student, in addition to majoring in Linguistics and CS</p>
           <div class="status-badge">
-            <span>{{ getRandomEmoji() }} Currently: Developing Web App that uses OCR in my UCLA Health Internship</span>
+            <span>{{ getRandomEmoji() }} Currently: Researching How to Predict Binding Affinities Using Hybrid QNNs / CNNs</span>
           </div>
           <div class="button-container">
             <router-link to="/internships" class="tech-button">Internships</router-link>
@@ -250,15 +250,12 @@ onMounted(() => {
       <div class="container-two">
         <div class='about-me'>
           <h1 class='about-me-1'>About me</h1>
-          <p>Hello! My name is Clyde Villacrusis and I am majoring in Computer Science and majoring in Linguistics & CS at UCLA as a 3rd year. 
+          <p>Hello! My name is Clyde Villacrusis and I am majoring in Computer Science and majoring in Linguistics & CS at UCLA as a 4th year. 
             When given the opportunity, I tend to code stuff such as making my own personal website, e.g. to showcase 
             many of my projects that I have done in the past.😊😊
             <br />
             <br />
-            <b>I am currently interning at UCLA Health to develop an AI application that translates unorganized
-              blood pressure data into a cleaned and organized format. Currently, the tools I am using are HandwrittenOCR tools,
-              next.JS, and ChatGPT enterprise models. When the AI application is complete, I hope to see a growth
-              in the number of patients that are able to get their blood pressure data organized and cleaned.</b>
+            <b>Recently, I did an internship at UCLA Health, where me and a group of people developed a AI blood pressure health application, utilizing the foundational GPT models and HandWrittenOCR API to improve UCLA Health’s blood pressure data infrastructure. In the end, we presented towards the healthcare executives in May 2025 and they were glad with our product! We will work on this project again in the fall so stay tuned to that!.</b>
             <br />
             <br />
             <!-- <b>I am also co-developing 2 other projects in Pilipinos In Engineering and Sciences, one of which
@@ -268,8 +265,12 @@ onMounted(() => {
             This website is being developed in TypeScript and Next.JS. </b> -->
             <!-- <br />
             <br /> -->
-            At the moment, I am a part of KAWAN (Filipino-Catholic Club) as an Associate Executive Director and PIES (Pilipino in Engineering and Sciences) here at UCLA. Being a part of these clubs have helped me come out
+            At the moment, I am a part of KAWAN (Filipino-Catholic Club) as a co-Executive Director and PIES (Pilipino in Engineering and Sciences) here at UCLA. Being a part of these clubs have helped me come out
             of my shell and socialize/network with other like-minded and diverse peers. They've helped me grow as a person and are very welcoming in new and old peers!
+            <br />
+            <br />
+            I am also a part of Quantum Computing Student Association Development Team, where I am a helping develop the main QCSA website, with the frontend in next.js and backend in supabase, which is a website that helps students find resources and events that are related to Quantum
+            Computing workshops and educational content. Stay tuned to that as well!
           </p>
         </div>
         <div class="achievements">
