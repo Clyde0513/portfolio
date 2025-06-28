@@ -219,6 +219,9 @@ onMounted(() => {
           <div class="button-container">
             <router-link to="/checkers" class="tech-button">Play Checkers vs AI</router-link>
           </div>
+          <div class="button-container">
+            <router-link to="/classes" class="tech-button">Thoughts on my Relevant Classes</router-link>
+          </div>
         </div>
         <div class="social-links">
           <div class="link">
