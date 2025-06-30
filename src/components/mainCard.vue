@@ -43,13 +43,13 @@ const achievements = ref({
   caffeineCups: 0
 });
 
-const skills = [
-  { name: 'Python', level: 90 },
-  { name: 'JavaScript', level: 85 },
-  { name: 'Vue.js', level: 85 },
-  { name: 'C++', level: 50 },
-  { name: 'Java', level: 50 }
-];
+// const skills = [
+//   { name: 'Python', level: 90 },
+//   { name: 'JavaScript', level: 85 },
+//   { name: 'Vue.js', level: 85 },
+//   { name: 'C++', level: 50 },
+//   { name: 'Java', level: 50 }
+// ];
 
 const formattedDate = computed(() => {
     const today = new Date();
@@ -276,7 +276,7 @@ onMounted(() => {
             This Next.js-based architect discovery platform facilitates connections between clients and architectural professionals. In this role, I coordinate cross-functional communication, set development milestones, and implement CI/CD workflows on Vercel and Git.
           </p>
         </div>
-        <div class="achievements">
+        <!-- <div class="achievements">
           <div class="achievement-item">
             <h3>{{ achievements.projects }}</h3>
             <p>Projects</p>
@@ -300,9 +300,9 @@ onMounted(() => {
               <div class="progress" :style="{ width: `${skill.level}%` }"></div>
             </div>
           </div>
-        </div>
+        </div> -->
         <div class="techonology-section">
-          <h1>Technical Skills & Technologies</h1>
+          <h1>Technologies</h1>
           <div class="logos">
             <img src="../assets/c++.png" alt="C++ Language Logo">
             <img src="../assets/C.png" alt="C Language Logo">
