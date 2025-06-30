@@ -34,10 +34,9 @@ const downloadResume = async () => {
 };
 
 const getRandomEmoji = () => {
-  const emojis = ['👨‍💻', '🚀', '💡', '⚡', '✨'];
+  const emojis = ['🔬', '💻', '📚', '🌟', '🚀'];
   return emojis[Math.floor(Math.random() * emojis.length)];
 };
-
 const achievements = ref({
   projects: 0,
   codeLines: 0,
@@ -200,9 +199,9 @@ onMounted(() => {
         <div class="profile">
           <img src="../assets/me.png" alt="my photo">
           <h3>Clyde Villacrusis</h3>
-          <p>UCLA 4th Year Computer Science student, in addition to majoring in Linguistics and CS</p>
+          <p>Computer Science & Linguistics (Double Major) Student | UCLA Class of 2026</p>
           <div class="status-badge">
-            <span>{{ getRandomEmoji() }} Currently: Researching How to Predict Binding Affinities Using Hybrid QNNs / CNNs</span>
+            <span>{{getRandomEmoji()}} Current Research: Predicting Binding Affinities Using Hybrid Quantum Neural Networks & CNNs</span>
           </div>
           <div class="button-container">
             <router-link to="/internships" class="tech-button">Internships</router-link>
@@ -217,10 +216,10 @@ onMounted(() => {
             <router-link to="/interests" class="tech-button">Personal Interests</router-link>
           </div>
           <div class="button-container">
-            <router-link to="/checkers" class="tech-button">Play Checkers vs AI</router-link>
+            <router-link to="/checkers" class="tech-button">AI Checkers Demo (basic lmao)</router-link>
           </div>
           <div class="button-container">
-            <router-link to="/classes" class="tech-button">Thoughts on my Relevant Classes</router-link>
+            <router-link to="/classes" class="tech-button">Relevant Coursework</router-link>
           </div>
         </div>
         <div class="social-links">
@@ -239,7 +238,7 @@ onMounted(() => {
           <div class="link">
             <a href=" https://www.linkedin.com/in/clydevillacrusis/">
               <img src="../assets/linkedln.png" alt="">
-              <h2>Linkedln</h2>
+              <h2>LinkedIn</h2>
             </a>
           </div>
           <div class="link">
@@ -252,10 +251,9 @@ onMounted(() => {
       </div>
       <div class="container-two">
         <div class='about-me'>
-          <h1 class='about-me-1'>About me</h1>
-          <p>Hello! My name is Clyde Villacrusis and I am majoring in Computer Science and majoring in Linguistics & CS at UCLA as a 4th year. 
-            When given the opportunity, I tend to code stuff such as making my own personal website, e.g. to showcase 
-            many of my projects that I have done in the past.😊😊
+          <h1 class='about-me-1'>About Me!!!</h1>
+          <p>Hello! I am Clyde Villacrusis, a Computer Science and Linguistics student at UCLA, graduating in Spring 2026. My passion lies in developing innovative technological solutions and making full-stack applications,
+            using Next.js and Typescript, and also using data science tools such as PyTorch, scikit-learn, numpy, and Pandas to create data-driven applications. So, I really am interested in the combination of smart technologies using AI, web-development, and data science to create impactful solutions that enhance user experiences and drive efficiency.
             <br />
             <br />
             <b>Recently, I did an internship at UCLA Health, where me and a group of people developed a AI blood pressure health application, utilizing the foundational GPT models and HandWrittenOCR API to improve UCLA Health’s blood pressure data infrastructure. In the end, we presented towards the healthcare executives in May 2025 and they were glad with our product! We will work on this project again in the fall so stay tuned to that!.</b>
@@ -268,12 +266,10 @@ onMounted(() => {
             This website is being developed in TypeScript and Next.JS. </b> -->
             <!-- <br />
             <br /> -->
-            At the moment, I am a part of KAWAN (Filipino-Catholic Club) as a co-Executive Director and PIES (Pilipino in Engineering and Sciences) here at UCLA. Being a part of these clubs have helped me come out
-            of my shell and socialize/network with other like-minded and diverse peers. They've helped me grow as a person and are very welcoming in new and old peers!
+            Currently, I serve as Co-Executive Director of KAWAN (Filipino-Catholic Club) and am an active member of PIES (Pilipinos in Engineering and Sciences) at UCLA. These activities have strengthened my project management, communication, and team collaboration skills while allowing me to mentor peers and contribute to diverse campus communities.
             <br />
             <br />
-            I am also a part of Quantum Computing Student Association Development Team, where I am a helping develop the main QCSA website, with the frontend in next.js and backend in supabase, which is a website that helps students find resources and events that are related to Quantum
-            Computing workshops and educational content. Stay tuned to that as well!
+            I am also apart of a web-development team of the Quantum Computing Student Association, where I contribute to developing the main QCSA website using Next.js frontend and Supabase backend. This platform will serve as a resource hub for students seeking quantum computing workshops, educational content, and networking opportunities.
           </p>
         </div>
         <div class="achievements">
@@ -302,7 +298,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="techonology-section">
-          <h1>Technologies studied</h1>
+          <h1>Technical Skills & Technologies</h1>
           <div class="logos">
             <img src="../assets/c++.png" alt="C++ Language Logo">
             <img src="../assets/C.png" alt="C Language Logo">
