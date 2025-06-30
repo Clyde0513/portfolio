@@ -270,6 +270,10 @@ onMounted(() => {
             <br />
             <br />
             I am also apart of a web-development team of the Quantum Computing Student Association, where I contribute to developing the main QCSA website using Next.js frontend and Supabase backend. This platform will serve as a resource hub for students seeking quantum computing workshops, educational content, and networking opportunities.
+            <br />
+            <br />
+            Additionally, I currently serve as Project Lead Software Development for The American Institute of Architects (AIA), where I lead a 9+ person development team in creating the Palisades Architects Connection platform. 
+            This Next.js-based architect discovery platform facilitates connections between clients and architectural professionals. In this role, I coordinate cross-functional communication, set development milestones, and implement CI/CD workflows on Vercel and Git.
           </p>
         </div>
         <div class="achievements">
@@ -322,6 +326,8 @@ onMounted(() => {
     </div>
   </div>
 </template>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 <style scoped>
 .wrapper {
@@ -414,12 +420,17 @@ img {
   font-size: 2.1rem;
   color: #2c3e50;
   margin-bottom: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .profile p {
   color: #09328f;
   line-height: 1.6;
   font-size: 1.2rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
 }
 
 .status-badge {
@@ -464,7 +475,28 @@ img {
 .about-me-1 {
   text-align: center;
   padding: 10px;
-  font-family: 'sans-serif';
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.about-me-1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  border-radius: 2px;
 }
 
 .about-me h2 {
@@ -476,11 +508,14 @@ img {
 
 .container-two p {
   color: rgb(38, 26, 26);
-  line-height: 1.6;
+  line-height: 1.7;
   font-size: 1.1rem;
   text-align: justify;
   padding: 0 1rem;
-  font-family: sans-serif;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  text-rendering: optimizeLegibility;
 }
 
 .about-me-1 p:hover {
@@ -509,6 +544,16 @@ img {
 .logos img:hover {
   transform: scale(1.2);
   filter: drop-shadow(0 0 10px rgba(52, 152, 219, 0.8));
+}
+
+.techonology-section h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
 }
 
 .tech-tooltip {
