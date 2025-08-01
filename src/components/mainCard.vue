@@ -229,12 +229,12 @@ onMounted(() => {
               <h2>GitHub</h2>
             </a>
           </div>
-          <div class="link">
+          <!-- <div class="link">
             <a href="https://www.instagram.com/sagec1313/">
               <img src="../assets/ig.png" alt="">
               <h2>Instagram</h2>
             </a>
-          </div>
+          </div> -->
           <div class="link">
             <a href=" https://www.linkedin.com/in/clydevillacrusis/">
               <img src="../assets/linkedln.png" alt="">
