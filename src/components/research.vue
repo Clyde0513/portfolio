@@ -97,6 +97,38 @@
             </div>
           </transition>
         </div>
+
+        <div class="paper-section">
+          <div class="dropdown-header wave-text" @click="togglePaper4">
+            <h2>Usage of Quantum Layers in Classical Neural Networks to Estimate Protein-Ligand Binding Energy</h2>
+            <span class="arrow">{{ isOpen4 ? '▼' : '▶' }}</span>
+          </div>
+          <transition name="slide">
+            <div class="paper-content" v-if="isOpen4">
+              <h3>Overview</h3>
+              <p>Calculating binding energy for proteins is an essential step in evaluating efficacy
+of potential drugs. It is a process that is computationally expensive and difficult,
+especially for large molecules, due to the number of complex interactions that need
+to be considered between the proteins and ligands. One promising area to investigate
+is using quantum machine learning to augment classical machine learning in order to
+speed up calculations
+                </p>
+                <br/>
+                <p>
+                 This paper reports on the results of using a fusion model: one
+that extracts weights from a 3D-CNN and an SGCNN, and feeds them to a quantum
+layer (simulated by Qiskit), in order to predict the binding energy. The result is
+a much more efficient model that performs comparably to the full classical model,
+demonstrating the potential usage of qubits in speeding up the process of predicting
+binding energy between a protein and ligand, given the molecular framework.
+                </p>
+              <a href="" target="_blank" class="github-link">
+                <img src="../assets/github.png" alt="GitHub Logo" class="github-logo">
+              </a>
+            </div>
+          </transition>
+        </div>
+
       </div>
     </div>
   </div>
@@ -111,6 +143,7 @@ export default {
       isOpen: false,
       isOpen2: false,
       isOpen3: false,
+      isOpen4: false,
       scrollProgress: 0,
       stats: [
         { target: 3, current: 3, label: 'Papers' }
@@ -147,6 +180,9 @@ export default {
     },
     togglePaper3() {
       this.isOpen3 = !this.isOpen3
+    },
+    togglePaper4() {
+      this.isOpen4 = !this.isOpen4
     },
     toggleTheme() {
       this.theme = this.theme === 'dark' ? 'light' : 'dark';

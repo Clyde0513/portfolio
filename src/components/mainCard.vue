@@ -317,13 +317,14 @@ onMounted(() => {
           </div>
         </div>
         <div class="button-container">
-          <!-- <div class="research-button">
-            <router-link to="Research" class='research-text'> </router-link>
+          <div class="copyright-notice">
+            <p>&copy; {{ new Date().getFullYear() }} Clyde Villacrusis. All rights reserved.</p>
           </div>
-          <router-view /> -->
         </div>
       </div>
     </div>
+    
+    
   </div>
 </template>
 
@@ -931,5 +932,35 @@ img {
     font-size: 1.2rem;
     transition: all 0.3s ease;
     z-index: 100;
+}
+
+.copyright-notice {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.copyright-notice p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #072229;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .copyright-notice {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-mode .copyright-notice p {
+  color: #ffffff;
 }
 </style>
