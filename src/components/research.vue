@@ -146,7 +146,7 @@ export default {
       isOpen4: false,
       scrollProgress: 0,
       stats: [
-        { target: 3, current: 3, label: 'Papers' }
+        { target: 4, current: 4, label: 'Papers' }
       ],
     }
   },
