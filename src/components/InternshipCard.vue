@@ -85,10 +85,7 @@ import UCLAHealth1 from '@/assets/UCLA_Health1.png';
 import UCLAHealth2 from '@/assets/UCLA_Health2.png';
 import AIA from '@/assets/aia-removebg-preview.png';
 import aia_intro from '@/assets/aia_intro.png';
-import aia_main from '@/assets/aia_main.png';
-import aia_main1 from '@/assets/aia_main1.png';
 import aia_middle from '@/assets/aia_middle.png';
-import aia_login from '@/assets/aia_login.png';
 import qcsaLogo from '@/assets/qcsa_logo-removebg-preview.png';
 import fetch from '@/assets/fetch.png';
 import original_protein from '@/assets/original_protein.png';
@@ -103,6 +100,33 @@ export default {
         return {
             theme: 'dark',
             internships: [
+                  {
+                    company: "Quantum Computing Student Association, UCLA",
+                    position: "Web Developer",
+                    period: "Jun 2025 - Present",
+                    logo: qcsaLogo, 
+                    description: [
+                        "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
+                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launching Fall 2025",
+                        "Currently implementing and designing the website's user interface, focusing on responsive design and accessibility",
+                    ],
+                    technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
+                    images: [qcsa_qdw, sponsors], 
+                },
+                {
+                    company: "Fetch.ai",
+                    position: "Student Researcher",
+                    period: "May 2025 - Present",
+                    logo: fetch, // Add Fetch.ai logo if available
+                    description: [
+                        "Preprocessed and validated 230+ protein-ligand complexes from PDBBind database, implementing comprehensive 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel for machine learning applications",
+                        "Collaborated on fine-tuning classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting RMSE of 1.1 and R2 of 0.59+ for model evaluation metrics",
+                        "Collaborated on a Fusion Model development, integrating 3D-CNN and SGCNN weight extraction with quantum layer simulation using Qiskit framework to enhance binding energy prediction accuracy through quantum-classical hybrid approaches"
+                    ],
+                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "3D-CNN", "Quantum Computing", "Chimera"],
+                    projectLink: "https://docs.google.com/presentation/d/1tRTiS26-27IkfnT4mmIx26rzXX2XfFug6AiHyBj-CK8/edit",
+                    images: [original_protein, preprocessing, CNN, quantumLayer] // Add project images if available
+                },
                 {
                     company: "UCLA Health",
                     position: "Software Development Intern",
@@ -137,45 +161,18 @@ export default {
                 {
                     company: "The American Institute of Architects (AIA)",
                     position: "Project Lead Software Development",
-                    period: "Jun 2025 - Present",
+                    period: "Jun 2025 - August 2025",
                     logo: AIA, 
                     description: [
-                        "Led as project lead for a 9+ person team, driving development of a Next.js-based architect discovery platform (Palisades Architects Connection)",
+                        "Led as project lead for a 3+ person team, driving development of a Next.js-based architect discovery platform (Palisades Architects Connection)",
                         "Implemented CI/CD workflows on Vercel and git, collaborating directly with AIA developers and designers to align feature requirements and target a summer 2025 deployment",
                         "Facilitated cross-functional communication—setting milestones, coordinating frontend/backend efforts, and ensuring the site is on track for deployment"
                     ],
                     technologies: ["Next.js", "Vercel", "Git", "CI/CD"],
-                    images: [aia_intro, aia_middle,aia_main, aia_main1,  aia_login],
-                    projectLink: "https://architectconnect.vercel.app//"
+                    images: [aia_intro, aia_middle],
+                    projectLink: "https://architectsconnect.vercel.app"
                 },
-                {
-                    company: "Quantum Computing Student Association, UCLA",
-                    position: "Web Developer",
-                    period: "Jun 2025 - Present",
-                    logo: qcsaLogo, 
-                    description: [
-                        "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
-                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launching Fall 2025",
-                        "Currently implementing and designing the website's user interface, focusing on responsive design and accessibility",
-                    ],
-                    technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
-                    images: [qcsa_qdw, sponsors], 
-                },
-                {
-                    company: "Fetch.ai",
-                    position: "Student Researcher",
-                    period: "May 2025 - Present",
-                    logo: fetch, // Add Fetch.ai logo if available
-                    description: [
-                        "Preprocessed and validated 230+ protein-ligand complexes from PDBBind database, implementing 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel",
-                        "Engineered feature extraction workflow using OpenBabel, jupyter notebooks, and RDkit to encode atomic properties including hybridization states, partial charges, and Van der Waals radii into sparse 3D matrices with Gaussian blur preprocessing",
-                        "Building classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting RMSE and correlation metrics for model evaluation",
-                        "Currently implementing a hybrid quantum-classical CNN approach to try to reduce model complexity by 20% while maintaining prediction accuracy, replacing classical convolutional layers with quantum circuits using FRQI encoding",
-                        "Collaborating with 5-member development team to replicate and extend Nature Scientific Reports methodology for drug discovery applications beyond original dataset scope"
-                    ],
-                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "CNN", "Quantum Computing", "Chimera"],
-                    images: [original_protein, preprocessing, CNN, quantumLayer] // Add project images if available
-                }
+              
               
             ],
             activeIndex: null,

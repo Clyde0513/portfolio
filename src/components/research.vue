@@ -98,7 +98,7 @@
           </transition>
         </div>
 
-        <div class="paper-section">
+        <!-- <div class="paper-section">
           <div class="dropdown-header wave-text" @click="togglePaper4">
             <h2>Usage of Quantum Layers in Classical Neural Networks to Estimate Protein-Ligand Binding Energy</h2>
             <span class="arrow">{{ isOpen4 ? '▼' : '▶' }}</span>
@@ -127,7 +127,7 @@ binding energy between a protein and ligand, given the molecular framework.
               </a>
             </div>
           </transition>
-        </div>
+        </div> -->
 
       </div>
     </div>

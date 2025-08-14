@@ -26,7 +26,7 @@
                              @click.stop>
                             <div class="image-gallery">
                                 <img :src="item.Image" alt="" >
-                                <img :src="item.Image1" alt="" >
+                                <img v-if="item.Image1" :src="item.Image1" alt="" >
                             <div class="project-details">
                                 <p class='about-me'>{{ item.About }}</p>
                                 <p class='about-me'>{{ item.About1 }}</p>
@@ -52,13 +52,105 @@
 </template>
 
 <script>
-import jsonData from "/projects.json"
-
+import qubits from "../assets/qubits.png";
+import qubitsR from "../assets/qubit-results.png"
+import datafest from "../assets/datafest.png"
+import datafest1 from "../assets/datafest1.png"
+import triage from "../assets/triage.png"
+import triage1 from "../assets/triage1.png"
+import wug from "../assets/wug.png"
+import rfc from "../assets/RFC.png"
+import rf from "../assets/rf.png"
+import recommender from "../assets/MovieRecommendation.png"
+import ext2 from "../assets/EXT2.png"
+import wug1 from "../assets/wug1.png"
+import mutex from "../assets/mutex.png"
 export default {
     data() {
         return {
             theme: 'dark',
-            projects: jsonData.ProjectsArray,
+            projects: [
+                {
+                    id: 1,
+                    Title: "Project 1: FLIQ Virtual Hackathon - Quantum Machine Learning for Drug-Induced Autoimmunity",
+                    Image: qubits,
+                    Image1: qubitsR,
+                    About: "Developed hybrid quantum-classical machine learning framework combining traditional ML techniques with quantum computing principles to enhance drug-induced autoimmunity prediction accuracy and model interpretability.",
+                    About1: "Implemented quantum feature mapping and variational quantum classifier achieving 85.7% classification accuracy on training set with 7.2% improvement over classical baselines (Random Forest, SVM) on Drug Induced Autoimmunity Prediction dataset.",
+                    About2: "Conducted comprehensive comparative analysis of quantum vs classical approaches, documenting performance metrics, computational complexity, and scalability considerations for pharmaceutical applications.",
+                    Link: "https://github.com/Clyde0513/FLIQ-Virtual-Hackathon"
+                },
+                {
+                    id: 2,
+                    Title: "Project 2: UCLA DataFest 2025 - Time-Series Healthcare Real Estate Market Analysis",
+                    Image: datafest,
+                    Image1: datafest1,
+                    About: "Led 5-member interdisciplinary team in comprehensive analysis of commercial real estate leasing patterns, developing predictive models for high-opportunity healthcare leasing markets using 10+ years of historical data.",
+                    About1: "Engineered time-series features from quarterly leasing data, incorporated COVID-19 economic impact indicators, and implemented ensemble learning approaches with calibrated probability outputs.",
+                    About2: "Achieved significant model performance improvements: ROC-AUC scores increased from 0.46 (2021 baseline) to 0.71 (2023 optimized model), securing finalist position among 400+ participants at UCLA DataFest 2025. Presented findings to industry judges including real estate professionals and data scientists, receiving recognition for innovative feature engineering and business impact analysis.",
+                    Link: "https://github.com/Clyde0513/datafest_2025"
+                },
+                {
+                    id: 3,
+                    Title: "Project 3: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
+                    Image: triage,
+                    Image1: triage1,
+                    About: "Work-in-progress project developing an intelligent healthcare triage system to optimize patient flow and resource allocation in healthcare facilities.",
+                    // About1: "Implementing machine learning algorithms to analyze patient symptoms, medical history, and real-time data to provide accurate triage recommendations and priority scoring.",
+                    About2: "Built a comprehensive dashboard for healthcare professionals with real-time analytics, patient queuing system, and predictive modeling for capacity planning and emergency response optimization.",
+                    Link: "https://github.com/aliiyuu/triageflow-care"
+                },
+                {
+                    id: 4,
+                    Title: "Project 4: Wug Bot 3.0 using Python and NLTK",
+                    Image: wug1,
+                    Image1: wug,
+                    About: "Co-developed Wug Bot 3.0, a linguistics-focused Discord bot capable of performing various linguistic analyses. This bot supports morphological, phonetic (IPA), syntactic, and semantic processing of sentences. It leverages the Natural Language Toolkit (NLTK) for linguistic data processing, WordNet for enhanced semantic analysis, and the ArgosTranslate library to facilitate translations across 13 languages, with plans to support additional languages in the near future.",
+                    About1: "",
+                    About2: "",
+                    Link: "https://github.com/Clyde0513/Wug-Bot-3.0"
+                },
+                {
+                    id: 5,
+                    Title: "Project 5: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
+                    Image: rfc,
+                    Image1: rf,
+                    About: "After experimenting with different ML models, a model called RandomForest gets this job done accurately. It fits a decision tree classifiers on various sub-samples of the Hotel Booking dataset, and then averaging to improve its predictive accuracy and control over-fitting. Since the dataset is huge, roughly 69k samples, this model is accurate because it constructs multiple decision trees at the same training time. Lastly, it handles non-linearly data well. As a result, the model got an accuracy of 87%.",
+                    About1: "",
+                    About2: "",
+                    Link: "https://github.com/Clyde0513/DataScience-Project-1/tree/main"
+                },
+                {
+                    id: 6,
+                    Title: "Project 6: Recommender System using C++",
+                    Image: recommender,
+                    Image1: "../assets/c++.png",
+                    About: "It can recommend up to 100k movies based on its user and movie databases. I used unordered hash map, vectors and an algorithm called Tree Multimap to sort the movie and users from its respective databases and gather recommendations from them based on a certain criteria. So the complexities can range from different kinds of directors, genres, actors, e.g O(Log(D)) to O(log(A))",
+                    About1: "",
+                    About2: "",
+                    Link: "https://github.com/Clyde0513/CS32-TreeMultimap-Database"
+                },
+                {
+                    id: 7,
+                    Title: "Project 7: EXT2 Filesystem in C",
+                    Image: ext2,
+                    Image1: "../assets/filesystem.png",
+                    About: "Implemented a EXT2 Filesystem in C so that the kernal could mount it. This is a 1 MiB EXT2 FS with 1000 sized blocks and has a space for 128 inodes. It has 4 inodes: the root directory, lost+found directory, 1 regular file called hello+world, and 1 symbolic link that points to hello+world called hello. To test the FileSystem, make a directory called mnt. Then do sudo mount -o loop cs111-base.img mnt to mount your EXT2 filesystem.",
+                    About1: "",
+                    About2: "",
+                    Link: "https://github.com/Clyde0513/EXT2-FileSystem-C-Kernel"
+                },
+                {
+                    id: 8,
+                    Title: "Project 8: Hash-Hash in C",
+                    Image: mutex,
+                    Image1: "../assets/C.png",
+                    About: "I experimented 3 different hash table implementations in which the base is the serial hash implementation while the others are not serial. In theory, V1 should be slower than base while V2 is way faster than V1 and base combined.",
+                    About1: "",
+                    About2: "",
+                    Link: "https://github.com/Clyde0513/Hash-Hash-in-C"
+                }
+            ],
             activeIndex: false,
             isMobile: false,
             scrollProgress: 0

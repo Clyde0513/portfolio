@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
+import emailjs from '@emailjs/browser';
 // import { config } from '../utils/envUtility';
 // import Spline from '@splinetool/vue-spline/next';
 const error = ref(null);
@@ -8,6 +9,34 @@ const getApiUrl = () => {
   return process.env.NODE_ENV === 'production' 
     ? process.env.VUE_APP_RESUME_URL  
     : 'http://localhost:3000/download-resume';
+};
+
+const getCVApiURL = () => {
+  return process.env.NODE_ENV === 'production' 
+    ? process.env.VUE_APP_CV_URL  
+    : 'http://localhost:3000/download-cv';
+};
+
+const downloadCV = async () => {
+  try {
+    const response = await fetch(getCVApiURL());
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; 
+    a.download = 'ClydeCV.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  } catch (err) {
+    error.value = `Failed to download CV:${err.message}`;
+    console.error('Download failed:', error.value);
+  }
 };
 
 const downloadResume = async () => {
@@ -37,6 +66,64 @@ const getRandomEmoji = () => {
   const emojis = ['🔬', '💻', '📚', '🌟', '🚀'];
   return emojis[Math.floor(Math.random() * emojis.length)];
 };
+
+// Contact form variables
+const contactForm = ref({
+  name: '',
+  email: '',
+  message: ''
+});
+const isSubmitting = ref(false);
+const submitMessage = ref('');
+const showContactForm = ref(false);
+
+// EmailJS configuration 
+const emailjsConfig = {
+  serviceId: process.env.VUE_APP_EMAILJS_SERVICE_ID,
+  templateId: process.env.VUE_APP_EMAILJS_TEMPLATE_ID,
+  publicKey: process.env.EMAILJS_PUBLIC_KEY
+};
+
+const toggleContactForm = () => {
+  showContactForm.value = !showContactForm.value;
+};
+
+const submitContactForm = async () => {
+  if (!contactForm.value.name || !contactForm.value.email || !contactForm.value.message) {
+    submitMessage.value = 'Please fill in all fields';
+    return;
+  }
+
+  isSubmitting.value = true;
+  submitMessage.value = '';
+
+  try {
+    await emailjs.send(
+      emailjsConfig.serviceId,
+      emailjsConfig.templateId,
+      {
+        name: contactForm.value.name,
+        email: contactForm.value.email,
+        message: contactForm.value.message,
+        to_email: 'your-email@example.com' // Replace with your email
+      },
+      emailjsConfig.publicKey
+    );
+
+    submitMessage.value = 'Message sent successfully! Thank you for reaching out.';
+    contactForm.value = { name: '', email: '', message: '' };
+    setTimeout(() => {
+      showContactForm.value = false;
+      submitMessage.value = '';
+    }, 3000);
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    submitMessage.value = 'Failed to send message. Please try again later.';
+  } finally {
+    isSubmitting.value = false;
+  }
+};
+
 const achievements = ref({
   projects: 0,
   codeLines: 0,
@@ -201,7 +288,7 @@ onMounted(() => {
           <h3>Clyde Villacrusis</h3>
           <p>Computer Science & Linguistics (Double Major) Student | UCLA Class of 2026</p>
           <div class="status-badge">
-            <span>{{getRandomEmoji()}} Current Research: Predicting Binding Affinities Using Hybrid Quantum Neural Networks & CNNs</span>
+            <span>{{getRandomEmoji()}} Current Research: Exploring new proteins from QMProt using different quantum computing techniques, such as VAEs </span>
           </div>
           <div class="button-container">
             <router-link to="/internships" class="tech-button">Internships</router-link>
@@ -247,6 +334,12 @@ onMounted(() => {
               <h2>Resume</h2>
             </a>
           </div>
+          <div class="link">
+            <a @click.prevent="downloadCV" href="#">
+              <img src="../assets/CV.png" alt="PDF">
+              <h2>CV</h2>
+            </a>
+          </div>
         </div>
       </div>
       <div class="container-two">
@@ -276,6 +369,66 @@ onMounted(() => {
             This Next.js-based architect discovery platform facilitates connections between clients and architectural professionals. In this role, I coordinate cross-functional communication, set development milestones, and implement CI/CD workflows on Vercel and Git.
           </p>
         </div>
+        
+        <!-- Contact Form Section -->
+        <div class="contact-section">
+          <div class="contact-toggle-container">
+            <button @click="toggleContactForm" class="contact-toggle-btn">
+              {{ showContactForm ? '✉️ Hide Contact Form' : '✉️ Get In Touch' }}
+            </button>
+          </div>
+          
+          <div v-if="showContactForm" class="contact-form-container">
+            <h2 class="contact-title">Send me a message!</h2>
+            <form @submit.prevent="submitContactForm" class="contact-form">
+              <div class="form-group">
+                <label for="name">Name:</label>
+                <input 
+                  type="text" 
+                  id="name"
+                  v-model="contactForm.name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label for="email">Email:</label>
+                <input 
+                  type="email" 
+                  id="email"
+                  v-model="contactForm.email"
+                  placeholder="your.email@example.com"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea 
+                  id="message"
+                  v-model="contactForm.message"
+                  placeholder="Your message here..."
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              
+              <button 
+                type="submit" 
+                class="submit-btn"
+                :disabled="isSubmitting"
+              >
+                {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+              </button>
+              
+              <div v-if="submitMessage" class="submit-message" :class="{ 'success': submitMessage.includes('successfully') }">
+                {{ submitMessage }}
+              </div>
+            </form>
+          </div>
+        </div>
+        
         <!-- <div class="achievements">
           <div class="achievement-item">
             <h3>{{ achievements.projects }}</h3>
@@ -962,5 +1115,201 @@ img {
 
 .dark-mode .copyright-notice p {
   color: #ffffff;
+}
+
+/* Contact Form Styles */
+.contact-section {
+  margin: 2rem 0;
+}
+
+.contact-toggle-container {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.contact-toggle-btn {
+  background: linear-gradient(45deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  font-family: 'Inter', sans-serif;
+}
+
+.contact-toggle-btn:hover {
+  background: linear-gradient(45deg, #2980b9, #3498db);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.contact-form-container {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+.contact-title {
+  text-align: center;
+  color: #2c3e50;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(52, 152, 219, 0.3);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+  background: rgba(255, 255, 255, 1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(45deg, #27ae60, #2ecc71);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(45deg, #2ecc71, #27ae60);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+}
+
+.submit-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.submit-message {
+  margin-top: 1rem;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  background: #e74c3c;
+  color: white;
+  border: 1px solid #c0392b;
+}
+
+.submit-message.success {
+  background: #27ae60;
+  color: white;
+  border: 1px solid #229954;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode styles for contact form */
+.dark-mode .contact-toggle-btn {
+  background: linear-gradient(45deg, #444, #333);
+}
+
+.dark-mode .contact-toggle-btn:hover {
+  background: linear-gradient(45deg, #333, #444);
+}
+
+.dark-mode .contact-form-container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-mode .contact-title {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ffffff, #3498db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark-mode .form-group label {
+  color: #ffffff;
+}
+
+.dark-mode .form-group input,
+.dark-mode .form-group textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.dark-mode .form-group input::placeholder,
+.dark-mode .form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dark-mode .form-group input:focus,
+.dark-mode .form-group textarea:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #3498db;
 }
 </style>
