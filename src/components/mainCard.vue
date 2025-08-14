@@ -81,7 +81,7 @@ const showContactForm = ref(false);
 const emailjsConfig = {
   serviceId: process.env.VUE_APP_EMAILJS_SERVICE_ID,
   templateId: process.env.VUE_APP_EMAILJS_TEMPLATE_ID,
-  publicKey: process.env.EMAILJS_PUBLIC_KEY
+  publicKey: process.env.VUE_APP_EMAILJS_PUBLIC_KEY
 };
 
 const toggleContactForm = () => {
@@ -105,7 +105,7 @@ const submitContactForm = async () => {
         name: contactForm.value.name,
         email: contactForm.value.email,
         message: contactForm.value.message,
-        to_email: 'your-email@example.com' // Replace with your email
+        to_email: 'clyde0513@g.ucla.edu' // Replace with your email
       },
       emailjsConfig.publicKey
     );
