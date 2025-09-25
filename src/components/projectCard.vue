@@ -65,6 +65,9 @@ import recommender from "../assets/MovieRecommendation.png"
 import ext2 from "../assets/EXT2.png"
 import wug1 from "../assets/wug1.png"
 import mutex from "../assets/mutex.png"
+import VQE from "../assets/VQE.png"
+import vanguard from "../assets/vanguard.png"
+
 export default {
     data() {
         return {
@@ -92,7 +95,17 @@ export default {
                 },
                 {
                     id: 3,
-                    Title: "Project 3: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
+                    Title: "Project 3: Quantum Portfolio Optimization - Hackathon Project",
+                    Image: vanguard,
+                    Image1: VQE,
+                    About: "Developed a quantum approach to portfolio optimization using Variational Quantum Eigensolver (VQE) with QAOA ansatz for The Wiser's Quantum for Portfolio Optimization hackathon (We placed in the top 9 Finalist). Implemented hybrid quantum-classical framework to solve Quadratic Unconstrained Binary Optimization (QUBO) problems for real-world bond portfolio optimization.",
+                    About1: "Achieved quantum advantage with Vanguard bond portfolio data ($2.6B+ market value), demonstrating superior constraint satisfaction compared to classical methods. Used 20-24 qubits with Lightning.GPU backend, achieving 6.1% average returns with optimized risk-return profiles and reduced constraint violations.",
+                    About2: "Implemented advanced features including adaptive penalty systems, multi-restart QAOA optimization (3-15 layers deep), and comprehensive classical benchmarking using simulated annealing. Project showcased scalability potential for real-world portfolios with 50-500+ assets where quantum computing provides exponential advantage over classical optimization.",
+                    Link: "https://github.com/Clyde0513/quantum_for_portfolio_optimization"
+                },
+                {
+                    id: 4,
+                    Title: "Project 4: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
                     Image: triage,
                     Image1: triage1,
                     About: "Work-in-progress project developing an intelligent healthcare triage system to optimize patient flow and resource allocation in healthcare facilities.",
@@ -101,8 +114,8 @@ export default {
                     Link: "https://github.com/aliiyuu/triageflow-care"
                 },
                 {
-                    id: 4,
-                    Title: "Project 4: Wug Bot 3.0 using Python and NLTK",
+                    id: 5,
+                    Title: "Project 5: Wug Bot 3.0 using Python and NLTK",
                     Image: wug1,
                     Image1: wug,
                     About: "Co-developed Wug Bot 3.0, a linguistics-focused Discord bot capable of performing various linguistic analyses. This bot supports morphological, phonetic (IPA), syntactic, and semantic processing of sentences. It leverages the Natural Language Toolkit (NLTK) for linguistic data processing, WordNet for enhanced semantic analysis, and the ArgosTranslate library to facilitate translations across 13 languages, with plans to support additional languages in the near future.",
@@ -111,8 +124,8 @@ export default {
                     Link: "https://github.com/Clyde0513/Wug-Bot-3.0"
                 },
                 {
-                    id: 5,
-                    Title: "Project 5: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
+                    id: 6,
+                    Title: "Project 6: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
                     Image: rfc,
                     Image1: rf,
                     About: "After experimenting with different ML models, a model called RandomForest gets this job done accurately. It fits a decision tree classifiers on various sub-samples of the Hotel Booking dataset, and then averaging to improve its predictive accuracy and control over-fitting. Since the dataset is huge, roughly 69k samples, this model is accurate because it constructs multiple decision trees at the same training time. Lastly, it handles non-linearly data well. As a result, the model got an accuracy of 87%.",
@@ -121,8 +134,8 @@ export default {
                     Link: "https://github.com/Clyde0513/DataScience-Project-1/tree/main"
                 },
                 {
-                    id: 6,
-                    Title: "Project 6: Recommender System using C++",
+                    id: 7,
+                    Title: "Project 7: Recommender System using C++",
                     Image: recommender,
                     Image1: "../assets/c++.png",
                     About: "It can recommend up to 100k movies based on its user and movie databases. I used unordered hash map, vectors and an algorithm called Tree Multimap to sort the movie and users from its respective databases and gather recommendations from them based on a certain criteria. So the complexities can range from different kinds of directors, genres, actors, e.g O(Log(D)) to O(log(A))",
@@ -131,8 +144,8 @@ export default {
                     Link: "https://github.com/Clyde0513/CS32-TreeMultimap-Database"
                 },
                 {
-                    id: 7,
-                    Title: "Project 7: EXT2 Filesystem in C",
+                    id: 8,
+                    Title: "Project 8: EXT2 Filesystem in C",
                     Image: ext2,
                     Image1: "../assets/filesystem.png",
                     About: "Implemented a EXT2 Filesystem in C so that the kernal could mount it. This is a 1 MiB EXT2 FS with 1000 sized blocks and has a space for 128 inodes. It has 4 inodes: the root directory, lost+found directory, 1 regular file called hello+world, and 1 symbolic link that points to hello+world called hello. To test the FileSystem, make a directory called mnt. Then do sudo mount -o loop cs111-base.img mnt to mount your EXT2 filesystem.",
@@ -141,8 +154,8 @@ export default {
                     Link: "https://github.com/Clyde0513/EXT2-FileSystem-C-Kernel"
                 },
                 {
-                    id: 8,
-                    Title: "Project 8: Hash-Hash in C",
+                    id: 9,
+                    Title: "Project 9: Hash-Hash in C",
                     Image: mutex,
                     Image1: "../assets/C.png",
                     About: "I experimented 3 different hash table implementations in which the base is the serial hash implementation while the others are not serial. In theory, V1 should be slower than base while V2 is way faster than V1 and base combined.",
