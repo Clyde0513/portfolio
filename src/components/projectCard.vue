@@ -42,6 +42,10 @@
                                     <img src="../assets/github.png" alt="Github Logo">
                                     <span>View on GitHub</span>
                                 </a>
+                                <a v-if="item.DevpostLink" :href="item.DevpostLink" target="_blank" class="github-link" @click.stop>
+                                    <img src="../assets/devpost.png" alt="Devpost Logo">
+                                    <span>View on Devpost</span>
+                                </a>
                             </div>
                         </div>
                     </transition>
@@ -67,6 +71,8 @@ import wug1 from "../assets/wug1.png"
 import mutex from "../assets/mutex.png"
 import VQE from "../assets/VQE.png"
 import vanguard from "../assets/vanguard.png"
+import catholic from "../assets/catholic.png"
+import catholic_1 from "../assets/catholic_1.png"
 
 export default {
     data() {
@@ -95,7 +101,18 @@ export default {
                 },
                 {
                     id: 3,
-                    Title: "Project 3: Quantum Portfolio Optimization - Hackathon Project",
+                    Title: "Project 3: Tiwala Kapwa - Church Community Platform",
+                    Image: catholic,
+                    Image1: catholic_1,
+                    About: "Built for Kapwa Codefest 2025 Hackathon - A comprehensive church community management platform for Filipino Apostolates featuring event management, blog/content management, photo & video galleries, and community engagement tools. Developed using Next.js 15.5+ with TypeScript, Tailwind CSS, PostgreSQL via Prisma ORM, and Sanity.io CMS.",
+                    About1: "Implemented full-stack features including CRUD operations for events with FullCalendar integration, admin dashboard for church staff, user engagement system with comments and likes, and responsive mobile-first design. Integrated Sanity Studio for rich content creation and database-driven content management.",
+                    About2: "Deployed on Vercel with PostgreSQL database, featuring admin authentication, interactive calendar views, mass schedule display, and comprehensive API routes for events, posts, comments, and media management. Created to empower Filipino Catholic communities through modern technology.",
+                    Link: "https://github.com/Clyde0513/kapwa-codefest-2025-Tiwala-Faith-",
+                    DevpostLink: "https://devpost.com/software/tiwala?ref_content=my-projects-tab&ref_feature=my_projects"
+                },
+                {
+                    id: 4,
+                    Title: "Project 4: Quantum Portfolio Optimization - Hackathon Project",
                     Image: vanguard,
                     Image1: VQE,
                     About: "Developed a quantum approach to portfolio optimization using Variational Quantum Eigensolver (VQE) with QAOA ansatz for The Wiser's Quantum for Portfolio Optimization hackathon (We placed in the top 9 Finalist). Implemented hybrid quantum-classical framework to solve Quadratic Unconstrained Binary Optimization (QUBO) problems for real-world bond portfolio optimization.",
@@ -104,8 +121,8 @@ export default {
                     Link: "https://github.com/Clyde0513/quantum_for_portfolio_optimization"
                 },
                 {
-                    id: 4,
-                    Title: "Project 4: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
+                    id: 5,
+                    Title: "Project 5: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
                     Image: triage,
                     Image1: triage1,
                     About: "Work-in-progress project developing an intelligent healthcare triage system to optimize patient flow and resource allocation in healthcare facilities.",
@@ -114,8 +131,8 @@ export default {
                     Link: "https://github.com/aliiyuu/triageflow-care"
                 },
                 {
-                    id: 5,
-                    Title: "Project 5: Wug Bot 3.0 using Python and NLTK",
+                    id: 6,
+                    Title: "Project 6: Wug Bot 3.0 using Python and NLTK",
                     Image: wug1,
                     Image1: wug,
                     About: "Co-developed Wug Bot 3.0, a linguistics-focused Discord bot capable of performing various linguistic analyses. This bot supports morphological, phonetic (IPA), syntactic, and semantic processing of sentences. It leverages the Natural Language Toolkit (NLTK) for linguistic data processing, WordNet for enhanced semantic analysis, and the ArgosTranslate library to facilitate translations across 13 languages, with plans to support additional languages in the near future.",
@@ -124,8 +141,8 @@ export default {
                     Link: "https://github.com/Clyde0513/Wug-Bot-3.0"
                 },
                 {
-                    id: 6,
-                    Title: "Project 6: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
+                    id: 7,
+                    Title: "Project 7: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
                     Image: rfc,
                     Image1: rf,
                     About: "After experimenting with different ML models, a model called RandomForest gets this job done accurately. It fits a decision tree classifiers on various sub-samples of the Hotel Booking dataset, and then averaging to improve its predictive accuracy and control over-fitting. Since the dataset is huge, roughly 69k samples, this model is accurate because it constructs multiple decision trees at the same training time. Lastly, it handles non-linearly data well. As a result, the model got an accuracy of 87%.",
@@ -134,8 +151,8 @@ export default {
                     Link: "https://github.com/Clyde0513/DataScience-Project-1/tree/main"
                 },
                 {
-                    id: 7,
-                    Title: "Project 7: Recommender System using C++",
+                    id: 8,
+                    Title: "Project 8: Recommender System using C++",
                     Image: recommender,
                     Image1: "../assets/c++.png",
                     About: "It can recommend up to 100k movies based on its user and movie databases. I used unordered hash map, vectors and an algorithm called Tree Multimap to sort the movie and users from its respective databases and gather recommendations from them based on a certain criteria. So the complexities can range from different kinds of directors, genres, actors, e.g O(Log(D)) to O(log(A))",
@@ -144,8 +161,8 @@ export default {
                     Link: "https://github.com/Clyde0513/CS32-TreeMultimap-Database"
                 },
                 {
-                    id: 8,
-                    Title: "Project 8: EXT2 Filesystem in C",
+                    id: 9,
+                    Title: "Project 9: EXT2 Filesystem in C",
                     Image: ext2,
                     Image1: "../assets/filesystem.png",
                     About: "Implemented a EXT2 Filesystem in C so that the kernal could mount it. This is a 1 MiB EXT2 FS with 1000 sized blocks and has a space for 128 inodes. It has 4 inodes: the root directory, lost+found directory, 1 regular file called hello+world, and 1 symbolic link that points to hello+world called hello. To test the FileSystem, make a directory called mnt. Then do sudo mount -o loop cs111-base.img mnt to mount your EXT2 filesystem.",
@@ -154,8 +171,8 @@ export default {
                     Link: "https://github.com/Clyde0513/EXT2-FileSystem-C-Kernel"
                 },
                 {
-                    id: 9,
-                    Title: "Project 9: Hash-Hash in C",
+                    id: 10,
+                    Title: "Project 10: Hash-Hash in C",
                     Image: mutex,
                     Image1: "../assets/C.png",
                     About: "I experimented 3 different hash table implementations in which the base is the serial hash implementation while the others are not serial. In theory, V1 should be slower than base while V2 is way faster than V1 and base combined.",

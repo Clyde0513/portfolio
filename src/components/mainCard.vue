@@ -365,7 +365,7 @@ onMounted(() => {
             I am also apart of a web-development team of the Quantum Computing Student Association, where I contribute to developing the main QCSA website using Next.js frontend and Supabase backend. This platform will serve as a resource hub for students seeking quantum computing workshops, educational content, and networking opportunities.
             <br />
             <br />
-            Additionally, I currently serve as Project Lead Software Development for The American Institute of Architects (AIA), where I lead a 9+ person development team in creating the Palisades Architects Connection platform. 
+            Additionally, I served as Project Lead Software Development for The American Institute of Architects (AIA), where I lead a 9+ person development team in creating the Palisades Architects Connection platform. 
             This Next.js-based architect discovery platform facilitates connections between clients and architectural professionals. In this role, I coordinate cross-functional communication, set development milestones, and implement CI/CD workflows on Vercel and Git.
           </p>
         </div>
