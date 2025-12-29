@@ -88,6 +88,42 @@ const toggleContactForm = () => {
   showContactForm.value = !showContactForm.value;
 };
 
+// Bible verse feature
+const showBibleVerse = ref(false);
+const bibleVerse = ref(null);
+const isLoadingVerse = ref(false);
+
+const fetchRandomBibleVerse = async () => {
+  isLoadingVerse.value = true;
+  showBibleVerse.value = true;
+  
+  try {
+    // Using Douay-Rheims (Catholic Bible) translation
+    const response = await fetch('https://bible-api.com/data/dra/random');
+    if (!response.ok) {
+      throw new Error('Failed to fetch verse');
+    }
+    const data = await response.json();
+    const verse = data.random_verse;
+    bibleVerse.value = {
+      text: verse.text,
+      reference: `${verse.book} ${verse.chapter}:${verse.verse}`
+    };
+  } catch (err) {
+    console.error('Bible API error:', err);
+    bibleVerse.value = {
+      text: 'For God so loved the world, as to give his only begotten Son; that whosoever believeth in him, may not perish, but may have life everlasting.',
+      reference: 'John 3:16 (DRA)'
+    };
+  } finally {
+    isLoadingVerse.value = false;
+  }
+};
+
+const closeBibleVerse = () => {
+  showBibleVerse.value = false;
+};
+
 const submitContactForm = async () => {
   if (!contactForm.value.name || !contactForm.value.email || !contactForm.value.message) {
     submitMessage.value = 'Please fill in all fields';
@@ -344,6 +380,9 @@ onMounted(() => {
       </div>
       <div class="container-two">
         <div class='about-me'>
+          <div class="cross-container">
+            <span class="cross-icon" @click="fetchRandomBibleVerse" title="Click for a Bible verse">✝️</span>
+          </div>
           <h1 class='about-me-1'>About Me!!!</h1>
           <p>Hello! I am Clyde Villacrusis, a Computer Science and Linguistics student at UCLA, graduating in Spring 2026. My passion lies in developing innovative technological solutions and making full-stack applications,
             using Next.js and Typescript, and also using data science tools such as PyTorch, scikit-learn, numpy, and Pandas to create data-driven applications. So, I really am interested in the combination of smart technologies using AI, web-development, and data science to create impactful solutions that enhance user experiences and drive efficiency.
@@ -477,7 +516,24 @@ onMounted(() => {
       </div>
     </div>
     
-    
+    <!-- Bible Verse Modal -->
+    <div v-if="showBibleVerse" class="bible-modal-overlay" @click.self="closeBibleVerse">
+      <div class="bible-modal">
+        <button class="close-modal" @click="closeBibleVerse">&times;</button>
+        <div class="bible-cross-header">✝️</div>
+        <div v-if="isLoadingVerse" class="loading-verse">
+          <span>Loading verse...</span>
+        </div>
+        <div v-else-if="bibleVerse" class="verse-content">
+          <p class="verse-text">"{{ bibleVerse.text }}"</p>
+          <p class="verse-reference">— {{ bibleVerse.reference }}</p>
+          <p class="verse-translation">Douay-Rheims (Catholic Bible)</p>
+        </div>
+        <button class="new-verse-btn" @click="fetchRandomBibleVerse" :disabled="isLoadingVerse">
+          🙏 Get Another Verse
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -1311,5 +1367,186 @@ img {
 .dark-mode .form-group textarea:focus {
   background: rgba(255, 255, 255, 0.15);
   border-color: #3498db;
+}
+
+/* Cross Icon and Bible Verse Modal Styles */
+.cross-container {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+}
+
+.cross-icon {
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  display: inline-block;
+}
+
+.cross-icon:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 4px 8px rgba(139, 69, 19, 0.4));
+}
+
+.bible-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.bible-modal {
+  background: linear-gradient(135deg, #f5f0e6 0%, #e8dcc8 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 3px solid #8b4513;
+  animation: slideUp 0.3s ease;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #8b4513;
+  transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+  color: #5d2e0a;
+  transform: scale(1.1);
+}
+
+.bible-cross-header {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(218, 165, 32, 0.5)); }
+  50% { filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.8)); }
+}
+
+.loading-verse {
+  text-align: center;
+  padding: 2rem;
+  color: #8b4513;
+  font-style: italic;
+}
+
+.verse-content {
+  text-align: center;
+}
+
+.verse-text {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: #3d2914;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  padding: 0 1rem;
+}
+
+.verse-reference {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #8b4513;
+  margin-bottom: 0.5rem;
+}
+
+.verse-translation {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #a0826d;
+  margin-bottom: 1.5rem;
+}
+
+.new-verse-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(45deg, #8b4513, #a0522d);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.new-verse-btn:hover:not(:disabled) {
+  background: linear-gradient(45deg, #a0522d, #8b4513);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.new-verse-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode styles for Bible modal */
+.dark-mode .bible-modal {
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  border-color: #d4af37;
+}
+
+.dark-mode .verse-text {
+  color: #e8dcc8;
+}
+
+.dark-mode .verse-reference {
+  color: #d4af37;
+}
+
+.dark-mode .verse-translation {
+  color: #a89070;
+}
+
+.dark-mode .close-modal {
+  color: #d4af37;
+}
+
+.dark-mode .close-modal:hover {
+  color: #f0c850;
+}
+
+.dark-mode .loading-verse {
+  color: #d4af37;
 }
 </style>
