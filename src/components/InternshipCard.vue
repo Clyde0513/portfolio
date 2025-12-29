@@ -86,14 +86,15 @@ import UCLAHealth2 from '@/assets/UCLA_Health2.png';
 import AIA from '@/assets/aia-removebg-preview.png';
 import aia_intro from '@/assets/aia_intro.png';
 import aia_middle from '@/assets/aia_middle.png';
-import qcsaLogo from '@/assets/qcsa_logo-removebg-preview.png';
+import qcsaLogo from '@/assets/QCSALOGO.png';
 import fetch from '@/assets/fetch.png';
 import original_protein from '@/assets/original_protein.png';
 import preprocessing from '@/assets/preprocessing.png';
 import CNN from '@/assets/CNN.png';
 import quantumLayer from '@/assets/QuantumLayer.png';
-import qcsa_qdw from '@/assets/qcsa-qdw.png';
-import sponsors from '@/assets/sponsors.png';
+import mainQCSA from '@/assets/mainQCSA.png';
+import aboutQCSA from '@/assets/aboutQCSA.png';
+import galleryQCSA from '@/assets/galleryQCSA.png';
 
 export default {
     data() {
@@ -111,7 +112,8 @@ export default {
                         "Currently implementing and designing the website's user interface, focusing on responsive design and accessibility",
                     ],
                     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
-                    images: [qcsa_qdw, sponsors], 
+                    projectLink: "https://qcsa-ucla.org",
+                    images: [mainQCSA, aboutQCSA, galleryQCSA], 
                 },
                 {
                     company: "Fetch.ai",
