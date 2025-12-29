@@ -108,8 +108,9 @@ export default {
                     logo: qcsaLogo, 
                     description: [
                         "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
-                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launching Fall 2025",
-                        "Currently implementing and designing the website's user interface, focusing on responsive design and accessibility",
+                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launched Fall 2025: https://qcsa-ucla.org",
+                        "Co-Lead to a Qiskit Fall Fest at UCLA and co-made its website through https://qiskit-fall-fest-ucla.vercel.app/. In this event, I've mainly handled most of the tech side + logistics during the event",
+                        "Co-Organized to our recent event called QuARC (https://quarc.squarespace.com/). I've also helped its website, emailed speakers and participants regarding logistics and provided some participants fee waivers, and helped with tech maintenance during the event. Additionally, this amazing event had 150+ attendees with 12+ speakers from Google Quantum, IBM, Aqora, BlueQubit, Alice and Bob, and Quantum Elements!",
                     ],
                     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
                     projectLink: "https://qcsa-ucla.org",
