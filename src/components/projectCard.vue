@@ -35,6 +35,8 @@
                                 <img v-if="item.Image2" :src="item.Image2" alt="">
                                 <img v-if="item.Image3" :src="item.Image3" alt="" >
                                 <img v-if="item.Image4" :src="item.Image4" alt="">
+                                <img v-if="item.Image5" :src="item.Image5" alt="">
+                                <img v-if="item.Image6" :src="item.Image6" alt="">
                             </div>
                           
                             <div class="links">
@@ -56,6 +58,13 @@
 </template>
 
 <script>
+import home_page from "../assets/home_page.png";
+import creation_workout from "../assets/creation_workout.png";
+import progress from "../assets/progress.png";
+import posts from "../assets/posts.png";
+import food_diary from "../assets/food_diary.png";
+import workout_diary from "../assets/workout_diary.png";
+import settings from "../assets/settings.png";
 import qubits from "../assets/qubits.png";
 import qubitsR from "../assets/qubit-results.png"
 import datafest from "../assets/datafest.png"
@@ -81,7 +90,22 @@ export default {
             projects: [
                 {
                     id: 1,
-                    Title: "Project 1: FLIQ Virtual Hackathon - Quantum Machine Learning for Drug-Induced Autoimmunity",
+                    Title: "Project 1: Fit4You - Cross-Platform Mobile Fitness App",
+                    Image: home_page,
+                    Image1: creation_workout,
+                    Image2: progress,
+                    Image3: posts,
+                    Image4: food_diary,
+                    Image5: workout_diary,
+                    Image6: settings,
+                    About: "Developed a cross-platform mobile fitness app using React Native + TypeScript (iOS & Android), aimed at providing users with personalized workouts and nutrition plans.",
+                    About1: "Built and maintained key features including user authentication (Google OAuth), profile management, workout logging & tracking, food diary with nutrition search, calorie & weight tracking, and a dynamic theme system (light, dark, glassmorphic, claymorphic, etc.).",
+                    About2: "Ensured responsive design across different devices (iphones11-13), and implemented maintainable, modular code structure with React Context, typed definitions, utilities for styling and responsiveness, and clear separation of concerns (components, services, backend, contexts, data, etc.). Collaborated with 4 fellow developers to iterate quickly on features, manage code through version control (Git), and coordinate across frontend & backend to deliver an end-to-end functional fitness application, looking to officially publish on the App store by April 2026",
+                    Link: ""
+                },
+                {
+                    id: 2,
+                    Title: "Project 2: FLIQ Virtual Hackathon - Quantum Machine Learning for Drug-Induced Autoimmunity",
                     Image: qubits,
                     Image1: qubitsR,
                     About: "Developed hybrid quantum-classical machine learning framework combining traditional ML techniques with quantum computing principles to enhance drug-induced autoimmunity prediction accuracy and model interpretability.",
@@ -90,8 +114,8 @@ export default {
                     Link: "https://github.com/Clyde0513/FLIQ-Virtual-Hackathon"
                 },
                 {
-                    id: 2,
-                    Title: "Project 2: UCLA DataFest 2025 - Time-Series Healthcare Real Estate Market Analysis",
+                    id: 3,
+                    Title: "Project 3: UCLA DataFest 2025 - Time-Series Healthcare Real Estate Market Analysis",
                     Image: datafest,
                     Image1: datafest1,
                     About: "Led 5-member interdisciplinary team in comprehensive analysis of commercial real estate leasing patterns, developing predictive models for high-opportunity healthcare leasing markets using 10+ years of historical data.",
@@ -100,8 +124,8 @@ export default {
                     Link: "https://github.com/Clyde0513/datafest_2025"
                 },
                 {
-                    id: 3,
-                    Title: "Project 3: Tiwala Kapwa - Church Community Platform",
+                    id: 4,
+                    Title: "Project 4: Tiwala Kapwa - Church Community Platform",
                     Image: catholic,
                     Image1: catholic_1,
                     About: "Built for Kapwa Codefest 2025 Hackathon - A comprehensive church community management platform for Filipino Apostolates featuring event management, blog/content management, photo & video galleries, and community engagement tools. Developed using Next.js 15.5+ with TypeScript, Tailwind CSS, PostgreSQL via Prisma ORM, and Sanity.io CMS.",
@@ -111,8 +135,8 @@ export default {
                     DevpostLink: "https://devpost.com/software/tiwala?ref_content=my-projects-tab&ref_feature=my_projects"
                 },
                 {
-                    id: 4,
-                    Title: "Project 4: Quantum Portfolio Optimization - Hackathon Project",
+                    id: 5,
+                    Title: "Project 5: Quantum Portfolio Optimization - Hackathon Project",
                     Image: vanguard,
                     Image1: VQE,
                     About: "Developed a quantum approach to portfolio optimization using Variational Quantum Eigensolver (VQE) with QAOA ansatz for The Wiser's Quantum for Portfolio Optimization hackathon (We placed in the top 9 Finalist). Implemented hybrid quantum-classical framework to solve Quadratic Unconstrained Binary Optimization (QUBO) problems for real-world bond portfolio optimization.",
@@ -121,8 +145,8 @@ export default {
                     Link: "https://github.com/Clyde0513/quantum_for_portfolio_optimization"
                 },
                 {
-                    id: 5,
-                    Title: "Project 5: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
+                    id: 6,
+                    Title: "Project 6: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
                     Image: triage,
                     Image1: triage1,
                     About: "Work-in-progress project developing an intelligent healthcare triage system to optimize patient flow and resource allocation in healthcare facilities.",
@@ -131,8 +155,8 @@ export default {
                     Link: "https://github.com/aliiyuu/triageflow-care"
                 },
                 {
-                    id: 6,
-                    Title: "Project 6: Wug Bot 3.0 using Python and NLTK",
+                    id: 7,
+                    Title: "Project 7: Wug Bot 3.0 using Python and NLTK",
                     Image: wug1,
                     Image1: wug,
                     About: "Co-developed Wug Bot 3.0, a linguistics-focused Discord bot capable of performing various linguistic analyses. This bot supports morphological, phonetic (IPA), syntactic, and semantic processing of sentences. It leverages the Natural Language Toolkit (NLTK) for linguistic data processing, WordNet for enhanced semantic analysis, and the ArgosTranslate library to facilitate translations across 13 languages, with plans to support additional languages in the near future.",
@@ -141,8 +165,8 @@ export default {
                     Link: "https://github.com/Clyde0513/Wug-Bot-3.0"
                 },
                 {
-                    id: 7,
-                    Title: "Project 7: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
+                    id: 8,
+                    Title: "Project 8: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
                     Image: rfc,
                     Image1: rf,
                     About: "After experimenting with different ML models, a model called RandomForest gets this job done accurately. It fits a decision tree classifiers on various sub-samples of the Hotel Booking dataset, and then averaging to improve its predictive accuracy and control over-fitting. Since the dataset is huge, roughly 69k samples, this model is accurate because it constructs multiple decision trees at the same training time. Lastly, it handles non-linearly data well. As a result, the model got an accuracy of 87%.",
@@ -151,8 +175,8 @@ export default {
                     Link: "https://github.com/Clyde0513/DataScience-Project-1/tree/main"
                 },
                 {
-                    id: 8,
-                    Title: "Project 8: Recommender System using C++",
+                    id: 9,
+                    Title: "Project 9: Recommender System using C++",
                     Image: recommender,
                     Image1: "../assets/c++.png",
                     About: "It can recommend up to 100k movies based on its user and movie databases. I used unordered hash map, vectors and an algorithm called Tree Multimap to sort the movie and users from its respective databases and gather recommendations from them based on a certain criteria. So the complexities can range from different kinds of directors, genres, actors, e.g O(Log(D)) to O(log(A))",
@@ -161,8 +185,8 @@ export default {
                     Link: "https://github.com/Clyde0513/CS32-TreeMultimap-Database"
                 },
                 {
-                    id: 9,
-                    Title: "Project 9: EXT2 Filesystem in C",
+                    id: 10,
+                    Title: "Project 10: EXT2 Filesystem in C",
                     Image: ext2,
                     Image1: "../assets/filesystem.png",
                     About: "Implemented a EXT2 Filesystem in C so that the kernal could mount it. This is a 1 MiB EXT2 FS with 1000 sized blocks and has a space for 128 inodes. It has 4 inodes: the root directory, lost+found directory, 1 regular file called hello+world, and 1 symbolic link that points to hello+world called hello. To test the FileSystem, make a directory called mnt. Then do sudo mount -o loop cs111-base.img mnt to mount your EXT2 filesystem.",
@@ -171,8 +195,8 @@ export default {
                     Link: "https://github.com/Clyde0513/EXT2-FileSystem-C-Kernel"
                 },
                 {
-                    id: 10,
-                    Title: "Project 10: Hash-Hash in C",
+                    id: 11,
+                    Title: "Project 11: Hash-Hash in C",
                     Image: mutex,
                     Image1: "../assets/C.png",
                     About: "I experimented 3 different hash table implementations in which the base is the serial hash implementation while the others are not serial. In theory, V1 should be slower than base while V2 is way faster than V1 and base combined.",
