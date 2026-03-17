@@ -338,14 +338,15 @@ const _schedule = () => {
   }
 };
 
-const toggleRave = () => {
+const toggleRave = async () => {
   if (raveOn.value) {
     clearInterval(_raveTimer); _raveTimer = null;
     raveOn.value = false;
   } else {
     const ctx = _getCtx();
-    if (ctx.state === 'suspended') ctx.resume();
-    _nextBeat = ctx.currentTime + 0.05; _beat = 0;
+    // iOS Safari & Android Chrome require await before AudioContext produces sound
+    if (ctx.state !== 'running') await ctx.resume();
+    _nextBeat = ctx.currentTime + 0.1; _beat = 0;
     _schedule();
     _raveTimer = setInterval(_schedule, 50);
     raveOn.value = true;
