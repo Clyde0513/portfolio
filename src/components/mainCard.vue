@@ -268,6 +268,90 @@ const fetchRandomBibleVerse = async () => {
 
 const closeBibleVerse = () => { showBibleVerse.value = false; };
 
+// ── Rave Music (Web Audio API) ────────────────────────────────────────────────
+const raveOn = ref(false);
+let _audioCtx = null;
+let _raveTimer = null;
+let _nextBeat = 0;
+let _beat = 0;
+const BPM = 140;
+
+const _getCtx = () => {
+  if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return _audioCtx;
+};
+
+const _kick = (ctx, t) => {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.frequency.setValueAtTime(160, t);
+  o.frequency.exponentialRampToValueAtTime(0.001, t + 0.5);
+  g.gain.setValueAtTime(1.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+  o.start(t); o.stop(t + 0.5);
+};
+
+const _noise = (ctx, dur) => {
+  const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+  const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+};
+
+const _snare = (ctx, t) => {
+  const src = ctx.createBufferSource(); src.buffer = _noise(ctx, 0.15);
+  const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1000;
+  const g = ctx.createGain(); src.connect(f); f.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+  src.start(t); src.stop(t + 0.15);
+};
+
+const _hihat = (ctx, t, open = false) => {
+  const dur = open ? 0.22 : 0.045;
+  const src = ctx.createBufferSource(); src.buffer = _noise(ctx, dur);
+  const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 8000;
+  const g = ctx.createGain(); src.connect(f); f.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.start(t); src.stop(t + dur);
+};
+
+const _bass = (ctx, t, freq) => {
+  const o = ctx.createOscillator(); o.type = 'sawtooth';
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; f.Q.value = 12;
+  const g = ctx.createGain(); o.connect(f); f.connect(g); g.connect(ctx.destination);
+  o.frequency.setValueAtTime(freq, t);
+  f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(100, t + 0.22);
+  g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+  o.start(t); o.stop(t + 0.22);
+};
+
+const _BASS = [80, 80, 100, 60, 80, 90, 80, 120];
+
+const _schedule = () => {
+  const ctx = _getCtx();
+  const sixteenth = (60 / BPM) / 4;
+  while (_nextBeat < ctx.currentTime + 0.2) {
+    const b = _beat % 16;
+    if (b % 4 === 0) _kick(ctx, _nextBeat);
+    if (b === 4 || b === 12) _snare(ctx, _nextBeat);
+    if (b % 2 === 0) _hihat(ctx, _nextBeat, b === 6 || b === 14);
+    if (b % 4 === 0) _bass(ctx, _nextBeat, _BASS[Math.floor(_beat / 2) % 8]);
+    _beat++; _nextBeat += sixteenth;
+  }
+};
+
+const toggleRave = () => {
+  if (raveOn.value) {
+    clearInterval(_raveTimer); _raveTimer = null;
+    raveOn.value = false;
+  } else {
+    const ctx = _getCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    _nextBeat = ctx.currentTime + 0.05; _beat = 0;
+    _schedule();
+    _raveTimer = setInterval(_schedule, 50);
+    raveOn.value = true;
+  }
+};
+
 // ── Lifecycle ─────────────────────────────────────────────────────────────────
 onMounted(() => {
   initParticles();
@@ -278,16 +362,23 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', updateScrollProgress);
   clearTimeout(typeTimer);
+  if (_raveTimer) clearInterval(_raveTimer);
+  if (_audioCtx) { _audioCtx.close(); _audioCtx = null; }
 });
 </script>
 
 <template>
-  <div class="wrapper" :class="{ dark: isDark }">
+  <div class="wrapper" :class="{ dark: isDark, rave: raveOn }">
     <canvas class="particles"></canvas>
     <div class="progress-bar" :style="{ width: scrollProgress + '%' }"></div>
 
     <!-- Fixed controls -->
     <div class="fixed-controls">
+      <button class="ctrl-btn rave-btn" :class="{ active: raveOn }" @click="toggleRave" :aria-label="raveOn ? 'Stop rave' : 'Start rave'" title="Rave mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </button>
       <button class="ctrl-btn" @click="toggleTheme" :aria-label="isDark ? 'Light mode' : 'Dark mode'">
         <svg v-if="isDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"/>
@@ -567,6 +658,54 @@ onUnmounted(() => {
 }
 .ctrl-btn svg { width: 18px; height: 18px; }
 .ctrl-btn:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+.fixed-controls { display: flex; flex-direction: column; gap: .5rem; }
+
+/* Rave button */
+.rave-btn.active {
+  border-color: #ff00ff;
+  color: #ff00ff;
+  box-shadow: 0 0 12px #ff00ff88, 0 0 24px #ff00ff44;
+  animation: rave-spin 0.43s linear infinite;
+}
+@keyframes rave-spin {
+  0%   { border-color: #ff00ff; box-shadow: 0 0 14px #ff00ff99; color: #ff00ff; }
+  14%  { border-color: #00ffff; box-shadow: 0 0 14px #00ffff99; color: #00ffff; }
+  28%  { border-color: #ffff00; box-shadow: 0 0 14px #ffff0099; color: #ffff00; }
+  42%  { border-color: #00ff88; box-shadow: 0 0 14px #00ff8899; color: #00ff88; }
+  57%  { border-color: #ff6600; box-shadow: 0 0 14px #ff660099; color: #ff6600; }
+  71%  { border-color: #7b2fff; box-shadow: 0 0 14px #7b2fff99; color: #7b2fff; }
+  85%  { border-color: #ff3366; box-shadow: 0 0 14px #ff336699; color: #ff3366; }
+  100% { border-color: #ff00ff; box-shadow: 0 0 14px #ff00ff99; color: #ff00ff; }
+}
+
+/* Background rave flash */
+.wrapper.rave {
+  animation: rave-bg 0.43s linear infinite;
+}
+@keyframes rave-bg {
+  0%   { background: #0d2535; }
+  14%  { background: #1a0025; }
+  28%  { background: #001a1a; }
+  42%  { background: #001510; }
+  57%  { background: #1a0a00; }
+  71%  { background: #0d003a; }
+  85%  { background: #1a0010; }
+  100% { background: #0d2535; }
+}
+.wrapper.rave:not(.dark) {
+  animation: rave-bg-light 0.43s linear infinite;
+}
+@keyframes rave-bg-light {
+  0%   { background: #f0f5f9; }
+  14%  { background: #f5e8ff; }
+  28%  { background: #e8ffff; }
+  42%  { background: #e8fff5; }
+  57%  { background: #fff3e8; }
+  71%  { background: #f0e8ff; }
+  85%  { background: #ffe8f0; }
+  100% { background: #f0f5f9; }
+}
 
 /* ── Section wrappers ───────────────────────────────────────────────────────── */
 .hero, .section, .pill-nav, .site-footer {
