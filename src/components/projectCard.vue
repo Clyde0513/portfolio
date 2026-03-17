@@ -60,13 +60,13 @@
 
                             <!-- Image gallery -->
                             <div class="gallery">
-                                <img :src="item.Image" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image1" :src="item.Image1" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image2" :src="item.Image2" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image3" :src="item.Image3" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image4" :src="item.Image4" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image5" :src="item.Image5" alt="Screenshot" class="gallery-image">
-                                <img v-if="item.Image6" :src="item.Image6" alt="Screenshot" class="gallery-image">
+                                <img :src="item.Image" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image1" :src="item.Image1" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image2" :src="item.Image2" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image3" :src="item.Image3" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image4" :src="item.Image4" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image5" :src="item.Image5" alt="Screenshot" class="gallery-image" loading="lazy">
+                                <img v-if="item.Image6" :src="item.Image6" alt="Screenshot" class="gallery-image" loading="lazy">
                             </div>
 
                             <!-- Links -->
@@ -625,23 +625,31 @@ export default {
    ===================== */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.6rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
     margin-bottom: 1rem;
 }
 
 .gallery-image {
     width: 100%;
+    max-height: 320px;
     border-radius: 7px;
-    object-fit: cover;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border: 1px solid var(--card-border);
     cursor: default;
 }
 
 .gallery-image:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Single image spans full width */
+.gallery-image:only-child {
+    grid-column: 1 / -1;
+    max-height: 400px;
 }
 
 /* =====================
@@ -725,6 +733,10 @@ export default {
 
     .gallery {
         grid-template-columns: 1fr;
+    }
+
+    .gallery-image {
+        max-height: 260px;
     }
 }
 </style>

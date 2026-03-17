@@ -74,7 +74,8 @@
                                      :key="imgIndex"
                                      :src="image"
                                      class="gallery-image"
-                                     alt="Work sample">
+                                     alt="Work sample"
+                                     loading="lazy">
                             </div>
                         </div>
                     </transition>
@@ -647,22 +648,29 @@ export default {
    ===================== */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
     margin-top: 0.75rem;
 }
 
 .gallery-image {
     width: 100%;
+    max-height: 320px;
     border-radius: 7px;
-    object-fit: cover;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border: 1px solid var(--card-border);
 }
 
 .gallery-image:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-image:only-child {
+    grid-column: 1 / -1;
+    max-height: 400px;
 }
 
 /* =====================
@@ -709,6 +717,10 @@ export default {
 
     .gallery {
         grid-template-columns: 1fr;
+    }
+
+    .gallery-image {
+        max-height: 260px;
     }
 }
 </style>
