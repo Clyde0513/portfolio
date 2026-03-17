@@ -1,72 +1,80 @@
 <template>
     <div class="page-container" :class="theme">
         <canvas class="particles"></canvas>
-        <div class="theme-toggle" @click="toggleTheme">
-            {{ theme === 'dark' ? '☀️' : '🌙' }}
-        </div>
-        <div class="back-button" @click="$router.push('/')">← Go Back</div>
+
+        <button class="theme-toggle" @click="toggleTheme" :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+            <svg v-if="theme === 'dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+
+        <button class="back-button" @click="$router.push('/')">← Back</button>
         <div class="progress-bar" :style="{ width: scrollProgress + '%' }"></div>
+
         <div class="main-container">
-            <div class="internship-card" 
-                 v-for="(internship, index) in internships" 
-                 v-bind:key="index"
-                 :style="{ animationDelay: index * 0.2 + 's' }"
-                 @click="toggleInternship(index)">
-                <div class="card-content">  
-                    <h2 class="dropdown-title">
-                        {{ internship.company }}
-                        <span class="position-title">{{ internship.position }}</span>
-                        <span class="date-badge">{{ internship.period }}</span>
-                    </h2>
-                    
-                    <transition
-                        name="slide-fade"
-                        @enter="startTransition"
-                        @leave="endTransition"
-                    >
-                        <div v-show="activeIndex === index" 
-                             :class="['dropdown-content', { 'visible': activeIndex === index }]"
+            <header class="section-header">
+                <h1 class="section-title">Experience</h1>
+                <div class="section-divider"></div>
+            </header>
+
+            <div class="timeline">
+                <div class="internship-card"
+                     v-for="(internship, index) in internships"
+                     :key="index"
+                     :style="{ animationDelay: index * 0.12 + 's' }"
+                     :class="{ active: activeIndex === index }">
+
+                    <div class="card-header" @click="toggleInternship(index)">
+                        <img v-if="internship.logo" :src="internship.logo" :alt="internship.company" class="company-logo">
+                        <div class="card-meta">
+                            <span class="company-name">{{ internship.company }}</span>
+                            <span class="position-title">{{ internship.position }}</span>
+                        </div>
+                        <div class="card-right">
+                            <span class="date-badge">{{ internship.period }}</span>
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <transition name="slide-fade" @enter="startTransition" @leave="endTransition">
+                        <div v-show="activeIndex === index"
+                             class="dropdown-content"
+                             :class="{ visible: activeIndex === index }"
                              @click.stop>
-                            <div class="internship-details">
-                                <img v-if="internship.logo" :src="internship.logo" alt="Company Logo" class="company-logo">
-                                <div class="description">
-                                    <div v-for="(point, pointIndex) in internship.description" 
-                                         :key="pointIndex" 
-                                         class="description-card"
-                                         :style="{ animationDelay: `${0.2 + (pointIndex * 0.1)}s` }">
-                                        <div class="description-icon">
-                                            <span v-if="pointIndex === 0">🚀</span>
-                                            <span v-else-if="pointIndex === 1">💻</span>
-                                            <span v-else-if="pointIndex === 2">🔍</span>
-                                            <span v-else-if="pointIndex === 3">👥</span>
-                                            <span v-else>📝</span>
-                                        </div>
-                                        <p class="description-text">{{ point }}</p>
-                                    </div>
+                            <ul class="description-list">
+                                <li v-for="(point, pointIndex) in internship.description"
+                                    :key="pointIndex"
+                                    class="description-item">
+                                    {{ point }}
+                                </li>
+                            </ul>
+                            <div class="tech-stack" v-if="internship.technologies && internship.technologies.length">
+                                <div class="tech-tags">
+                                    <span v-for="(tech, techIndex) in internship.technologies"
+                                          :key="techIndex"
+                                          class="tech-tag">{{ tech }}</span>
                                 </div>
-                                <div class="tech-stack" v-if="internship.technologies && internship.technologies.length">
-                                    <h3>Technologies Used:</h3>
-                                    <div class="tech-tags">
-                                        <span v-for="(tech, techIndex) in internship.technologies" 
-                                              :key="techIndex" 
-                                              class="tech-tag">
-                                            {{ tech }}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="project-link" v-if="internship.projectLink">
-                                    <h3>Project Link:</h3>
-                                    <a :href="internship.projectLink" target="_blank" rel="noopener noreferrer" class="link-button">
-                                        🔗 View Live Project
-                                    </a>
-                                </div>
-                                <div class="gallery" v-if="internship.images && internship.images.length">
-                                    <img v-for="(image, imgIndex) in internship.images" 
-                                         :key="imgIndex" 
-                                         :src="image" 
-                                         :class="['gallery-image', `internship-${imgIndex}-image`]" 
-                                         alt="Internship work sample">
-                                </div>
+                            </div>
+                            <div v-if="internship.projectLink" class="project-link">
+                                <a :href="internship.projectLink" target="_blank" rel="noopener noreferrer" class="link-button">
+                                    View Project ↗
+                                </a>
+                            </div>
+                            <div class="gallery" v-if="internship.images && internship.images.length">
+                                <img v-for="(image, imgIndex) in internship.images"
+                                     :key="imgIndex"
+                                     :src="image"
+                                     class="gallery-image"
+                                     alt="Work sample">
                             </div>
                         </div>
                     </transition>
@@ -95,15 +103,30 @@ import quantumLayer from '@/assets/QuantumLayer.png';
 import mainQCSA from '@/assets/mainQCSA.png';
 import aboutQCSA from '@/assets/aboutQCSA.png';
 import galleryQCSA from '@/assets/galleryQCSA.png';
+import qmprot from '@/assets/qmprot.png';
 
 export default {
     data() {
         return {
             theme: 'dark',
             internships: [
+                {
+                    company: "Freelance, Los Angeles",
+                    position: "Student Researcher: Comparing VQEs with QMProt Dataset",
+                    period: "Aug 2025 - Present",
+                    logo: qmprot,
+                    description: [
+                        "Implemented Classically Boosted VQE (CB-VQE) using Hadamard test circuits to compute 2×2 projected Hamiltonian subspace, achieving consistent energy improvements (0.6–22 Ha) over standard VQE across 5 amino acid molecules through generalized eigenvalue post-processing",
+                        "Implemented Hamiltonian Variational Ansatz (HVA) with greedy Pauli term partitioning into commuting groups, reducing variational parameters by 80% (6 vs 30) while maintaining 80% convergence rate through physics-informed time-evolution operators",
+                        "Debugged critical Hamiltonian parsing pipeline that was dropping 99.9% of multi-qubit Pauli operators due to incorrect OpenFermion format handling, fixed active-space truncation wire remapping, and corrected HF reference energy calculations for truncated systems",
+                    ],
+                    technologies: ["Python", "Pennylane", "Quantum Chemistry", "OpenFermion", "Git"],
+                    projectLink: "https://github.com/sanskriti-ss/qmprot_gse",
+                    images: [] // Add project images if available
+                },
                   {
                     company: "Quantum Computing Student Association, UCLA",
-                    position: "Web Developer",
+                    position: "Tech Lead Full-Stack Developer",
                     period: "Jun 2025 - Present",
                     logo: qcsaLogo, 
                     description: [
@@ -111,6 +134,7 @@ export default {
                         "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launched Fall 2025: https://qcsa-ucla.org",
                         "Co-Lead to a Qiskit Fall Fest at UCLA and co-made its website through https://qiskit-fall-fest-ucla.vercel.app/. In this event, I've mainly handled most of the tech side + logistics during the event",
                         "Co-Organized to our recent event called QuARC (https://quarc.squarespace.com/). I've also helped its website, emailed speakers and participants regarding logistics and provided some participants fee waivers, and helped with tech maintenance during the event. Additionally, this amazing event had 150+ attendees with 12+ speakers from Google Quantum, IBM, Aqora, BlueQubit, Alice and Bob, and Quantum Elements!",
+                        "Led development of a full-stack website for QDC, coordinating with maintainers, educators, and other industry leaders featuring GOOGLE and NVIDIA and deploying scalable features",
                     ],
                     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
                     projectLink: "https://qcsa-ucla.org",
@@ -119,14 +143,14 @@ export default {
                 {
                     company: "Fetch.ai",
                     position: "Student Researcher",
-                    period: "May 2025 - Present",
+                    period: "May 2025 - March 2026",
                     logo: fetch, // Add Fetch.ai logo if available
                     description: [
-                        "Preprocessed and validated 230+ protein-ligand complexes from PDBBind database, implementing comprehensive 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel for machine learning applications",
-                        "Collaborated on fine-tuning classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting RMSE of 1.1 and R2 of 0.59+ for model evaluation metrics",
-                        "Collaborated on a Fusion Model development, integrating 3D-CNN and SGCNN weight extraction with quantum layer simulation using Qiskit framework to enhance binding energy prediction accuracy through quantum-classical hybrid approaches"
+                        "Preprocessed and validated 5200+ protein-ligand complexes from the 2021 PDBBind database, implementing comprehensive 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel for machine learning applications",
+                        "Collaborated on fine-tuning classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting adjusted R2 of 0.91+ for model evaluation metrics",
+                        "Collaborated on a Fusion Model development, integrating 3D-CNN and SGCNN weight extraction with 2 quantum layers simulation using Pennylane framework to enhance binding energy prediction accuracy through quantum-classical hybrid approaches"
                     ],
-                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "3D-CNN", "Quantum Computing", "Chimera"],
+                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "3D-CNN", "Quantum Computing", "Chimera", "Pennylane"],
                     projectLink: "https://docs.google.com/presentation/d/1tRTiS26-27IkfnT4mmIx26rzXX2XfFug6AiHyBj-CK8/edit",
                     images: [original_protein, preprocessing, CNN, quantumLayer] // Add project images if available
                 },
@@ -280,475 +304,411 @@ export default {
 </script>
 
 <style scoped>
+/* =====================
+   CSS Variables / Theming
+   ===================== */
 .page-container {
     min-height: 100vh;
     position: relative;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .page-container.dark {
-    background-color: #163f4b;
-    color: white;
+    --bg: #0d2535;
+    --text-primary: #cce0ec;
+    --text-secondary: #7aaabf;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --card-hover-border: rgba(74, 159, 200, 0.35);
+    --accent: #5eb8de;
+    --accent-subtle: rgba(74, 159, 200, 0.1);
+    --accent-border: rgba(74, 159, 200, 0.28);
+    --tag-text: #7dd3f0;
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --ui-bg: rgba(255, 255, 255, 0.06);
+    --ui-bg-hover: rgba(255, 255, 255, 0.11);
+    background-color: var(--bg);
+    color: var(--text-primary);
 }
 
 .page-container.light {
-    background-color: #e0e8f1;
-    color: #333;
+    --bg: #f0f5f9;
+    --text-primary: #182635;
+    --text-secondary: #4a6678;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-hover-border: rgba(26, 111, 160, 0.3);
+    --accent: #1a6fa0;
+    --accent-subtle: rgba(26, 111, 160, 0.08);
+    --accent-border: rgba(26, 111, 160, 0.25);
+    --tag-text: #1a6fa0;
+    --ui-border: rgba(0, 0, 0, 0.1);
+    --ui-bg: rgba(0, 0, 0, 0.04);
+    --ui-bg-hover: rgba(0, 0, 0, 0.08);
+    background-color: var(--bg);
+    color: var(--text-primary);
 }
 
+/* =====================
+   Fixed UI Elements
+   ===================== */
+.particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    z-index: 101;
+    transition: width 0.1s linear;
+}
+
+.back-button,
 .theme-toggle {
     position: fixed;
     top: 20px;
-    right: 20px;
-    padding: 10px;
+    background: var(--ui-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--ui-border);
+    border-radius: 7px;
+    color: var(--text-primary);
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    z-index: 100;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    font-family: inherit;
+}
+
+.back-button {
+    left: 20px;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+}
+
+.theme-toggle {
+    right: 20px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-    z-index: 100;
+    padding: 0;
 }
 
+.back-button:hover,
 .theme-toggle:hover {
-    transform: scale(1.1);
+    background: var(--ui-bg-hover);
+    border-color: var(--accent-border);
 }
 
+.theme-toggle svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--text-primary);
+}
+
+/* =====================
+   Layout
+   ===================== */
 .main-container {
-    max-width: 900px;
-    margin: 80px auto 0;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================
+   Section Header
+   ===================== */
+.section-header {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.6rem;
+    color: var(--text-primary);
+}
+
+.section-divider {
+    height: 2px;
+    width: 48px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    border-radius: 2px;
+}
+
+/* =====================
+   Timeline / Cards
+   ===================== */
+.timeline {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    gap: 0.75rem;
 }
 
 .internship-card {
-    background-color: rgba(119, 163, 187, 0.9);
-    border-radius: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
     opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.6s ease forwards;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
+    transform: translateY(14px);
+    animation: fadeInUp 0.45s ease forwards;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.internship-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+.internship-card:hover,
+.internship-card.active {
+    border-left-color: var(--accent);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 4px 24px rgba(74, 159, 200, 0.08);
 }
 
-.card-content {
-    padding: 1.5rem;
-}
-
-.dropdown-title {
-    font-size: 1.5rem;
-    color: #0f4f79;
+/* =====================
+   Card Header
+   ===================== */
+.card-header {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    transition: all 0.3s ease;
-    position: relative;
-    padding-bottom: 0.5rem;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.company-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 3px;
+}
+
+.card-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.company-name {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .position-title {
-    font-size: 1rem;
-    color: #0365c7;
-    font-weight: bolder;
-    margin-left: 8px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    opacity: 0.72;
+}
+
+.card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    flex-shrink: 0;
 }
 
 .date-badge {
-    margin-left: auto;
-    background: rgba(41, 128, 185, 0.2);
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    color: #2c3e50;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    font-weight: 500;
 }
 
-.dropdown-title:hover {
-    color: #2980b9;
-    transform: translateX(10px);
+.chevron {
+    width: 15px;
+    height: 15px;
+    color: var(--text-secondary);
+    transition: transform 0.25s ease;
 }
 
+.internship-card.active .chevron {
+    transform: rotate(180deg);
+}
+
+/* =====================
+   Dropdown Content
+   ===================== */
 .dropdown-content {
     overflow: hidden;
-    transition: height 0.3s ease-out;
     height: 0;
-    background-color: rgba(92, 170, 198, 0.9);
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin-top: 0.5rem;
+    transition: height 0.3s ease-out;
 }
 
 .dropdown-content.visible {
     height: auto;
-    padding: 1.5rem;
+    padding: 0 1.4rem 1.4rem;
 }
 
-.internship-details {
+/* =====================
+   Description List
+   ===================== */
+.description-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 0.55rem;
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
 }
 
-.company-logo {
-    max-width: 300px;
-    max-height: 80px;
-    object-fit: contain;
-    align-self: center;
-    margin-bottom: 1rem;
+.description-item {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    padding-left: 1.1rem;
+    position: relative;
 }
 
-.description {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1rem;
+.description-item::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    color: var(--accent);
+    font-size: 0.7rem;
 }
 
-.description-card {
-    display: flex;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    padding: 1rem;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    opacity: 0;
-    transform: translateY(10px);
-    animation: fadeInUp 0.5s ease forwards;
-    border-left: 4px solid #3498db;
-}
-
-.description-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-    background: rgba(255, 255, 255, 0.25);
-}
-
-.description-icon {
-    font-size: 1.5rem;
-    margin-right: 1rem;
-    min-width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.description-text {
-    color: #03181d;
-    line-height: 1.6;
-    font-size: 1rem;
-    margin: 0;
-    flex: 1;
-}
-
-/* Dark and Light mode specific styles for descriptions */
-.light .description-card {
-    background: rgba(41, 128, 185, 0.1);
-    border-left: 4px solid #2980b9;
-}
-
-.light .description-text {
-    color: #333;
-}
-
-.light .description-card:hover {
-    background: rgba(41, 128, 185, 0.2);
-}
-
-.description-point {
-    display: none;
-}
-
-/* Responsive styles for description cards */
-@media (max-width: 768px) {
-    .description-card {
-        padding: 0.8rem;
-    }
-    
-    .description-icon {
-        font-size: 1.3rem;
-        margin-right: 0.8rem;
-    }
-}
-
+/* =====================
+   Tech Tags
+   ===================== */
 .tech-stack {
-    margin-top: 1rem;
-}
-
-.tech-stack h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-    color: #0f4f79;
+    margin-bottom: 1rem;
 }
 
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
 }
 
 .tech-tag {
-    background: rgba(41, 128, 185, 0.2);
-    padding: 6px 12px;
-    border-radius: 30px;
-    font-size: 0.8rem;
-    color: #0f4f79;
+    font-size: 0.72rem;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--accent-subtle);
+    border: 1px solid var(--accent-border);
+    color: var(--tag-text);
+    letter-spacing: 0.02em;
 }
 
+/* =====================
+   Project Link
+   ===================== */
 .project-link {
-    margin-top: 1rem;
-}
-
-.project-link h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-    color: #0f4f79;
+    margin-bottom: 1rem;
 }
 
 .link-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: white;
+    display: inline-block;
+    font-size: 0.825rem;
+    font-weight: 500;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
     text-decoration: none;
-    border-radius: 25px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    background: var(--accent-subtle);
+    border: 1px solid var(--accent-border);
+    color: var(--tag-text);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    letter-spacing: 0.01em;
 }
 
 .link-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
-    background: linear-gradient(135deg, #2980b9, #1f5582);
+    background: rgba(74, 159, 200, 0.18);
+    border-color: var(--accent);
 }
 
-.link-button:active {
-    transform: translateY(0);
-}
-
-/* Light mode styles for project link */
-.light .project-link h3 {
-    color: #2980b9;
-}
-
-.light .link-button {
-    background: linear-gradient(135deg, #2980b9, #1f5582);
-}
-
-.light .link-button:hover {
-    background: linear-gradient(135deg, #1f5582, #174c73);
-}
-
+/* =====================
+   Gallery
+   ===================== */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
 }
 
 .gallery-image {
-    width: 75%;
-    border-radius: 20px;
-    transition: transform 0.3s ease;
-    display: block;
-    margin: 0 auto; /* Centers the image horizontally */
-}
-
-/* Custom styling for UCLA Health internship images */
-/* .internship-0-image {
-    max-width: 85%;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    border: 2px solid rgba(52, 152, 219, 0.5);
-}
-
-/* First image in UCLA Health - potentially the logo */
-/* .internship-0-image:first-child {
-    max-width: 300px;
-    max-height: 120px;
-    object-fit: contain;
-    margin-bottom: 1.5rem;
-    box-shadow: none;
-    border: none;
-} */
-
-/* Custom styling for PIES internship images */
-/* .internship-1-image {
-    max-width: 70%;
-    border-radius: 30px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-    border: 3px solid rgba(41, 128, 185, 0.3);
-} */
-
-/* First image in PIES - potentially the logo */
-/* .internship-1-image:first-child {
-    max-width: 250px;
-    max-height: 100px;
-    object-fit: contain;
-    margin-bottom: 1.5rem;
-    border: none;
-    box-shadow: none;
-} */ 
-
-/* Hover effects for each internship */
-.internship-0-image:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.internship-1-image:hover {
-    transform: scale(1.08);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-/* Responsive adjustments for gallery images */
-@media (max-width: 768px) {
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-    
-    .internship-0-image,
-    .internship-1-image {
-        max-width: 100%;
-    }
-}
-
-.back-button {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    padding: 0.75rem 1.5rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 8px;
-    color: rgb(146, 169, 203);
-    cursor: pointer;
-    z-index: 100;
-    transition: all 0.3s ease;
-}
-
-.back-button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-}
-
-.progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    background-color: #2980b9;
-    z-index: 101;
-    transition: width 0.25s ease;
-}
-
-.particles {
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
+    border-radius: 7px;
+    object-fit: cover;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--card-border);
 }
 
-/* Animations */
+.gallery-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================
+   Animations
+   ===================== */
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-    transition: all 0.5s ease;
-    opacity: 1;
-    transform: translateY(0);
+    transition: opacity 0.3s ease;
 }
 
 .slide-fade-enter-from,
 .slide-fade-leave-to {
-    height: 0;
     opacity: 0;
-    transform: translateY(-10px);
 }
 
-/* Dark and Light mode specific styles */
-.light .internship-card {
-    background-color: rgba(255, 255, 255, 0.8);
-}
-
-.light .dropdown-title {
-    color: #2980b9;
-}
-
-.light .dropdown-content {
-    background-color: rgba(255, 255, 255, 0.9);
-}
-
-.light .description-point {
-    color: #333;
-}
-
-.light .tech-tag {
-    background: rgba(41, 128, 185, 0.1);
-    color: #2980b9;
-}
-
-.light .back-button {
-    color: #2980b9;
-    background-color: rgba(0, 0, 0, 0.05);
-}
-
-@media (max-width: 768px) {
+/* =====================
+   Responsive
+   ===================== */
+@media (max-width: 640px) {
     .main-container {
+        padding: 5rem 1rem 3rem;
+    }
+
+    .card-header {
+        gap: 0.75rem;
         padding: 1rem;
-        margin-top: 100px;
     }
-    
-    .dropdown-title {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
+
+    .company-logo {
+        width: 28px;
+        height: 28px;
     }
-    
-    .date-badge {
-        margin-left: 0;
+
+    .card-right {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
     }
-    
-    .tech-tags {
-        justify-content: center;
+
+    .gallery {
+        grid-template-columns: 1fr;
     }
 }
 </style>
