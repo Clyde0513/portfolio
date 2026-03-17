@@ -277,7 +277,15 @@ let _beat = 0;
 const BPM = 140;
 
 const _getCtx = () => {
-  if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!_audioCtx) {
+    _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    // Unlock iOS / Android: play a silent buffer in the user gesture call stack
+    const unlock = _audioCtx.createBuffer(1, 1, _audioCtx.sampleRate);
+    const src = _audioCtx.createBufferSource();
+    src.buffer = unlock;
+    src.connect(_audioCtx.destination);
+    src.start(0);
+  }
   return _audioCtx;
 };
 
@@ -338,19 +346,22 @@ const _schedule = () => {
   }
 };
 
-const toggleRave = async () => {
+const toggleRave = () => {
   if (raveOn.value) {
     clearInterval(_raveTimer); _raveTimer = null;
     raveOn.value = false;
-  } else {
-    const ctx = _getCtx();
-    // iOS Safari & Android Chrome require await before AudioContext produces sound
-    if (ctx.state !== 'running') await ctx.resume();
-    _nextBeat = ctx.currentTime + 0.1; _beat = 0;
+    return;
+  }
+  // Must stay synchronous — async severs iOS user-activation chain
+  const ctx = _getCtx();
+  ctx.resume();          // returns a promise but must NOT await it
+  raveOn.value = true;
+  // Short delay lets the context transition to "running" on mobile
+  setTimeout(() => {
+    _nextBeat = ctx.currentTime + 0.15; _beat = 0;
     _schedule();
     _raveTimer = setInterval(_schedule, 50);
-    raveOn.value = true;
-  }
+  }, 100);
 };
 
 // ── Lifecycle ─────────────────────────────────────────────────────────────────
