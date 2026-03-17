@@ -1,52 +1,83 @@
 <template>
     <div class="page-container" :class="theme">
         <canvas class="particles"></canvas>
-        <div class="theme-toggle" @click="toggleTheme">
-            {{ theme === 'dark' ? '☀️' : '🌙' }}
-        </div>
-        <div class="back-button" @click="$router.push('/')">← Go Back</div>
-        <div class="reminder-button">Reminder: Projects are clickable!</div>
+
+        <button class="theme-toggle" @click="toggleTheme" :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+            <svg v-if="theme === 'dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+
+        <button class="back-button" @click="$router.push('/')">← Back</button>
         <div class="progress-bar" :style="{ width: scrollProgress + '%' }"></div>
+
         <div class="main-container">
-            <div class="project-card" 
-                 v-for="(item, index) in projects" 
-                 v-bind:key="index"
-                 :style="{ animationDelay: index * 0.2 + 's' }"
-                 @click="toggleProject(index)">
-                <div class="card-content">  
-                    <h2 class="dropdown-title"> {{ item.Title }}</h2>
-                    
-                    <transition
-                        name="slide-fade"
-                        @enter="startTransition"
-                        @leave="endTransition"
-                    >
-                        <div v-show="activeIndex === index" 
-                             :class="['dropdown-content', { 'visible': activeIndex === index }]"
+            <header class="section-header">
+                <h1 class="section-title">Projects</h1>
+                <p class="section-subtitle">{{ projects.length }} things I've built</p>
+                <div class="section-divider"></div>
+            </header>
+
+            <div class="project-grid">
+                <div class="project-card"
+                     v-for="(item, index) in projects"
+                     :key="index"
+                     :style="{ animationDelay: index * 0.08 + 's' }"
+                     :class="{ active: activeIndex === index }">
+
+                    <!-- Collapsed header -->
+                    <div class="card-header" @click="toggleProject(index)">
+                        <img :src="item.Image" :alt="item.Title" class="card-thumbnail">
+                        <div class="card-meta">
+                            <span class="project-number">{{ String(index + 1).padStart(2, '0') }}</span>
+                            <span class="project-title">{{ item.Title.replace(/^Project \d+:\s*/, '') }}</span>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </div>
+
+                    <!-- Expanded content -->
+                    <transition name="slide-fade" @enter="startTransition" @leave="endTransition">
+                        <div v-show="activeIndex === index"
+                             class="dropdown-content"
+                             :class="{ visible: activeIndex === index }"
                              @click.stop>
-                            <div class="image-gallery">
-                                <img :src="item.Image" alt="" >
-                                <img v-if="item.Image1" :src="item.Image1" alt="" >
-                            <div class="project-details">
-                                <p class='about-me'>{{ item.About }}</p>
-                                <p class='about-me'>{{ item.About1 }}</p>
-                                <p class='about-me'>{{ item.About2 }}</p>
+
+                            <!-- Description -->
+                            <ul class="description-list">
+                                <li v-if="item.About" class="description-item">{{ item.About }}</li>
+                                <li v-if="item.About1" class="description-item">{{ item.About1 }}</li>
+                                <li v-if="item.About2" class="description-item">{{ item.About2 }}</li>
+                            </ul>
+
+                            <!-- Image gallery -->
+                            <div class="gallery">
+                                <img :src="item.Image" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image1" :src="item.Image1" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image2" :src="item.Image2" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image3" :src="item.Image3" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image4" :src="item.Image4" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image5" :src="item.Image5" alt="Screenshot" class="gallery-image">
+                                <img v-if="item.Image6" :src="item.Image6" alt="Screenshot" class="gallery-image">
                             </div>
-                                <img v-if="item.Image2" :src="item.Image2" alt="">
-                                <img v-if="item.Image3" :src="item.Image3" alt="" >
-                                <img v-if="item.Image4" :src="item.Image4" alt="">
-                                <img v-if="item.Image5" :src="item.Image5" alt="">
-                                <img v-if="item.Image6" :src="item.Image6" alt="">
-                            </div>
-                          
-                            <div class="links">
-                                <a :href="item.Link" target="_blank" class="github-link" @click.stop>
-                                    <img src="../assets/github.png" alt="Github Logo">
-                                    <span>View on GitHub</span>
+
+                            <!-- Links -->
+                            <div class="link-row">
+                                <a v-if="item.Link" :href="item.Link" target="_blank" rel="noopener noreferrer" class="link-button" @click.stop>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                    GitHub ↗
                                 </a>
-                                <a v-if="item.DevpostLink" :href="item.DevpostLink" target="_blank" class="github-link" @click.stop>
-                                    <img src="../assets/devpost.png" alt="Devpost Logo">
-                                    <span>View on Devpost</span>
+                                <a v-if="item.DevpostLink" :href="item.DevpostLink" target="_blank" rel="noopener noreferrer" class="link-button link-devpost" @click.stop>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.436-3.21 6.302-6.456 6.302H7.595zm2.517 2.449v7.714h1.241c2.646 0 3.862-1.55 3.862-3.861.009-2.569-1.096-3.853-3.767-3.853z"/></svg>
+                                    Devpost ↗
                                 </a>
                             </div>
                         </div>
@@ -82,6 +113,8 @@ import VQE from "../assets/VQE.png"
 import vanguard from "../assets/vanguard.png"
 import catholic from "../assets/catholic.png"
 import catholic_1 from "../assets/catholic_1.png"
+import filesystem from "../assets/filesystem.png";
+import cpp from "../assets/c++.png";
 
 export default {
     data() {
@@ -178,7 +211,7 @@ export default {
                     id: 9,
                     Title: "Project 9: Recommender System using C++",
                     Image: recommender,
-                    Image1: "../assets/c++.png",
+                    Image1: cpp,
                     About: "It can recommend up to 100k movies based on its user and movie databases. I used unordered hash map, vectors and an algorithm called Tree Multimap to sort the movie and users from its respective databases and gather recommendations from them based on a certain criteria. So the complexities can range from different kinds of directors, genres, actors, e.g O(Log(D)) to O(log(A))",
                     About1: "",
                     About2: "",
@@ -188,7 +221,7 @@ export default {
                     id: 10,
                     Title: "Project 10: EXT2 Filesystem in C",
                     Image: ext2,
-                    Image1: "../assets/filesystem.png",
+                    Image1: filesystem,
                     About: "Implemented a EXT2 Filesystem in C so that the kernal could mount it. This is a 1 MiB EXT2 FS with 1000 sized blocks and has a space for 128 inodes. It has 4 inodes: the root directory, lost+found directory, 1 regular file called hello+world, and 1 symbolic link that points to hello+world called hello. To test the FileSystem, make a directory called mnt. Then do sudo mount -o loop cs111-base.img mnt to mount your EXT2 filesystem.",
                     About1: "",
                     About2: "",
@@ -198,40 +231,27 @@ export default {
                     id: 11,
                     Title: "Project 11: Hash-Hash in C",
                     Image: mutex,
-                    Image1: "../assets/C.png",
                     About: "I experimented 3 different hash table implementations in which the base is the serial hash implementation while the others are not serial. In theory, V1 should be slower than base while V2 is way faster than V1 and base combined.",
                     About1: "",
                     About2: "",
                     Link: "https://github.com/Clyde0513/Hash-Hash-in-C"
                 }
             ],
-            activeIndex: false,
-            isMobile: false,
+            activeIndex: null,
             scrollProgress: 0
         }
     },
     mounted() {
         this.initParticles();
-        // Initial check for mobile
-        this.checkMobile();
-        // Add resize listener
-        window.addEventListener('resize', this.checkMobile);
-        // Add scroll listener
         window.addEventListener('scroll', this.updateScrollProgress);
         this.theme = localStorage.getItem('theme') || 'dark';
     },
     beforeUnmount() {
-        // Clean up listeners
-        window.removeEventListener('resize', this.checkMobile);
         window.removeEventListener('scroll', this.updateScrollProgress);
     },
     methods: {
-        checkMobile() {
-            this.isMobile = window.innerWidth <= 768;
-        },
         toggleProject(index) {
-            this.activeIndex = this.activeIndex === index ? null : index; // Open or close based on the clicked index
-
+            this.activeIndex = this.activeIndex === index ? null : index;
         },
         startTransition(el) {
             const height = el.scrollHeight;
@@ -319,338 +339,392 @@ export default {
 </script>
 
 <style scoped>
+/* =====================
+   CSS Variables / Theming
+   ===================== */
 .page-container {
     min-height: 100vh;
     position: relative;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .page-container.dark {
-    background-color: #163f4b;
-    color: white;
+    --bg: #0d2535;
+    --text-primary: #cce0ec;
+    --text-secondary: #7aaabf;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --card-hover-border: rgba(74, 159, 200, 0.35);
+    --accent: #5eb8de;
+    --accent-subtle: rgba(74, 159, 200, 0.1);
+    --accent-border: rgba(74, 159, 200, 0.28);
+    --tag-text: #7dd3f0;
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --ui-bg: rgba(255, 255, 255, 0.06);
+    --ui-bg-hover: rgba(255, 255, 255, 0.11);
+    --number-color: rgba(94, 184, 222, 0.25);
+    background-color: var(--bg);
+    color: var(--text-primary);
 }
 
 .page-container.light {
-    background-color: #e0e8f1;
-    color: #333;
+    --bg: #f0f5f9;
+    --text-primary: #182635;
+    --text-secondary: #4a6678;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-hover-border: rgba(26, 111, 160, 0.3);
+    --accent: #1a6fa0;
+    --accent-subtle: rgba(26, 111, 160, 0.08);
+    --accent-border: rgba(26, 111, 160, 0.25);
+    --tag-text: #1a6fa0;
+    --ui-border: rgba(0, 0, 0, 0.1);
+    --ui-bg: rgba(0, 0, 0, 0.04);
+    --ui-bg-hover: rgba(0, 0, 0, 0.08);
+    --number-color: rgba(26, 111, 160, 0.2);
+    background-color: var(--bg);
+    color: var(--text-primary);
 }
 
-.theme-toggle {
-    position: relative;
-    top: -40px;
-    right: 20px;
-    padding: 10px;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-    z-index: 100;
-}
-
-.theme-toggle:hover {
-    transform: scale(1.1);
-}
-
-.page-container {
-    min-height: 100vh;
-    background-color: #163f4b;
-    padding: 4rem 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.main-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    padding: 2rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.project-card {
-    background-color: rgba(119, 163, 187, 0.9);
-    border-radius: 70px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.6s ease forwards;
-    margin-bottom: 2rem;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.card-content {
-    padding: 1.5rem;
-}
-
-.dropdown-title {
-    font-size: 1.5rem;
-    color: #0f4f79;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: all 0.3s ease;
-    position: relative;
-    padding-bottom: 0.5rem;
-}
-
-.dropdown-title:hover {
-    color: #2980b9;
-    transform: translateX(10px);
-}
-
-.click-indicator {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    border-right: 2px solid #0f4f79;
-    border-bottom: 2px solid #0f4f79;
-    transform: translateY(-50%) rotate(45deg);
-    transition: transform 0.3s ease;
-}
-
-.click-indicator.rotated {
-    transform: translateY(-50%) rotate(-135deg);
-}
-
-.dropdown-content {
-    overflow: hidden;
-    transition: height 0.3s ease-out;
-    height: 0;
-    grid-column: span 1; /* Ensure it spans independently */
-    background-color: rgba(92, 170, 198, 0.9);
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 1rem;
-}
-
-.dropdown-content.visible {
-    height: auto;
-    opacity: 1;
-}
-
-.image-gallery {
-    display: grid;
-    gap: 1rem;
-    margin: 1rem 0;
-}
-
-.image-gallery img {
-    width: 100%;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-    opacity: 0;
-    animation: fadeIn 0.6s ease forwards;
-}
-
-.image-gallery img:hover {
-    transform: scale(1.02);
-}
-
-.project-details {
-    margin: 1.5rem 0;
-}
-
-.about-me {
-    color: #03181d;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    opacity: 0;
-    animation: fadeIn 0.6s ease forwards 0.3s;
-}
-
-.github-link {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    color: #0f4f79;
-    transition: transform 0.3s ease;
-}
-
-.github-link:hover {
-    transform: translateY(-2px);
-}
-
-.github-link img {
-    width: 24px;
-    height: 24px;
-}
-
-.back-button, .reminder-button {
-    position: fixed;
-    padding: 0.75rem 1.5rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 8px;
-    color: rgb(146, 169, 203);
-    z-index: 100;
-    transition: all 0.3s ease;
-}
-
-.back-button {
-    top: 2rem;
-    left: 2rem;
-    cursor: pointer;
-}
-
-.reminder-button {
-    top: 2rem;
-    right: 2rem;
-}
-
-.back-button:hover, .reminder-button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-}
-
-.progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    background-color: #2980b9;
-    z-index: 101;
-    transition: width 0.25s ease;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-.expand-enter-active, .expand-leave-active {
-    transition: all 0.5s ease;
-    max-height: 2000px;
-    opacity: 1;
-}
-
-.expand-enter-from, .expand-leave-to {
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-.slide-fade-enter-active,
-.slide-fade-leave-active {
-    transition: all 0.5s ease;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.slide-fade-enter-from,
-.slide-fade-leave-to {
-    height: 0;
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-}
-
-@media (max-width: 768px) {
-    .main-container {
-        grid-template-columns: 1fr;
-        padding: 1rem;
-    }
-    
-    .back-button, .reminder-button {
-        position: relative;
-        top: 0;
-        left: 0;
-        right: 0;
-        margin: 1rem;
-        text-align: center;
-    }
-}
-
+/* =====================
+   Fixed UI Elements
+   ===================== */
 .particles {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     pointer-events: none;
     z-index: 0;
 }
 
-.light .project-card {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #333;
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    z-index: 101;
+    transition: width 0.1s linear;
 }
 
-.light .dropdown-title {
-    color: #2980b9;
+.back-button,
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    background: var(--ui-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--ui-border);
+    border-radius: 7px;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: 100;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    font-family: inherit;
 }
 
-.light .paper-content {
-    background: rgba(255, 255, 255, 0.1);
+.back-button {
+    left: 20px;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
 }
 
-.light .back-button,
-.light .reminder-button {
-    color: #2980b9;
-    background-color: rgba(0, 0, 0, 0.1);
+.theme-toggle {
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
 
-.light .dropdown-content {
-    background: rgba(13, 8, 8, 0.1);
+.back-button:hover,
+.theme-toggle:hover {
+    background: var(--ui-bg-hover);
+    border-color: var(--accent-border);
 }
 
-.light .about-me {
-    color: #333;
+.theme-toggle svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--text-primary);
+}
+
+/* =====================
+   Layout
+   ===================== */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================
+   Section Header
+   ===================== */
+.section-header {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.25rem;
+    color: var(--text-primary);
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.6rem;
+    font-weight: 400;
+}
+
+.section-divider {
+    height: 2px;
+    width: 48px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    border-radius: 2px;
+}
+
+/* =====================
+   Project Grid
+   ===================== */
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: fadeInUp 0.4s ease forwards;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover,
+.project-card.active {
+    border-left-color: var(--accent);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 4px 24px rgba(74, 159, 200, 0.08);
+}
+
+/* =====================
+   Card Header
+   ===================== */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1.3rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.card-thumbnail {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--card-border);
+}
+
+.card-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.project-number {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--number-color);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.project-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.35;
+}
+
+.chevron {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform 0.25s ease;
+}
+
+.project-card.active .chevron {
+    transform: rotate(180deg);
+}
+
+/* =====================
+   Dropdown Content
+   ===================== */
+.dropdown-content {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.3s ease-out;
+}
+
+.dropdown-content.visible {
+    height: auto;
+    padding: 0 1.3rem 1.3rem;
+}
+
+/* =====================
+   Description List
+   ===================== */
+.description-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
+}
+
+.description-item {
+    font-size: 0.86rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    padding-left: 1.1rem;
+    position: relative;
+}
+
+.description-item::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    color: var(--accent);
+    font-size: 0.7rem;
+}
+
+/* =====================
+   Gallery
+   ===================== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.gallery-image {
+    width: 100%;
+    border-radius: 7px;
+    object-fit: cover;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--card-border);
+    cursor: default;
+}
+
+.gallery-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================
+   Link Row
+   ===================== */
+.link-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.link-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    background: var(--accent-subtle);
+    border: 1px solid var(--accent-border);
+    color: var(--tag-text);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    letter-spacing: 0.01em;
+}
+
+.link-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.link-button:hover {
+    background: rgba(74, 159, 200, 0.18);
+    border-color: var(--accent);
+}
+
+/* =====================
+   Animations
+   ===================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+    opacity: 0;
+}
+
+/* =====================
+   Responsive
+   ===================== */
+@media (max-width: 640px) {
+    .main-container {
+        padding: 5rem 1rem 3rem;
+    }
+
+    .card-header {
+        gap: 0.6rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .card-thumbnail {
+        width: 32px;
+        height: 32px;
+    }
+
+    .project-number {
+        font-size: 1rem;
+    }
+
+    .project-title {
+        font-size: 0.84rem;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
