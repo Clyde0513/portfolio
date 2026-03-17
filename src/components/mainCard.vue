@@ -92,7 +92,6 @@ const initParticles = () => {
   const canvas = document.querySelector('.particles');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const particles = [];
 
   const resize = () => {
     canvas.width = window.innerWidth;
@@ -101,15 +100,86 @@ const initParticles = () => {
   window.addEventListener('resize', resize);
   resize();
 
-  class Particle {
+  const RAVE_COLORS = ['#ff00ff','#00ffff','#ff6600','#ffff00','#7b2fff','#00ff88','#ff3366','#33ccff'];
+
+  // ── Shooting Stars ──────────────────────────────────────────────────────────
+  class Star {
+    constructor() { this.reset(true); }
+    reset(initial = false) {
+      // spawn from a random edge or (on init) anywhere on canvas
+      if (initial) {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+      } else {
+        // spawn from random edge
+        const edge = Math.floor(Math.random() * 4);
+        if (edge === 0) { this.x = Math.random() * canvas.width; this.y = -10; }
+        else if (edge === 1) { this.x = canvas.width + 10; this.y = Math.random() * canvas.height; }
+        else if (edge === 2) { this.x = Math.random() * canvas.width; this.y = canvas.height + 10; }
+        else { this.x = -10; this.y = Math.random() * canvas.height; }
+      }
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 7 + 3;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.length = Math.random() * 120 + 60;
+      this.width = Math.random() * 2.5 + 0.8;
+      this.color = RAVE_COLORS[Math.floor(Math.random() * RAVE_COLORS.length)];
+      this.opacity = Math.random() * 0.7 + 0.3;
+      this.life = 1;           // 1 → 0 fade-out
+      this.decay = Math.random() * 0.008 + 0.003;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.life -= this.decay;
+      if (
+        this.life <= 0 ||
+        this.x < -200 || this.x > canvas.width + 200 ||
+        this.y < -200 || this.y > canvas.height + 200
+      ) { this.reset(); }
+    }
+    draw() {
+      const alpha = this.opacity * this.life;
+      // tail gradient
+      const tailX = this.x - this.vx / Math.hypot(this.vx, this.vy) * this.length;
+      const tailY = this.y - this.vy / Math.hypot(this.vx, this.vy) * this.length;
+      const grad = ctx.createLinearGradient(tailX, tailY, this.x, this.y);
+      grad.addColorStop(0, `rgba(255,255,255,0)`);
+      grad.addColorStop(0.5, `${this.color}${Math.round(alpha * 80).toString(16).padStart(2,'0')}`);
+      grad.addColorStop(1, `${this.color}${Math.round(alpha * 255).toString(16).padStart(2,'0')}`);
+
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = this.width;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = this.color;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(this.x, this.y);
+      ctx.stroke();
+
+      // bright head dot
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = `rgba(255,255,255,${alpha * 0.9})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.width * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ── Ambient Dots ────────────────────────────────────────────────────────────
+  class Dot {
     constructor() { this.reset(); }
     reset() {
       this.x = Math.random() * canvas.width;
       this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.8;
-      this.speedY = (Math.random() - 0.5) * 0.8;
-      this.opacity = Math.random() * 0.25 + 0.05;
+      this.size = Math.random() * 1.8 + 0.4;
+      this.speedX = (Math.random() - 0.5) * 0.5;
+      this.speedY = (Math.random() - 0.5) * 0.5;
+      this.opacity = Math.random() * 0.18 + 0.04;
+      this.color = RAVE_COLORS[Math.floor(Math.random() * RAVE_COLORS.length)];
     }
     update() {
       this.x += this.speedX;
@@ -117,18 +187,20 @@ const initParticles = () => {
       if (this.x > canvas.width + 5 || this.x < -5 || this.y > canvas.height + 5 || this.y < -5) this.reset();
     }
     draw() {
-      ctx.fillStyle = `rgba(94,184,222,${this.opacity})`;
+      ctx.fillStyle = this.color + Math.round(this.opacity * 255).toString(16).padStart(2,'0');
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  for (let i = 0; i < 60; i++) particles.push(new Particle());
+  const stars = Array.from({ length: 55 }, () => new Star());
+  const dots  = Array.from({ length: 50 }, () => new Dot());
 
   const animate = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => { p.update(); p.draw(); });
+    dots.forEach(d  => { d.update();  d.draw();  });
+    stars.forEach(s => { s.update(); s.draw(); });
     requestAnimationFrame(animate);
   };
   animate();
@@ -299,7 +371,7 @@ onUnmounted(() => {
           </p>
           <p>
             Most recently I interned at <strong>UCLA Health</strong>, where our team shipped an AI blood pressure
-            digitization tool using GPT enterprise models and HandwrittenOCR — presented to healthcare executives
+            digitization tool using GPT enterprise models and HandwrittenOCR presented to healthcare executives
             in May 2025, with a follow-up phase beginning Fall 2025.
           </p>
           <p>
@@ -319,7 +391,7 @@ onUnmounted(() => {
             <div class="status-dot"></div>
             <div>
               <p class="status-label">Current research</p>
-              <p class="status-value">Comparing VQEs with QMProt dataset — exploring protein structures via quantum techniques</p>
+              <p class="status-value">Comparing VQEs with QMProt dataset: Exploring protein structures via quantum techniques and Pennylane</p>
             </div>
           </div>
 
