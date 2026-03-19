@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import emailjs from '@emailjs/browser';
+import OrbitalViewer from './OrbitalViewer.vue';
 
 // ── Download helpers ──────────────────────────────────────────────────────────
 const error = ref(null);
@@ -518,6 +519,11 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ── QUANTUM ORBITAL ── -->
+    <section class="section">
+      <OrbitalViewer />
     </section>
 
     <!-- ── TECHNOLOGIES ── -->
