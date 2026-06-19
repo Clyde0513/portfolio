@@ -413,7 +413,7 @@ onUnmounted(() => {
         <h1 class="hero-name">Clyde Villacrusis</h1>
         <h2 class="hero-role">{{ displayedRole }}<span class="cursor">|</span></h2>
         <p class="hero-bio">
-          Computer Science &amp; Linguistics student at <strong>UCLA</strong> (Class of 2026), building at the intersection
+          Recent graduated Computer Science &amp; Linguistics at <strong>UCLA</strong> (Class of 2026), building at the intersection
           of full-stack engineering, quantum computing research, and AI.
         </p>
 
