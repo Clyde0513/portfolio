@@ -120,6 +120,8 @@ export default {
                         "Implemented Classically Boosted VQE (CB-VQE) using Hadamard test circuits to compute 2×2 projected Hamiltonian subspace, achieving consistent energy improvements (0.6–22 Ha) over standard VQE across 5 amino acid molecules through generalized eigenvalue post-processing",
                         "Implemented Hamiltonian Variational Ansatz (HVA) with greedy Pauli term partitioning into commuting groups, reducing variational parameters by 80% (6 vs 30) while maintaining 80% convergence rate through physics-informed time-evolution operators",
                         "Debugged critical Hamiltonian parsing pipeline that was dropping 99.9% of multi-qubit Pauli operators due to incorrect OpenFermion format handling, fixed active-space truncation wire remapping, and corrected HF reference energy calculations for truncated systems",
+                        "Developed a comprehensive benchmarking framework to compare VQE, CB-VQE, and HVA performance on the QMProt dataset, analyzing convergence rates, energy accuracy, and computational resource requirements across 10+ molecular systems",
+                        "Submitted an arXiv preprint on the findings, highlighting the advantages of CB-VQE and HVA for near-term quantum chemistry simulations and proposing future directions for hybrid quantum-classical algorithms",
                     ],
                     technologies: ["Python", "Pennylane", "Quantum Chemistry", "OpenFermion", "Git"],
                     projectLink: "https://github.com/sanskriti-ss/qmprot_gse",
