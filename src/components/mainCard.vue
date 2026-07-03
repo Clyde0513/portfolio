@@ -469,23 +469,23 @@ onUnmounted(() => {
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I'm a Computer Science &amp; Linguistics double major at UCLA graduating Spring 2026.
-            My work spans <strong>full-stack web development</strong>, <strong>quantum computing research</strong>,
+            I'm a Computer Science &amp; Linguistics double major at UCLA graduated Spring 2026.
+            My work spans <strong>full-stack web applications</strong>, <strong>quantum computing research</strong>,
             and <strong>ML-driven applications</strong>.
           </p>
           <p>
-            Most recently I interned at <strong>UCLA Health</strong>, where our team shipped an AI blood pressure
+            During my sophomore to junior year, I interned at <strong>UCLA Health</strong>, where our team shipped an AI blood pressure
             digitization tool using GPT enterprise models and HandwrittenOCR presented to healthcare executives
             in May 2025, with a follow-up phase beginning Fall 2025.
           </p>
           <p>
-            I'm a <strong>Tech Lead</strong> at the Quantum Computing Student Association (UCLA),
-            co-organized <strong>QuARC</strong> (150+ attendees, 12+ speakers from Google Quantum, IBM, Aqora),
+            I was a <strong>Tech Lead</strong> at the Quantum Computing Student Association (UCLA),
+            co-organized <strong>QuARC</strong> &amp; <strong>QDC (Quantum Device Consortium)</strong> (400+ attendees, 30+ speakers from Google Quantum, IBM, Aqora, QBlox, and more),
             and led a 3-person development team at <strong>AIA</strong> building the Palisades Architects Connection platform.
           </p>
           <p>
-            Outside of tech, I'm Co-Executive Director of <strong>KAWAN</strong> (Filipino-Catholic Club)
-            and an active member of <strong>PIES</strong>.
+            Outside of tech, I was Co-Executive Director of <strong>KAWAN</strong> (Filipino-Catholic Club)
+            and was an active member of <strong>PIES</strong>.
             <span class="cross-icon" @click="fetchRandomBibleVerse" title="Click for a Bible verse">✝</span>
           </p>
         </div>
