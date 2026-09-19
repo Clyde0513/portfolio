@@ -114,7 +114,7 @@ export default {
                 {
                     company: "Freelance, Los Angeles",
                     position: "Student Researcher: Comparing VQEs with QMProt Dataset",
-                    period: "Aug 2025 - Present",
+                    period: "May 2025 - June 2026",
                     logo: qmprot,
                     description: [
                         "Implemented Classically Boosted VQE (CB-VQE) using Hadamard test circuits to compute 2×2 projected Hamiltonian subspace, achieving consistent energy improvements (0.6–22 Ha) over standard VQE across 5 amino acid molecules through generalized eigenvalue post-processing",
@@ -130,7 +130,7 @@ export default {
                   {
                     company: "Quantum Computing Student Association, UCLA",
                     position: "Tech Lead Full-Stack Developer",
-                    period: "Jun 2025 - Present",
+                    period: "May 2025 - June 2026",
                     logo: qcsaLogo, 
                     description: [
                         "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
@@ -146,7 +146,7 @@ export default {
                 {
                     company: "Fetch.ai",
                     position: "Student Researcher",
-                    period: "May 2025 - March 2026",
+                    period: "May 2025 - June 2026",
                     logo: fetch, // Add Fetch.ai logo if available
                     description: [
                         "Preprocessed and validated 5200+ protein-ligand complexes from the 2021 PDBBind database, implementing comprehensive 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel for machine learning applications",

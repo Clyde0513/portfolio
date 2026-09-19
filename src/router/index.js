@@ -6,28 +6,32 @@ import InternshipCard from '../components/InternshipCard.vue';
 import ClassesCard from '../components/ClassesCard.vue';
 
 const routes = [
-  { path: '/', name: 'Clyde\'s website', component: mainCard, meta: {title: 'Clyde\'s website'} },
-  { path: '/projects', component: projectCard },
-  { path: '/research', component: research },
+  { path: '/', name: 'Clyde\'s website', component: mainCard, meta: {title: 'Clyde Villacrusis — Developer & Researcher'} },
+  { path: '/projects', component: projectCard, meta: { title: 'Projects — Clyde Villacrusis' } },
+  { path: '/research', component: research, meta: { title: 'Research — Clyde Villacrusis' } },
   {
     path: '/interests',
     name: 'interests',
-    component: () => import('../views/InterestsView.vue')
+    component: () => import('../views/InterestsView.vue'),
+    meta: { title: 'Interests — Clyde Villacrusis' }
   },
   {
     path: '/checkers',
     name: 'checkers',
-    component: () => import('../components/checkersPage.vue')
+    component: () => import('../components/checkersPage.vue'),
+    meta: { title: 'AI Checkers — Clyde Villacrusis' }
   },
   {
     path: '/internships',
     name: 'Internships',
-    component: InternshipCard
+    component: InternshipCard,
+    meta: { title: 'Experience — Clyde Villacrusis' }
   },
   {
     path: '/classes',
     name: 'Classes',
-    component: ClassesCard
+    component: ClassesCard,
+    meta: { title: 'Courses — Clyde Villacrusis' }
   }
 ];
 

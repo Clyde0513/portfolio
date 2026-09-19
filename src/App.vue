@@ -31,17 +31,18 @@ export default {
 </script>
 
 <style>
-/* Add global styles for the entire app */
+html {
+  scroll-behavior: smooth;
+  background: #0d0d12;
+}
 body {
   margin: 0;
-  background-color: #163f4b; /* Change the background color here */
+  min-width: 320px;
+  background-color: #0d0d12;
 }
 #app {
-  font-family: 'Times New Roman', Times, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 0px;
+  min-height: 100vh;
 }
 </style>

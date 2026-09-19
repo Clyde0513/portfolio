@@ -123,7 +123,7 @@ export default {
             projects: [
                 {
                     id: 1,
-                    Title: "Project 1: Fit4You - Cross-Platform Mobile Fitness App",
+                    Title: "Project 1: Fitica - Cross-Platform Mobile Fitness App",
                     Image: home_page,
                     Image1: creation_workout,
                     Image2: progress,
