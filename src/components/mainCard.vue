@@ -82,7 +82,7 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
     <section id="top" class="hero section-shell">
       <div class="hero-copy">
         <div class="queue-label"><span>PLAYER CARD</span><span>Bay Area · PST</span></div>
-        <p class="kicker">HELLO, I’M CLYDE</p>
+        <p class="kicker">HELLO, I’M CLYDE (add me on val too: clyde IU STAN#iu13)</p>
         <h1>I build fun and awesome<br><em>systems that work</em></h1>
         <p class="hero-intro">Computer Science &amp; Linguistics graduate from UCLA, now pursuing an online M.S. at Georgia Tech. I work across full-stack engineering, AI, and quantum computing.</p>
         <div class="hero-actions">
