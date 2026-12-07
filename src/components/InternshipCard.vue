@@ -66,7 +66,7 @@
                             </div>
                             <div v-if="internship.projectLink" class="project-link">
                                 <a :href="internship.projectLink" target="_blank" rel="noopener noreferrer" class="link-button">
-                                    View Project ↗
+                                    {{ internship.linkLabel || 'View Project' }} ↗
                                 </a>
                             </div>
                             <div class="gallery" v-if="internship.images && internship.images.length">
@@ -101,10 +101,11 @@ import original_protein from '@/assets/original_protein.png';
 import preprocessing from '@/assets/preprocessing.png';
 import CNN from '@/assets/CNN.png';
 import quantumLayer from '@/assets/QuantumLayer.png';
-import mainQCSA from '@/assets/mainQCSA.png';
 import aboutQCSA from '@/assets/aboutQCSA.png';
 import galleryQCSA from '@/assets/galleryQCSA.png';
 import qmprot from '@/assets/qmprot.png';
+import fitica from '@/assets/home_page.png';
+import { quantumProjects } from '@/data/quantumProjects';
 
 export default {
     data() {
@@ -112,98 +113,133 @@ export default {
             theme: 'dark',
             internships: [
                 {
+                    company: "Quantum Computing Student Association at UCLA",
+                    position: "Technical Advisor",
+                    period: "2026 – Present",
+                    logo: qcsaLogo,
+                    description: [
+                        "Advise current QCSA developers on architecture, technical decisions, and deployment for event platforms and internal tools.",
+                        "Work with QCSA leadership, developers, speakers, and industry partners to plan features and troubleshoot live events."
+                    ],
+                    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Vercel"],
+                    projectLink: "https://www.qcsa-ucla.org/",
+                    linkLabel: "Visit QCSA"
+                },
+                {
+                    company: "Quantum Computing Student Association at UCLA",
+                    position: "Web Development Tech Lead",
+                    period: "May 2025 – June 2026",
+                    logo: qcsaLogo,
+                    description: [
+                        "Led full-stack development for UCLA QCSA and the Quantum Device Consortium and contributed to the cross-campus QCSA nonprofit website.",
+                        "Built and deployed registration and payment workflows with server-side validation, PostgreSQL persistence, and Stripe, supporting 1,000+ paid registrations across QCSA and QDC events.",
+                        "Co-led UCLA’s 2025 Qiskit Fall Fest and helped organize QuARC, supporting web development and event logistics."
+                    ],
+                    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Vercel"],
+                    projectLink: "https://qdc-qcsa.org/",
+                    linkLabel: "Visit QDC",
+                    images: [...quantumProjects.map(project => project.image), aboutQCSA, galleryQCSA]
+                },
+                {
+                    company: "Fitica · Freelance",
+                    position: "Software Lead Developer",
+                    period: "August 2025 – Present",
+                    description: [
+                        "Lead development of an iOS fitness companion built with React Native and TypeScript, with AWS Lambda and DynamoDB for the serverless backend and Flowise for personalized workout generation.",
+                        "Built workout and nutrition tracking, progress analytics, a leaderboard, authentication, and a food diary with Supabase search."
+                    ],
+                    technologies: ["React Native", "TypeScript", "AWS Lambda", "DynamoDB", "Flowise", "Supabase"],
+                    images: [fitica]
+                },
+                {
                     company: "Freelance, Los Angeles",
-                    position: "Student Researcher: Comparing VQEs with QMProt Dataset",
-                    period: "May 2025 - June 2026",
+                    position: "Student Researcher · Benchmarking VQEs with QMProt",
+                    period: "August 2025 – Present",
                     logo: qmprot,
                     description: [
+                        "Co-authored an arXiv preprint benchmarking VQE algorithms for amino-acid ground-state energies, contributing code, experiments, analysis, writing, and editing.",
                         "Implemented Classically Boosted VQE (CB-VQE) using Hadamard test circuits to compute 2×2 projected Hamiltonian subspace, achieving consistent energy improvements (0.6–22 Ha) over standard VQE across 5 amino acid molecules through generalized eigenvalue post-processing",
                         "Implemented Hamiltonian Variational Ansatz (HVA) with greedy Pauli term partitioning into commuting groups, reducing variational parameters by 80% (6 vs 30) while maintaining 80% convergence rate through physics-informed time-evolution operators",
                         "Debugged critical Hamiltonian parsing pipeline that was dropping 99.9% of multi-qubit Pauli operators due to incorrect OpenFermion format handling, fixed active-space truncation wire remapping, and corrected HF reference energy calculations for truncated systems",
-                        "Developed a comprehensive benchmarking framework to compare VQE, CB-VQE, and HVA performance on the QMProt dataset, analyzing convergence rates, energy accuracy, and computational resource requirements across 10+ molecular systems",
-                        "Submitted an arXiv preprint on the findings, highlighting the advantages of CB-VQE and HVA for near-term quantum chemistry simulations and proposing future directions for hybrid quantum-classical algorithms",
                     ],
-                    technologies: ["Python", "Pennylane", "Quantum Chemistry", "OpenFermion", "Git"],
+                    technologies: ["Python", "PennyLane", "Quantum Chemistry", "OpenFermion", "Git"],
                     projectLink: "https://github.com/sanskriti-ss/qmprot_gse",
-                    images: [] // Add project images if available
+                    linkLabel: "View Research Code"
                 },
-                  {
-                    company: "Quantum Computing Student Association, UCLA",
-                    position: "Tech Lead Full-Stack Developer",
-                    period: "May 2025 - June 2026",
-                    logo: qcsaLogo, 
+                {
+                    company: "UCLA · Bruin Esports Gaming Lounge",
+                    position: "Esports Facility Operations Assistant",
+                    period: "October 2025 – August 2026",
                     description: [
-                        "Collaborating with the QCSA Board and dev team on technical architecture and feature planning for organization's web platform using Next.js, TypeScript, Supabase, and Stripe integration",
-                        "Contributing to full-stack development roadmap and UI/UX design decisions for student engagement platform launched Fall 2025: https://qcsa-ucla.org",
-                        "Co-Lead to a Qiskit Fall Fest at UCLA and co-made its website through https://qiskit-fall-fest-ucla.vercel.app/. In this event, I've mainly handled most of the tech side + logistics during the event",
-                        "Co-Organized to our recent event called QuARC (https://quarc.squarespace.com/). I've also helped its website, emailed speakers and participants regarding logistics and provided some participants fee waivers, and helped with tech maintenance during the event. Additionally, this amazing event had 150+ attendees with 12+ speakers from Google Quantum, IBM, Aqora, BlueQubit, Alice and Bob, and Quantum Elements!",
-                        "Led development of a full-stack website for QDC, coordinating with maintainers, educators, and other industry leaders featuring GOOGLE and NVIDIA and deploying scalable features",
+                        "Supported daily operations and special events, managed guest check-ins, and coordinated with staff during peak hours.",
+                        "Set up and troubleshot gaming PCs, consoles, and peripherals during live events."
                     ],
-                    technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel", "GitHub"],
-                    projectLink: "https://qcsa-ucla.org",
-                    images: [mainQCSA, aboutQCSA, galleryQCSA], 
+                    projectLink: "https://www.asucla.ucla.edu/alienware-bruins-esports-gaming-lounge",
+                    linkLabel: "Visit the Gaming Lounge"
                 },
                 {
                     company: "Fetch.ai",
-                    position: "Student Researcher",
-                    period: "May 2025 - June 2026",
-                    logo: fetch, // Add Fetch.ai logo if available
+                    position: "Student Researcher · Protein–Ligand Binding Affinity",
+                    period: "May 2025 – June 2026",
+                    logo: fetch,
                     description: [
-                        "Preprocessed and validated 5200+ protein-ligand complexes from the 2021 PDBBind database, implementing comprehensive 3D voxelization pipeline to convert molecular structures into 48³ feature tensors with 19 biochemical properties per voxel for machine learning applications",
-                        "Collaborated on fine-tuning classical 3D CNN architecture with 5 convolutional layers and residual connections to predict protein-ligand binding affinities, targeting adjusted R2 of 0.91+ for model evaluation metrics",
-                        "Collaborated on a Fusion Model development, integrating 3D-CNN and SGCNN weight extraction with 2 quantum layers simulation using Pennylane framework to enhance binding energy prediction accuracy through quantum-classical hybrid approaches"
+                        "Preprocessed and validated 5,200+ protein–ligand complexes from PDBbind 2021 and built a 3D voxelization pipeline with 19 biochemical properties per voxel.",
+                        "Helped fine-tune a classical 3D CNN and implemented a hybrid fusion model that feeds features from two classical architectures into PennyLane quantum layers to estimate binding energy."
                     ],
-                    technologies: ["Python", "OpenBabel", "Jupyter Notebooks", "RDKit", "3D-CNN", "Quantum Computing", "Chimera", "Pennylane"],
-                    projectLink: "https://docs.google.com/presentation/d/1tRTiS26-27IkfnT4mmIx26rzXX2XfFug6AiHyBj-CK8/edit",
-                    images: [original_protein, preprocessing, CNN, quantumLayer] // Add project images if available
+                    technologies: ["Python", "PyTorch", "scikit-learn", "3D CNN", "PennyLane"],
+                    projectLink: "https://github.com/sanskriti-ss/bindingaffinity",
+                    linkLabel: "View Research Code",
+                    images: [original_protein, preprocessing, CNN, quantumLayer]
                 },
                 {
-                    company: "UCLA Health",
-                    position: "Software Development Intern",
-                    period: "Sept 2024 - May 2025",
-                    logo: UCLALogo, 
+                    company: "Kawan at UCLA · Volunteer",
+                    position: "Co-Executive Director",
+                    period: "2025 – 2026",
                     description: [
-                        "Developed AI application that translates unorganized blood pressure data into a cleaned and organized format",
-                        "Utilized HandwrittenOCR tools, Next.js, and ChatGPT enterprise models",
-                        "Focused on improving data processing efficiency for healthcare providers",
-                        "Collaborated with a team of 4 developers and 2 doctors",
-                        "Presented the application to healthcare executives in May 2025, received positive feedback",
+                        "Served as co-executive director after serving as associate executive director in 2024–2025."
                     ],
-                    technologies: ["Next.js", "OCR", "Typescript", "Python"],
-                    images: [UCLAHealth, UCLAHealth1, UCLAHealth2],
-                    projectLink: "https://blood-pressure-ocr.vercel.app"
+                    projectLink: "https://www.kawanatucla.org/leadership.html",
+                    linkLabel: "View Kawan Leadership"
                 },
                 {
-                    company: "Pilipinos In Engineering and Sciences",
-                    position: "Projects Co-Developer",
-                    period: "Jan 2025 - May 2025",
-                    logo: PIESLogo,
+                    company: "American Institute of Architects (AIA)",
+                    position: "Software Development Lead · Palisades Architects Connection",
+                    period: "May 2025 – August 2025",
+                    logo: AIA,
                     description: [
-                        "Co-developed 'Liwanag', an interactive Tagalog learning app using character-driven storytelling",
-                        "Built the application with React Native and TypeScript",
-                        "Revamped the PIES website with improved UI/UX design in TypeScript and Next.js",
-                        "Collaborated with a team of 3 frontend developers, 4 backend developers, and other interns",
-                        "The Project is currently in the development phase and will be continued in July 2025"
+                        "Led a three-person development team building a professional networking platform for architects, from requirements gathering through deployment.",
+                        "Set up Vercel CI/CD and worked with AIA designers to translate platform requirements into features."
                     ],
-                    technologies: ["React Native", "TypeScript", "Next.js"],
-                    images: [PIESLogo1]
-                },
-                {
-                    company: "The American Institute of Architects (AIA)",
-                    position: "Project Lead Software Development",
-                    period: "Jun 2025 - August 2025",
-                    logo: AIA, 
-                    description: [
-                        "Led as project lead for a 3+ person team, driving development of a Next.js-based architect discovery platform (Palisades Architects Connection)",
-                        "Implemented CI/CD workflows on Vercel and git, collaborating directly with AIA developers and designers to align feature requirements and target a summer 2025 deployment",
-                        "Facilitated cross-functional communication—setting milestones, coordinating frontend/backend efforts, and ensuring the site is on track for deployment"
-                    ],
-                    technologies: ["Next.js", "Vercel", "Git", "CI/CD"],
+                    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel", "CI/CD"],
                     images: [aia_intro, aia_middle],
                     projectLink: "https://architectsconnect.vercel.app"
                 },
-              
-              
+                {
+                    company: "UCLA Pilipino in Engineering and Sciences",
+                    position: "Frontend and Curriculum Developer Intern · Liwanag",
+                    period: "January 2025 – May 2025",
+                    logo: PIESLogo,
+                    description: [
+                        "Developed React Native and TypeScript frontend components for Liwanag, an interactive Tagalog-learning app.",
+                        "Designed a narrative curriculum around Pierre, the PIES mascot, to teach Tagalog through character-driven storytelling."
+                    ],
+                    technologies: ["React Native", "TypeScript", "UI Design"],
+                    images: [PIESLogo1]
+                },
+                {
+                    company: "UCLA Health",
+                    position: "Software Developer Intern · Medical AI-OCR",
+                    period: "September 2024 – May 2025",
+                    logo: UCLALogo,
+                    description: [
+                        "Built a pipeline using handwriting OCR and the ChatGPT API to extract structured blood pressure readings from 100+ handwritten patient records.",
+                        "Worked with clinicians to validate the outputs, reducing manual data entry time by 75%.",
+                        "Presented the application to UCLA Health stakeholders and board members in May 2025."
+                    ],
+                    technologies: ["Python", "TypeScript", "React Native", "OCR", "OpenAI API"],
+                    images: [UCLAHealth, UCLAHealth1, UCLAHealth2],
+                    projectLink: "https://blood-pressure-ocr.vercel.app"
+                }
             ],
             activeIndex: null,
             scrollProgress: 0

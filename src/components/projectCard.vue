@@ -28,13 +28,13 @@
             <div class="project-grid">
                 <div class="project-card"
                      v-for="(item, index) in projects"
-                     :key="index"
+                     :key="item.id"
                      :style="{ animationDelay: index * 0.08 + 's' }"
                      :class="{ active: activeIndex === index }">
 
                     <!-- Collapsed header -->
                     <div class="card-header" @click="toggleProject(index)">
-                        <img :src="item.Image" :alt="item.Title" class="card-thumbnail">
+                        <img v-if="item.Image" :src="item.Image" alt="" class="card-thumbnail">
                         <div class="card-meta">
                             <span class="project-number">{{ String(index + 1).padStart(2, '0') }}</span>
                             <span class="project-title">{{ item.Title.replace(/^Project \d+:\s*/, '') }}</span>
@@ -59,8 +59,8 @@
                             </ul>
 
                             <!-- Image gallery -->
-                            <div class="gallery">
-                                <img :src="item.Image" alt="Screenshot" class="gallery-image" loading="lazy">
+                            <div v-if="item.Image" class="gallery">
+                                <img :src="item.Image" :alt="item.ImageAlt || 'Project screenshot'" class="gallery-image" loading="lazy">
                                 <img v-if="item.Image1" :src="item.Image1" alt="Screenshot" class="gallery-image" loading="lazy">
                                 <img v-if="item.Image2" :src="item.Image2" alt="Screenshot" class="gallery-image" loading="lazy">
                                 <img v-if="item.Image3" :src="item.Image3" alt="Screenshot" class="gallery-image" loading="lazy">
@@ -70,7 +70,10 @@
                             </div>
 
                             <!-- Links -->
-                            <div class="link-row">
+                            <div v-if="item.WebsiteLink || item.Link || item.DevpostLink" class="link-row">
+                                <a v-if="item.WebsiteLink" :href="item.WebsiteLink" target="_blank" rel="noopener noreferrer" class="link-button" @click.stop>
+                                    Website ↗
+                                </a>
                                 <a v-if="item.Link" :href="item.Link" target="_blank" rel="noopener noreferrer" class="link-button" @click.stop>
                                     <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                                     GitHub ↗
@@ -115,15 +118,25 @@ import catholic from "../assets/catholic.png"
 import catholic_1 from "../assets/catholic_1.png"
 import filesystem from "../assets/filesystem.png";
 import cpp from "../assets/c++.png";
+import { quantumProjects } from '@/data/quantumProjects';
 
 export default {
     data() {
         return {
             theme: 'dark',
             projects: [
+                ...quantumProjects.map(project => ({
+                    id: project.id,
+                    Title: project.title,
+                    Image: project.image,
+                    ImageAlt: project.imageAlt,
+                    About: project.description,
+                    WebsiteLink: project.website,
+                    Link: project.repository
+                })),
                 {
                     id: 1,
-                    Title: "Project 1: Fitica - Cross-Platform Mobile Fitness App",
+                    Title: "Fitica · iOS Fitness App",
                     Image: home_page,
                     Image1: creation_workout,
                     Image2: progress,
@@ -131,10 +144,8 @@ export default {
                     Image4: food_diary,
                     Image5: workout_diary,
                     Image6: settings,
-                    About: "Developed a cross-platform mobile fitness app using React Native + TypeScript (iOS), aimed at providing users with personalized workouts and nutrition plans.",
-                    About1: "Built and maintained key features including user authentication (Google OAuth), profile management, workout logging & tracking, food diary with nutrition search, calorie & weight tracking, and a dynamic theme system (light, dark, glassmorphic, claymorphic, etc.).",
-                    About2: "Ensured responsive design across different devices (iphones 11-13), and implemented maintainable, modular code structure with React Context, typed definitions, utilities for styling and responsiveness, and clear separation of concerns (components, services, backend, contexts, data, etc.). Collaborated with 4 fellow developers to iterate quickly on features, manage code through version control (Git), and coordinate across frontend & backend to deliver an end-to-end functional fitness application, looking to officially publish on the App store by October 2026",
-                    Link: ""
+                    About: "Led software development for an iOS fitness companion built with React Native and TypeScript. Designed a serverless backend with AWS Lambda and DynamoDB and integrated Flowise for personalized workout generation.",
+                    About1: "Built authentication, a leaderboard, workout and progress tracking, calorie and weight tracking, and a food diary with Supabase search. Integrated the USDA and UCLA nutrition databases."
                 },
                 {
                     id: 2,
@@ -143,7 +154,7 @@ export default {
                     Image1: qubitsR,
                     About: "Developed hybrid quantum-classical machine learning framework combining traditional ML techniques with quantum computing principles to enhance drug-induced autoimmunity prediction accuracy and model interpretability.",
                     About1: "Implemented quantum feature mapping and variational quantum classifier achieving 85.7% classification accuracy on training set with 7.2% improvement over classical baselines (Random Forest, SVM) on Drug Induced Autoimmunity Prediction dataset.",
-                    About2: "Conducted comprehensive comparative analysis of quantum vs classical approaches, documenting performance metrics, computational complexity, and scalability considerations for pharmaceutical applications.",
+                    About2: "Compared quantum and classical models on performance, computational complexity, and scalability. Built with Qiskit and scikit-learn.",
                     Link: "https://github.com/Clyde0513/FLIQ-Virtual-Hackathon"
                 },
                 {
@@ -158,14 +169,15 @@ export default {
                 },
                 {
                     id: 4,
-                    Title: "Project 4: Tiwala Kapwa - Church Community Platform",
+                    Title: "Tiwala · Kapwa Codefest 2025",
                     Image: catholic,
                     Image1: catholic_1,
-                    About: "Built for Kapwa Codefest 2025 Hackathon - A comprehensive church community management platform for Filipino Apostolates featuring event management, blog/content management, photo & video galleries, and community engagement tools. Developed using Next.js 15.5+ with TypeScript, Tailwind CSS, PostgreSQL via Prisma ORM, and Sanity.io CMS.",
-                    About1: "Implemented full-stack features including CRUD operations for events with FullCalendar integration, admin dashboard for church staff, user engagement system with comments and likes, and responsive mobile-first design. Integrated Sanity Studio for rich content creation and database-driven content management.",
-                    About2: "Deployed on Vercel with PostgreSQL database, featuring admin authentication, interactive calendar views, mass schedule display, and comprehensive API routes for events, posts, comments, and media management. Created to empower Filipino Catholic communities through modern technology.",
+                    About: "Helped redesign the Filipino Apostolate of the Archdiocese of Boston’s blog as a full-stack site for events, announcements, and community resources.",
+                    About1: "Built frontend and backend features using Next.js, TypeScript, Tailwind CSS, FullCalendar, Prisma, and PostgreSQL. Used Vercel and Supabase for hosting and Cloudinary for media uploads.",
+                    About2: "Won the Filipino Apostolate track at Kapwa Codefest 2025.",
                     Link: "https://github.com/Clyde0513/kapwa-codefest-2025-Tiwala-Faith-",
-                    DevpostLink: "https://devpost.com/software/tiwala?ref_content=my-projects-tab&ref_feature=my_projects"
+                    WebsiteLink: "https://tiwalakapwa.vercel.app/",
+                    DevpostLink: "https://devpost.com/software/tiwala"
                 },
                 {
                     id: 5,
@@ -173,8 +185,8 @@ export default {
                     Image: vanguard,
                     Image1: VQE,
                     About: "Developed a quantum approach to portfolio optimization using Variational Quantum Eigensolver (VQE) with QAOA ansatz for The Wiser's Quantum for Portfolio Optimization hackathon (We placed in the top 9 Finalist). Implemented hybrid quantum-classical framework to solve Quadratic Unconstrained Binary Optimization (QUBO) problems for real-world bond portfolio optimization.",
-                    About1: "Achieved quantum advantage with Vanguard bond portfolio data ($2.6B+ market value), demonstrating superior constraint satisfaction compared to classical methods. Used 20-24 qubits with Lightning.GPU backend, achieving 6.1% average returns with optimized risk-return profiles and reduced constraint violations.",
-                    About2: "Implemented advanced features including adaptive penalty systems, multi-restart QAOA optimization (3-15 layers deep), and comprehensive classical benchmarking using simulated annealing. Project showcased scalability potential for real-world portfolios with 50-500+ assets where quantum computing provides exponential advantage over classical optimization.",
+                    About1: "Tested 20–24-qubit simulations on Vanguard bond data and compared portfolio returns and constraint violations with a simulated annealing baseline.",
+                    About2: "Implemented adaptive penalties and ran QAOA optimization with multiple restarts and circuit depths.",
                     Link: "https://github.com/Clyde0513/quantum_for_portfolio_optimization"
                 },
                 {
@@ -182,9 +194,7 @@ export default {
                     Title: "Project 6: TriageFlow Care - AI-Powered Healthcare Triage System (WIP)",
                     Image: triage,
                     Image1: triage1,
-                    About: "Work-in-progress project developing an intelligent healthcare triage system to optimize patient flow and resource allocation in healthcare facilities.",
-                    // About1: "Implementing machine learning algorithms to analyze patient symptoms, medical history, and real-time data to provide accurate triage recommendations and priority scoring.",
-                    About2: "Built a comprehensive dashboard for healthcare professionals with real-time analytics, patient queuing system, and predictive modeling for capacity planning and emergency response optimization.",
+                    About: "Built a prototype to help healthcare teams manage triage and patient flow in Gaza and other crisis settings.",
                     Link: "https://github.com/aliiyuu/triageflow-care"
                 },
                 {
@@ -199,13 +209,22 @@ export default {
                 },
                 {
                     id: 8,
-                    Title: "Project 8: Using Different Machine Learning Models to Predict Whether a Hotel Booking Will be Canceled or Not",
+                    Title: "Hotel Booking Cancellation Prediction",
                     Image: rfc,
                     Image1: rf,
-                    About: "After experimenting with different ML models, a model called RandomForest gets this job done accurately. It fits a decision tree classifiers on various sub-samples of the Hotel Booking dataset, and then averaging to improve its predictive accuracy and control over-fitting. Since the dataset is huge, roughly 69k samples, this model is accurate because it constructs multiple decision trees at the same training time. Lastly, it handles non-linearly data well. As a result, the model got an accuracy of 87%.",
-                    About1: "",
-                    About2: "",
-                    Link: "https://github.com/Clyde0513/DataScience-Project-1/tree/main"
+                    About: "Trained and compared machine-learning models to predict hotel booking cancellations. Cleaned and encoded a dataset of roughly 119,000 bookings and selected features including lead time, deposit type, and country for the Random Forest classifier.",
+                    Link: "https://github.com/Clyde0513/Hotel-Booking-Prediction"
+                },
+                {
+                    id: 'tutoring-website',
+                    Title: "Joshua’s Tutoring Website",
+                    About: "Built a responsive site for a STEM tutor with Next.js, TypeScript, and Tailwind CSS. Added service and pricing pages, testimonials, and an EmailJS contact form for chemistry, physics, and calculus inquiries.",
+                    WebsiteLink: "https://joshuastutoring.vercel.app/"
+                },
+                {
+                    id: 'web-agent-security',
+                    Title: "LLM Web Agent Security Study",
+                    About: "Studied how prompt injection affects LLM-based web agents and evaluated the limits of common defenses."
                 },
                 {
                     id: 9,
