@@ -2,6 +2,7 @@ export const papers = [
   {
     id: 'qmprot-vqe',
     title: 'Comparing the Performance of Leading VQE Algorithms for Computing Ground-State Energies of Amino Acids',
+    shortTitle: 'QMProt VQE benchmark',
     status: '2026 · arXiv preprint',
     authors: 'Sanskriti Shindadkar, Clyde Villacrusis, Jasper Andrews, and Brandon Yan',
     blurb: 'Which quantum circuits estimate amino-acid ground-state energies most reliably when noise, training cost, and accuracy all matter?',
@@ -18,6 +19,7 @@ export const papers = [
   {
     id: 'protein-ligand-binding',
     title: 'Investigating Impact of Quantum Ansatz Complexity in Quantum Hybrid Fusion Models to Estimate Protein-Ligand Binding Energy',
+    shortTitle: 'Protein–ligand binding',
     status: '2026 · NeurIPS SaTQuML workshop poster paper',
     authors: 'Sanskriti Shindadkar, Clyde Villacrusis, Manvi Agrawal, Karen Mosayan, Hayk Gargaloyan, and Nachiket Joshi',
     blurb: 'Can a more complex quantum circuit help predict how strongly a small molecule binds to a protein?',
@@ -34,6 +36,7 @@ export const papers = [
   {
     id: 'taglish-morphology',
     title: '[Morphology] Taglish: A Mixed-Code Language of English and Tagalog',
+    shortTitle: 'Taglish morphology',
     status: 'Linguistics Class Research Paper',
     blurb: 'The Taglish phrase “nag-te-text” shows how English verbs take on Tagalog affixes and sound patterns in everyday speech.',
     summary: [
@@ -58,6 +61,7 @@ export const papers = [
   {
     id: 'web-agent-privacy',
     title: 'Attack to LLM-based Web Agent to cause PII Leakage/Phishing/Malicious Behavior',
+    shortTitle: 'LLM web-agent privacy',
     status: 'Class Research Paper',
     blurb: 'What protections keep browser-based AI assistants from accidentally exposing personal information as they carry out tasks on websites?',
     summary: [
@@ -71,6 +75,7 @@ export const papers = [
   {
     id: 'hand-gesture-classification',
     title: 'Dynamic Hand Gesture Classification',
+    shortTitle: 'Hand gesture classification',
     status: 'Class Research Paper',
     blurb: 'Three deep learning approaches track hand motion over time to distinguish gestures that look alike in a single frame.',
     summary: [

@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import fit4youImage from '../assets/home_page.png';
 import quantumImage from '../assets/qubits.png';
 import datafestImage from '../assets/datafest.png';
+import profileImage from '../assets/me.png';
 import { quantumProjects } from '@/data/quantumProjects';
 import { papers } from '@/data/researchPapers';
 
@@ -11,19 +12,22 @@ const agents = [
     name: 'Reyna', role: 'Duelist', image: '/agents/reyna.png', icon: '/agents/reyna-icon.png',
     accent: '#c594ff', accentRgb: '197, 148, 255', soft: '#e8d3ff',
     line: 'Build boldly. Refine relentlessly.',
-    highlightedProjects: ['qcsa-ucla-website', 'qdc-website']
+    highlightedProjects: ['qcsa-ucla-website', 'qdc-website'],
+    highlightedPapers: ['qmprot-vqe', 'protein-ligand-binding']
   },
   {
     name: 'Clove', role: 'Controller', image: '/agents/clove.png', icon: '/agents/clove-icon.png',
     accent: '#c897ff', accentRgb: '200, 151, 255', soft: '#ffcaef',
     line: 'Turn uncertainty into momentum.',
-    highlightedProjects: ['drug-autoimmunity', 'ucla-datafest-2025']
+    highlightedProjects: ['drug-autoimmunity', 'ucla-datafest-2025'],
+    highlightedPapers: ['taglish-morphology', 'web-agent-privacy']
   },
   {
     name: 'Sage', role: 'Sentinel', image: '/agents/sage.png', icon: '/agents/sage-icon.png',
     accent: '#53e3c2', accentRgb: '83, 227, 194', soft: '#b9fff0',
     line: 'Make complex systems feel calm.',
-    highlightedProjects: ['qcsa-nonprofit-website', 'fitica']
+    highlightedProjects: ['qcsa-nonprofit-website', 'fitica'],
+    highlightedPapers: ['hand-gesture-classification']
   }
 ];
 
@@ -38,9 +42,11 @@ const featuredProjects = [
   { id: 'drug-autoimmunity', category: 'QUANTUM ML', title: 'Drug Autoimmunity Prediction', description: 'A hybrid quantum-classical classifier for drug-induced autoimmunity that reached 85.7% training accuracy.', tags: ['Qiskit', 'Python', 'scikit-learn'], image: quantumImage, repository: 'https://github.com/Clyde0513/FLIQ-Virtual-Hackathon' },
   { id: 'ucla-datafest-2025', category: 'DATA SCIENCE', title: 'UCLA DataFest 2025', description: 'Led a five-person team that built a healthcare real-estate forecasting model and became a finalist among 400+ participants.', tags: ['Python', 'XGBoost', 'Time Series'], image: datafestImage, repository: 'https://github.com/Clyde0513/datafest_2025' }
 ];
+const highlightedProjects = computed(() => featuredProjects.filter(project => activeAgent.value.highlightedProjects.includes(project.id)));
+const highlightedPapers = computed(() => papers.filter(paper => activeAgent.value.highlightedPapers.includes(paper.id)));
 
 const experience = [
-  { period: '2026 — PRESENT', title: 'M.S. in Computer Science', place: 'Georgia Institute of Technology', copy: 'Artifical Intelligence specialization, with graduation expected in May 2028.' },
+  { period: '2026 — PRESENT', title: 'M.S. in Computer Science', place: 'Georgia Institute of Technology', copy: 'Artificial Intelligence specialization, with graduation expected in May 2028.' },
   { period: '2026 — PRESENT', title: 'Technical Advisor', place: 'Quantum Computing Science Association at UCLA', copy: 'Advise current developers on architecture, deployment, and technical decisions for event platforms and internal tools.' },
   { period: '2022 — 2026', title: 'B.S. in Computer Science', place: 'University of California, Los Angeles', copy: 'Graduated with a focus on computer science fundamentals and research experience in AI and quantum computing.' },
   { period: '2025 — 2026', title: 'Web Development Tech Lead', place: 'Quantum Computing Student Association at UCLA', copy: 'Led development of the UCLA QCSA and Quantum Device Consortium websites and built registration and payment workflows for quantum events.' },
@@ -117,43 +123,92 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
     </section>
 
     <section id="work" class="work-section section-shell" aria-labelledby="work-heading">
-      <div class="section-heading"><div><h2 id="work-heading" class="kicker">Selected Projects</h2></div><router-link class="text-link" to="/projects">View all projects <span>↗</span></router-link></div>
-      <div class="project-grid">
-        <article
-          v-for="project in featuredProjects"
-          :key="project.id"
-          class="project-card"
-          :class="{ 'is-highlighted': activeAgent.highlightedProjects.includes(project.id) }"
-        >
-          <div class="project-image-wrap"><img :src="project.image" :alt="project.imageAlt || `${project.title} preview`" loading="lazy"><span class="corner corner-top"></span><span class="corner corner-bottom"></span></div>
-          <div class="project-body"><span class="project-eyebrow">{{ project.category }}</span><h3>{{ project.title }}</h3><p>{{ project.description }}</p>
-            <div class="project-footer" :class="{ 'project-footer-stacked': project.website }">
-              <div class="tag-row"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
-              <div class="project-links">
-                <a v-if="project.website" :href="project.website" target="_blank" rel="noopener noreferrer" :aria-label="`Visit the ${project.title} website`">Website ↗</a>
-                <a v-if="project.repository" :href="project.repository" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${project.title} on GitHub`">GitHub ↗</a>
-                <router-link v-else to="/projects" :aria-label="`Read about ${project.title}`">Details ↗</router-link>
+      <div class="section-heading featured-section-heading">
+        <h2 id="work-heading" class="kicker featured-section-title">Selected Projects</h2>
+        <router-link class="panel-link" to="/projects">View all projects <span aria-hidden="true">↗</span></router-link>
+      </div>
+      <div class="work-layout">
+        <aside class="work-sidebar" aria-label="Portfolio overview and highlights">
+          <section class="overview-panel" aria-labelledby="overview-heading">
+            <h3 id="overview-heading">Overview</h3>
+            <div class="overview-links">
+              <a href="#project-feed"><span>Selected projects</span><strong>{{ featuredProjects.length }}</strong></a>
+              <a href="#research"><span>Research works</span><strong>{{ papers.length }}</strong></a>
+            </div>
+          </section>
+          <section class="overview-panel" aria-labelledby="highlights-heading">
+            <h3 id="highlights-heading">Highlights</h3>
+            <div class="overview-agent">
+              <img :src="activeAgent.icon" alt="" width="42" height="42">
+              <div><strong>{{ activeAgent.name }}</strong><small>{{ activeAgent.role }}</small></div>
+            </div>
+            <div class="highlights-group">
+              <h4 id="project-highlights-heading">Projects</h4>
+              <ul class="highlight-links" aria-labelledby="project-highlights-heading">
+                <li v-for="project in highlightedProjects" :key="project.id">
+                  <a :href="`#project-${project.id}`">{{ project.title }} <span aria-hidden="true">↘</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="highlights-group">
+              <h4 id="research-highlights-heading">Research</h4>
+              <ul class="highlight-links" aria-labelledby="research-highlights-heading">
+                <li v-for="paper in highlightedPapers" :key="paper.id">
+                  <a :href="`#research-${paper.id}`">{{ paper.shortTitle }} <span aria-hidden="true">↘</span></a>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </aside>
+        <div id="project-feed" class="project-feed" tabindex="-1">
+          <article
+            v-for="project in featuredProjects"
+            :id="`project-${project.id}`"
+            :key="project.id"
+            class="project-card"
+            :class="{ 'is-highlighted': activeAgent.highlightedProjects.includes(project.id) }"
+            tabindex="-1"
+          >
+            <div class="project-image-wrap"><img :src="project.image" :alt="project.imageAlt || `${project.title} preview`" loading="lazy"></div>
+            <div class="project-body">
+              <span class="project-eyebrow">{{ project.category }}</span>
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.description }}</p>
+              <div class="project-footer">
+                <div class="tag-row"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
+                <div class="project-links">
+                  <a v-if="project.website" :href="project.website" target="_blank" rel="noopener noreferrer" :aria-label="`Visit the ${project.title} website`">Website ↗</a>
+                  <a v-if="project.repository" :href="project.repository" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${project.title} on GitHub`">GitHub ↗</a>
+                  <router-link v-else to="/projects" :aria-label="`Read about ${project.title}`">Details ↗</router-link>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="research" class="research-section section-shell" aria-labelledby="research-heading">
-      <div class="section-heading">
-        <div><h2 id="research-heading" class="kicker">Research</h2></div>
-        <router-link class="text-link" to="/research">View all research <span aria-hidden="true">↗</span></router-link>
+      <div class="section-heading featured-section-heading">
+        <h2 id="research-heading" class="kicker featured-section-title">Research</h2>
+        <router-link class="panel-link" to="/research">View all research <span aria-hidden="true">↗</span></router-link>
       </div>
       <ul class="research-list">
-        <li v-for="paper in papers" :key="paper.id" class="research-item">
+        <li
+          v-for="paper in papers"
+          :id="`research-${paper.id}`"
+          :key="paper.id"
+          class="research-item"
+          :class="{ 'is-highlighted': activeAgent.highlightedPapers.includes(paper.id) }"
+          tabindex="-1"
+        >
           <div>
             <p class="research-status">{{ paper.status }}</p>
             <h3>{{ paper.title }}</h3>
             <p class="research-blurb">{{ paper.blurb }}</p>
           </div>
           <a
-            class="text-link research-link"
+            class="panel-link research-link"
             :href="paper.links[0].href"
             :aria-label="`${paper.links[0].label} for ${paper.title}`"
             target="_blank"
@@ -163,14 +218,37 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
       </ul>
     </section>
 
-    <section id="about" class="about-section section-shell">
-      <div class="about-intro"><p class="kicker">PLAYER PROFILE</p><p>I like making a lot of fun things even if they break most of the time and also learning from the process.
-         My background in computer science and linguistics shapes how I build which is to (1) understand the system really really well, (2) make my features very clear, and (3) loop everyone I work with on a daily/weekly basis to stay aligned.</p>
-        <div class="profile-links"><router-link to="/internships">Full experience ↗</router-link><router-link to="/research">Research archive ↗</router-link><router-link to="/interests">Personal interests ↗</router-link></div>
+    <section id="about" class="about-section section-shell" aria-labelledby="about-heading">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-portrait"><img :src="profileImage" alt="Clyde Villacrusis" width="78" height="88" loading="lazy"></div>
+          <h2 id="about-heading">About me</h2>
+        </div>
+        <div class="profile-copy">
+          <p>I like making a lot of fun things even if they break most of the time and also learning from the process.</p>
+          <p>My background in computer science and linguistics shapes how I build which is to (1) understand the system really really well, (2) make my features very clear, and (3) loop everyone I work with on a daily/weekly basis to stay aligned.</p>
+        </div>
+        <div class="profile-links">
+          <router-link class="panel-link" to="/research">Research archive <span aria-hidden="true">↗</span></router-link>
+          <router-link class="panel-link" to="/interests">Personal interests <span aria-hidden="true">↗</span></router-link>
+        </div>
       </div>
-      <div class="timeline" aria-label="Selected experience">
-        <article v-for="item in experience" :key="item.title"><span class="timeline-dot"></span><time>{{ item.period }}</time><div><h3>{{ item.title }}</h3><strong>{{ item.place }}</strong><p>{{ item.copy }}</p></div></article>
-      </div>
+      <section class="experience-card" aria-labelledby="experience-heading">
+        <div class="experience-header">
+          <h3 id="experience-heading">Experience</h3>
+          <router-link class="panel-link" to="/internships">Full experience <span aria-hidden="true">↗</span></router-link>
+        </div>
+        <ol class="experience-list">
+          <li v-for="item in experience" :key="item.title" class="experience-item">
+            <span class="experience-period">{{ item.period }}</span>
+            <div class="experience-details">
+              <h4>{{ item.title }}</h4>
+              <strong>{{ item.place }}</strong>
+              <p>{{ item.copy }}</p>
+            </div>
+          </li>
+        </ol>
+      </section>
     </section>
 
     <section class="arsenal-section section-shell">
@@ -178,8 +256,18 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
       <div class="skill-grid"><div v-for="skill in skills" :key="skill.group" class="skill-column"><span>{{ skill.group }}</span><p v-for="item in skill.items" :key="item">{{ item }}</p></div></div>
     </section>
 
-    <section id="contact" class="contact-section section-shell">
-      <div class="contact-card"><div><p class="kicker">READY UP?</p><h2>Let’s build something<br><em>fun</em></h2></div><div class="contact-copy"><p>I’m open to software engineering roles, research collaborations, and thoughtful side quests.</p><a class="button button-primary" href="mailto:ivillacrusis3@gatech.edu">Start a conversation <span>↗</span></a><div class="social-row"><a href="https://github.com/Clyde0513" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/clydevillacrusis/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:ivillacrusis3@gatech.edu">Email</a></div></div></div>
+    <section id="contact" class="contact-section section-shell" aria-labelledby="contact-heading">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <h2 id="contact-heading">Contact</h2>
+          <p>I’m open to software engineering roles and research collaborations.</p>
+        </div>
+        <div class="contact-channels">
+          <a class="panel-link contact-email" href="mailto:ivillacrusis3@gatech.edu">Email me <span aria-hidden="true">↗</span></a>
+          <a class="panel-link" href="https://github.com/Clyde0513" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="panel-link" href="https://www.linkedin.com/in/clydevillacrusis/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
 
     <footer class="site-footer section-shell"><a class="brand" href="#top"><span class="brand-mark">CV</span><span class="brand-copy"><strong>Clyde Villacrusis</strong><small>Designed &amp; built with intention.</small></span></a><p>Inspired by the game I’ve loved since 2020.</p><span>© {{ new Date().getFullYear() }}</span></footer>
@@ -225,15 +313,15 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
 
 .agent-stage{position:relative;align-self:stretch;min-height:620px;z-index:2}.agent-stage::before{content:'';position:absolute;left:7%;right:0;top:17%;bottom:12%;border:1px solid rgba(var(--agent-accent-rgb),.28);background:linear-gradient(155deg,rgba(var(--agent-accent-rgb),.13),transparent 52%),var(--stage);clip-path:polygon(9% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%)}.stage-grid{position:absolute;inset:17% 0 12% 7%;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:44px 44px;clip-path:polygon(9% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%)}.stage-number{position:absolute;z-index:0;top:20%;left:5%;color:rgba(var(--agent-accent-rgb),.08);font:700 230px/.8 'Barlow Condensed',sans-serif}.agent-portrait{position:absolute;z-index:2;width:146%;max-width:none;height:92%;left:-31%;bottom:3%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 24px 36px rgba(0,0,0,.42))}.agent-select{position:relative;z-index:7;display:flex;flex-direction:column;gap:10px}.agent-option{position:relative;width:100%;height:84px;display:grid;grid-template-columns:62px 1fr;align-items:center;gap:10px;padding:0 8px 0 4px;overflow:hidden;color:var(--muted);background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;transition:border-color .2s ease,color .2s ease,transform .2s ease}.agent-option:hover{transform:translateX(-4px);color:var(--ink)}.agent-option.active{color:var(--ink);border-color:var(--agent-accent);background:rgba(var(--agent-accent-rgb),.09)}.agent-option.active::after{content:'';position:absolute;right:0;top:0;border-top:14px solid var(--agent-accent);border-left:14px solid transparent}.agent-option img{width:60px;height:76px;align-self:end;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .2s ease}.agent-option.active img,.agent-option:hover img{filter:grayscale(0)}.agent-option span{display:flex;flex-direction:column;gap:3px}.agent-option strong{font:700 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}.agent-option small{font-size:8px;letter-spacing:.1em;text-transform:uppercase}.agent-swap-enter-active,.agent-swap-leave-active{transition:opacity .22s ease,transform .22s ease}.agent-swap-enter-from{opacity:0;transform:translateX(18px)}.agent-swap-leave-to{opacity:0;transform:translateX(-18px)}
 
-.work-section,.about-section,.arsenal-section,.contact-section{padding-top:120px;padding-bottom:120px}.work-section{border-top:1px solid var(--line)}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:44px}.section-heading h2:not(.kicker),.about-intro h2,.contact-card h2{font-size:clamp(48px,5vw,74px);line-height:.92;letter-spacing:-.025em}.section-heading .kicker,.about-intro .kicker,.contact-card .kicker{margin-bottom:15px}.text-link{padding-bottom:7px;border-bottom:1px solid var(--agent-accent);color:#cbc8d1!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.text-link span{color:var(--agent-accent);margin-left:14px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project-card{min-width:0;background:var(--panel);border:1px solid var(--line);transition:transform .24s ease,border-color .24s ease}.project-card:hover{transform:translateY(-6px);border-color:rgba(var(--agent-accent-rgb),.55)}.project-image-wrap{position:relative;height:245px;overflow:hidden;background:#09090d}.project-image-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,16,.72),transparent 55%)}.project-image-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.project-card:hover img{transform:scale(1.035)}.corner{position:absolute;z-index:2;width:22px;height:22px;color:var(--muted)}.corner-top{top:12px;left:12px;border-top:1px solid;border-left:1px solid}.corner-bottom{right:12px;bottom:12px;border-right:1px solid;border-bottom:1px solid}.project-body{padding:25px}.project-eyebrow{color:var(--muted);font-size:9px;letter-spacing:.16em}.project-body h3{margin-top:11px;font:700 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.01em;text-transform:uppercase}.project-body>p{min-height:76px;margin:15px 0 25px;color:var(--muted);font-size:13px;line-height:1.6}.project-footer{min-height:35px;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid var(--line)}.tag-row{display:flex;flex-wrap:wrap;gap:6px}.tag-row span{padding:5px 7px;color:#a6a3ae;background:#20202a;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.work-section,.arsenal-section{padding-top:120px;padding-bottom:120px}.work-section{border-top:1px solid var(--line)}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:44px}.section-heading h2:not(.kicker){font-size:clamp(48px,5vw,74px);line-height:.92;letter-spacing:-.025em}.section-heading .kicker{margin-bottom:15px}.project-eyebrow{color:var(--muted);font-size:9px;letter-spacing:.16em}.tag-row{display:flex;flex-wrap:wrap;gap:6px}
 
-.about-section{display:grid;grid-template-columns:.82fr 1.18fr;gap:100px;border-top:1px solid var(--line)}.about-intro>p:not(.kicker){max-width:510px;margin:28px 0;color:var(--muted);font-size:15px;line-height:1.8}.profile-links{display:flex;flex-wrap:wrap;gap:12px 22px}.profile-links a{color:#cbc8d1;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.profile-links a:hover{color:var(--agent-accent)}.timeline{position:relative}.timeline::before{content:'';position:absolute;left:9px;top:10px;bottom:40px;width:1px;background:var(--line)}.timeline article{position:relative;display:grid;grid-template-columns:116px 1fr;gap:24px;padding:0 0 42px 40px}.timeline-dot{position:absolute;left:4px;top:6px;width:11px;height:11px;border:2px solid var(--page);border-radius:50%;background:var(--agent-accent);box-shadow:0 0 0 4px rgba(var(--agent-accent-rgb),.15)}.timeline time{padding-top:1px;color:var(--agent-accent);font-size:9px;letter-spacing:.12em}.timeline h3{font:700 24px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}.timeline strong{display:block;margin-top:7px;color:#b7b4bf;font-size:11px;font-weight:500;letter-spacing:.05em}.timeline p{margin:12px 0 0;color:#82808c;font-size:13px;line-height:1.6}.arsenal-section{border-top:1px solid var(--line)}.section-heading.compact{align-items:center}.availability{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.skill-column{min-height:250px;padding:28px 32px;border-right:1px solid var(--line);background:linear-gradient(145deg,rgba(var(--agent-accent-rgb),.035),transparent)}.skill-column:last-child{border-right:0}.skill-column>span{display:block;margin-bottom:25px;color:var(--agent-accent);font-size:9px;letter-spacing:.2em}.skill-column p{margin:0;padding:8px 0;color:#cbc8d1;font:700 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.arsenal-section{border-top:1px solid var(--line)}.section-heading.compact{align-items:center}.availability{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.skill-column{min-height:250px;padding:28px 32px;border-right:1px solid var(--line);background:linear-gradient(145deg,rgba(var(--agent-accent-rgb),.035),transparent)}.skill-column:last-child{border-right:0}.skill-column>span{display:block;margin-bottom:25px;color:var(--agent-accent);font-size:9px;letter-spacing:.2em}.skill-column p{margin:0;padding:8px 0;color:#cbc8d1;font:700 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 
-.contact-section{padding-top:45px}.contact-card{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:80px;padding:72px;overflow:hidden;background:linear-gradient(125deg,rgba(var(--agent-accent-rgb),.16),transparent 45%),var(--panel);border:1px solid rgba(var(--agent-accent-rgb),.35);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}.contact-card::after{content:'CV';position:absolute;right:2%;bottom:-36%;color:rgba(var(--agent-accent-rgb),.05);font:700 300px/1 'Barlow Condensed',sans-serif;pointer-events:none}.contact-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.contact-copy p{max-width:420px;margin:0 0 24px;color:#a7a4af;font-size:14px;line-height:1.7}.social-row{display:flex;gap:20px;margin-top:22px}.social-row a{color:#9f9ca8;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.social-row a:hover{color:var(--agent-accent)}.site-footer{min-height:130px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:34px;border-top:1px solid var(--line);color:#74717d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.site-footer .brand-copy strong{color:#d0cdd5}
+.site-footer{min-height:130px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:34px;border-top:1px solid var(--line);color:#74717d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.site-footer .brand-copy strong{color:#d0cdd5}
 
-@media(max-width:1050px){.hero{grid-template-columns:minmax(0,.9fr) minmax(370px,.75fr)}.agent-select{position:absolute;right:10px;bottom:16px;flex-direction:row}.agent-option{width:58px;height:58px;display:block;padding:0}.agent-option img{width:58px;height:58px}.agent-option>span{display:none}.about-section{gap:55px}.project-grid{gap:12px}.project-body{padding:20px}}
-@media(max-width:820px){.section-shell{width:min(100% - 36px,680px)}.site-header{height:68px;grid-template-columns:1fr auto;padding:0 18px}.site-header .brand-copy,.header-status{display:none}.menu-toggle{position:relative;z-index:3;display:grid;gap:6px;width:42px;height:42px;padding:12px 9px;color:var(--ink);background:transparent;border:1px solid var(--line)}.menu-toggle span{display:block;height:1px;background:currentColor}.main-nav{position:fixed;inset:68px 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 18px 22px;background:rgba(var(--surface-rgb),.98);border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .25s ease}.main-nav.open{transform:translateY(0)}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:112px;padding-bottom:62px}.queue-label{width:100%}.hero-copy{padding:0}.hero-intro{font-size:14px}.agent-stage{order:-1;height:400px;min-height:0;margin:-25px -22px 20px}.agent-stage::before,.stage-grid{inset:2% 5% 4%}.stage-number{top:6%;left:4%;font-size:170px}.agent-portrait{width:122%;height:106%;left:-11%;bottom:-1%}.agent-select{position:static;order:-1;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px}.agent-option{width:auto;height:56px;display:grid;grid-template-columns:50px 1fr}.agent-option img{width:50px;height:54px}.agent-option>span{display:flex}.agent-option strong{font-size:15px}.agent-option small{font-size:7px}.work-section,.about-section,.arsenal-section,.contact-section{padding-top:85px;padding-bottom:85px}.section-heading{align-items:flex-start}.project-grid{grid-template-columns:1fr;gap:18px}.project-image-wrap{height:300px}.project-body>p{min-height:0}.about-section{grid-template-columns:1fr;gap:60px}.timeline article{grid-template-columns:100px 1fr}.skill-grid{grid-template-columns:1fr}.skill-column{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.skill-column:last-child{border-bottom:0}.contact-card{grid-template-columns:1fr;gap:35px;padding:50px 34px}.site-footer{grid-template-columns:1fr auto}.site-footer>p{display:none}}
-@media(max-width:520px){.section-shell{width:calc(100% - 28px)}.agent-stage{height:350px;margin-left:-14px;margin-right:-14px}.agent-portrait{width:138%;left:-19%}.agent-option{grid-template-columns:42px 1fr;gap:5px;padding-left:0}.agent-option img{width:42px}.button{gap:12px;padding:0 13px}.player-note{margin-top:28px}.section-heading{flex-direction:column}.section-heading h2:not(.kicker),.about-intro h2,.contact-card h2{font-size:48px}.project-image-wrap{height:220px}.timeline article{grid-template-columns:1fr;gap:10px;padding-left:34px}.timeline time{padding-top:0}.section-heading.compact{align-items:flex-start}.contact-card{padding:45px 25px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}.site-footer .brand-copy{display:none}}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,.9fr) minmax(370px,.75fr)}.agent-select{position:absolute;right:10px;bottom:16px;flex-direction:row}.agent-option{width:58px;height:58px;display:block;padding:0}.agent-option img{width:58px;height:58px}.agent-option>span{display:none}}
+@media(max-width:820px){.section-shell{width:min(100% - 36px,680px)}.site-header{height:68px;grid-template-columns:1fr auto;padding:0 18px}.site-header .brand-copy,.header-status{display:none}.menu-toggle{position:relative;z-index:3;display:grid;gap:6px;width:42px;height:42px;padding:12px 9px;color:var(--ink);background:transparent;border:1px solid var(--line)}.menu-toggle span{display:block;height:1px;background:currentColor}.main-nav{position:fixed;inset:68px 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 18px 22px;background:rgba(var(--surface-rgb),.98);border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .25s ease}.main-nav.open{transform:translateY(0)}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:112px;padding-bottom:62px}.queue-label{width:100%}.hero-copy{padding:0}.hero-intro{font-size:14px}.agent-stage{order:-1;height:400px;min-height:0;margin:-25px -22px 20px}.agent-stage::before,.stage-grid{inset:2% 5% 4%}.stage-number{top:6%;left:4%;font-size:170px}.agent-portrait{width:122%;height:106%;left:-11%;bottom:-1%}.agent-select{position:static;order:-1;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px}.agent-option{width:auto;height:56px;display:grid;grid-template-columns:50px 1fr}.agent-option img{width:50px;height:54px}.agent-option>span{display:flex}.agent-option strong{font-size:15px}.agent-option small{font-size:7px}.work-section,.arsenal-section{padding-top:85px;padding-bottom:85px}.section-heading{align-items:flex-start}.skill-grid{grid-template-columns:1fr}.skill-column{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.skill-column:last-child{border-bottom:0}.site-footer{grid-template-columns:1fr auto}.site-footer>p{display:none}}
+@media(max-width:520px){.section-shell{width:calc(100% - 28px)}.agent-stage{height:350px;margin-left:-14px;margin-right:-14px}.agent-portrait{width:138%;left:-19%}.agent-option{grid-template-columns:42px 1fr;gap:5px;padding-left:0}.agent-option img{width:42px}.button{gap:12px;padding:0 13px}.player-note{margin-top:28px}.section-heading{flex-direction:column}.section-heading h2:not(.kicker){font-size:48px}.section-heading.compact{align-items:flex-start}.site-footer .brand-copy{display:none}}
 @media(prefers-reduced-motion:reduce){.portfolio *,.portfolio *::before,.portfolio *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 .hero-copy {
   container-type: inline-size;
@@ -327,39 +415,205 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
   }
 }
 
-.project-card, .project-body {
-  display: flex;
-  flex-direction: column;
+.featured-section-heading {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 28px;
 }
-.project-card.is-highlighted {
-  background: linear-gradient(150deg, rgba(var(--agent-accent-rgb), .16), transparent 80%), var(--panel);
+.featured-section-heading .featured-section-title {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.2;
+  letter-spacing: .13em;
+}
+a.panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(var(--surface-rgb), .6);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+a.panel-link span { color: var(--agent-accent); }
+a.panel-link:hover, a.panel-link:focus-visible {
   border-color: var(--agent-accent);
-  box-shadow: 0 0 18px rgba(var(--agent-accent-rgb), .14);
+  background: var(--panel);
 }
-.project-card.is-highlighted h3 {
+
+.work-section {
+  padding-block: clamp(50px, 6vw, 86px);
+  scroll-margin-top: 42px;
+}
+.work-layout {
+  display: grid;
+  grid-template-columns: clamp(200px, 21vw, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.work-sidebar, .project-feed {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.overview-panel {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(rgba(var(--surface-rgb), .46), rgba(var(--surface-rgb), .46)), var(--panel);
+}
+.overview-panel h3 {
+  margin-bottom: 13px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.overview-links, .highlight-links {
+  display: grid;
+  gap: 5px;
+}
+.overview-links a, .highlight-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.overview-links a:hover, .overview-links a:focus-visible,
+.highlight-links a:hover, .highlight-links a:focus-visible {
+  background: rgba(var(--agent-accent-rgb), .12);
+  color: var(--ink);
+}
+.overview-links strong {
   color: var(--agent-soft);
-  -webkit-text-stroke: .35px currentColor;
+  font: 700 22px/1 'Barlow Condensed', sans-serif;
 }
-.project-card.is-highlighted :is(.corner, .project-eyebrow, .project-links a) { color: var(--agent-accent); }
+.overview-agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 9px;
+}
+.overview-agent img {
+  border: 1px solid rgba(var(--agent-accent-rgb), .65);
+  border-radius: 8px;
+  object-fit: cover;
+}
+.overview-agent strong, .overview-agent small { display: block; }
+.overview-agent strong { color: var(--agent-soft); font-size: 14px; }
+.overview-agent small { margin-top: 2px; color: var(--muted); font-size: 11px; }
+.highlights-group h4 {
+  margin: 5px 8px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.highlights-group + .highlights-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.highlight-links { margin: 0; padding: 0; list-style: none; }
+.highlight-links a { color: var(--ink); }
+.highlight-links a span { flex: none; color: var(--agent-accent); }
+
+.project-feed, .project-card, .research-item { scroll-margin-top: 96px; }
+.project-card {
+  display: grid;
+  grid-template-columns: clamp(128px, 15vw, 188px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 15px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color .2s ease;
+}
+.project-card:hover, .project-card:focus-within {
+  border-color: rgba(var(--agent-accent-rgb), .55);
+}
+.project-card.is-highlighted :is(.project-eyebrow, .project-links a) { color: var(--agent-accent); }
+.project-image-wrap {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.project-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-card.is-highlighted .project-image-wrap { border-color: rgba(var(--agent-accent-rgb), .62); }
 .project-body {
-  flex: 1;
+  min-width: 0;
+}
+.project-body h3 {
+  margin: 4px 0 0;
+  font: 700 clamp(23px, 2.25vw, 30px)/1.06 'Barlow Condensed', sans-serif;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.project-body > p {
+  max-width: 74ch;
+  margin: 6px 0 11px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tag-row span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(var(--surface-rgb), .48);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .04em;
 }
 .project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  margin-top: auto;
+  gap: 8px 14px;
 }
 .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
 }
-.project-footer-stacked .project-links { flex-basis: 100%; }
 .project-links a {
   color: var(--ink);
   font-size: 12px;
   font-weight: 600;
 }
 .project-links a:hover, .project-links a:focus-visible { text-decoration: underline; }
+@media (max-width: 920px) {
+  .work-layout { grid-template-columns: minmax(0, 1fr); }
+  .work-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .work-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .project-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
 
 .research-section {
   padding: clamp(56px, 7vw, 100px) 0;
@@ -367,25 +621,40 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
   scroll-margin-top: 78px;
 }
 .research-list {
+  display: grid;
+  gap: 10px;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
 .research-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px 32px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 14px 24px;
+  padding: clamp(16px, 2.1vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(105deg, rgba(var(--agent-accent-rgb), .105), transparent 65%), var(--panel);
+  transition: border-color .2s ease;
 }
+.research-item:hover, .research-item:focus-within { border-color: rgba(var(--agent-accent-rgb), .55); }
 .research-status {
-  margin: 0 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
   color: var(--agent-accent);
   font-size: 11px;
   letter-spacing: .1em;
   text-transform: uppercase;
+}
+.research-status::before {
+  content: '';
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .research-item h3 {
   margin: 0;
@@ -400,6 +669,157 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
 }
 .research-link {
   justify-self: start;
+}
+.project-card.is-highlighted, .research-item.is-highlighted {
+  background: linear-gradient(145deg, rgba(var(--agent-accent-rgb), .16), transparent 75%), var(--panel);
+  border-color: var(--agent-accent);
+}
+.project-card.is-highlighted h3, .research-item.is-highlighted h3 {
+  color: var(--agent-soft);
+  -webkit-text-stroke: .35px currentColor;
+}
+
+.about-section, .contact-section {
+  padding-block: clamp(50px, 6vw, 86px);
+  scroll-margin-top: 42px;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+}
+.profile-card, .experience-card, .contact-card {
+  min-width: 0;
+  padding: clamp(18px, 2.6vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.profile-card {
+  background: linear-gradient(132deg, rgba(var(--agent-accent-rgb), .16), transparent 72%), var(--panel);
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.profile-header h2, .contact-copy h2 {
+  font-size: clamp(35px, 4.5vw, 54px);
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+.profile-portrait {
+  --portrait-shape: polygon(0 0, 80% 0, 100% 18%, 100% 100%, 20% 100%, 0 82%);
+  flex: 0 0 82px;
+  height: 92px;
+  padding: 2px;
+  background: var(--agent-accent);
+  clip-path: var(--portrait-shape);
+}
+.profile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: var(--portrait-shape);
+}
+.profile-copy, .contact-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.profile-copy { margin: 18px 0; }
+.profile-copy p { margin: 0; }
+.profile-copy p + p { margin-top: 10px; }
+.profile-links, .experience-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.experience-header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.experience-header h3 {
+  font: 700 28px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+.experience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.experience-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.experience-item:last-child { padding-bottom: 0; }
+.experience-period {
+  justify-self: start;
+  padding: 5px 8px;
+  background: rgba(var(--agent-accent-rgb), .13);
+  color: var(--agent-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+.experience-details h4 {
+  margin: 0;
+  font: 700 22px/1.1 'Barlow Condensed', sans-serif;
+}
+.experience-details strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--agent-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.experience-details p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 330px);
+  align-items: center;
+  gap: 22px;
+  background: linear-gradient(115deg, rgba(var(--agent-accent-rgb), .19), transparent 74%), var(--panel);
+}
+.contact-copy p { margin: 12px 0 0; }
+.contact-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.contact-channels .panel-link { justify-content: space-between; }
+a.contact-email {
+  grid-column: 1 / -1;
+  border-color: var(--agent-accent);
+  background: var(--agent-accent);
+  color: #15121a;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+}
+a.contact-email span { color: inherit; }
+a.contact-email:hover, a.contact-email:focus-visible { background: var(--agent-soft); }
+@media (max-width: 920px) {
+  .about-section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .contact-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  .experience-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 @media (max-width: 820px) {
   .main-nav:not(.open) { visibility: hidden; }
