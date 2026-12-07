@@ -40,10 +40,11 @@ const featuredProjects = [
 ];
 
 const experience = [
-  { period: '2026 — PRESENT', title: 'M.S. in Computer Science', place: 'Georgia Tech · Online', copy: 'Computing Systems specialization, with graduation expected in May 2028.' },
+  { period: '2026 — PRESENT', title: 'M.S. in Computer Science', place: 'Georgia Institute of Technology', copy: 'Artifical Intelligence specialization, with graduation expected in May 2028.' },
   { period: '2026 — PRESENT', title: 'Technical Advisor', place: 'Quantum Computing Science Association at UCLA', copy: 'Advise current developers on architecture, deployment, and technical decisions for event platforms and internal tools.' },
+  { period: '2022 — 2026', title: 'B.S. in Computer Science', place: 'University of California, Los Angeles', copy: 'Graduated with a focus on computer science fundamentals and research experience in AI and quantum computing.' },
   { period: '2025 — 2026', title: 'Web Development Tech Lead', place: 'Quantum Computing Student Association at UCLA', copy: 'Led development of the UCLA QCSA and Quantum Device Consortium websites and built registration and payment workflows for quantum events.' },
-  { period: '2024 — 2025', title: 'Software Developer Intern', place: 'UCLA Health', copy: 'Built an AI-assisted tool that digitized handwritten blood pressure records and presented it to UCLA Health executives.' },
+  { period: '2024 — 2025', title: 'Software Developer Intern', place: 'University of California, Los Angeles Health', copy: 'Built an AI-assisted tool that digitized handwritten blood pressure records and presented it to UCLA Health executives.' },
 ];
 
 const skills = [
