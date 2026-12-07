@@ -34,7 +34,7 @@ export const papers = [
   {
     id: 'taglish-morphology',
     title: '[Morphology] Taglish: A Mixed-Code Language of English and Tagalog',
-    status: 'Research report',
+    status: 'Linguistics Class Research Paper',
     blurb: 'The Taglish phrase “nag-te-text” shows how English verbs take on Tagalog affixes and sound patterns in everyday speech.',
     summary: [
       'Taglish: a mixture of two languages consisting of English and Tagalog, is a convenient way of speaking both '
@@ -58,7 +58,7 @@ export const papers = [
   {
     id: 'web-agent-privacy',
     title: 'Attack to LLM-based Web Agent to cause PII Leakage/Phishing/Malicious Behavior',
-    status: 'Research report',
+    status: 'Class Research Paper',
     blurb: 'What protections keep browser-based AI assistants from accidentally exposing personal information as they carry out tasks on websites?',
     summary: [
       'This report examines privacy risks for large language model agents acting on websites and assesses protections '
@@ -71,7 +71,7 @@ export const papers = [
   {
     id: 'hand-gesture-classification',
     title: 'Dynamic Hand Gesture Classification',
-    status: '2024 · UCLA course report',
+    status: 'Class Research Paper',
     blurb: 'Three deep learning approaches track hand motion over time to distinguish gestures that look alike in a single frame.',
     summary: [
       'Hand gestures are a form of non-verbal communication that conveys information and emotion through the motion of '
