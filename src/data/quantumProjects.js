@@ -11,7 +11,6 @@ export const quantumProjects = [
     tags: ['Next.js', 'Supabase', 'Stripe'],
     image: qdcImage,
     imageAlt: 'Quantum Device Consortium homepage',
-    tone: 'clove',
     website: 'https://qdc-qcsa.org/',
     repository: 'https://github.com/qcsa-at-ucla/qdc'
   },
@@ -23,7 +22,6 @@ export const quantumProjects = [
     tags: ['Next.js', 'TypeScript', 'Supabase'],
     image: qcsaUclaImage,
     imageAlt: 'Quantum Computing Student Association at UCLA homepage',
-    tone: 'reyna',
     website: 'https://www.qcsa-ucla.org/',
     repository: 'https://github.com/qcsa-at-ucla/qcsa'
   },
@@ -35,7 +33,6 @@ export const quantumProjects = [
     tags: ['Next.js', 'TypeScript', 'Cloudflare Pages'],
     image: qcsaNonprofitImage,
     imageAlt: 'Quantum Computing Science Association nonprofit homepage',
-    tone: 'sage',
     website: 'https://qcsa.org/',
     repository: 'https://github.com/QuantumComputingScienceAssociation/QCSA'
   }
