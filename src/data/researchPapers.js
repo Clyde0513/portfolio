@@ -28,7 +28,7 @@ export const papers = [
         + 'hybrid model combined features from two classical neural networks with quantum layers to estimate binding energy.',
     ],
     links: [
-      { label: 'Read on OpenReview', href: 'https://openreview.net/pdf?id=vmma8SnJh6' },
+      { label: 'Read on OpenReview (PDF)', href: 'https://openreview.net/pdf?id=vmma8SnJh6' },
       { label: 'View workshop program', href: 'https://satquml.github.io/' },
       { label: 'View code on GitHub', href: 'https://github.com/sanskriti-ss/bindingaffinity' },
     ],
@@ -55,7 +55,7 @@ export const papers = [
         + 'the morphological structure of Taglish influences their proficiency in either languages.',
     ],
     links: [
-      { label: 'Read the paper on GitHub', href: 'https://github.com/Clyde0513/Morphology-Paper/blob/main/Complete%20Paper_%20Morphology%20Research%20on%20Taglish.pdf' },
+      { label: 'Read the paper on GitHub (PDF)', href: 'https://github.com/Clyde0513/Morphology-Paper/blob/main/Complete%20Paper_%20Morphology%20Research%20on%20Taglish.pdf' },
     ],
   },
   {

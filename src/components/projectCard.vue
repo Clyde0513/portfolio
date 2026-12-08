@@ -29,25 +29,26 @@
                 <div class="project-card"
                      v-for="(item, index) in projects"
                      :key="item.id"
+                     :id="String(item.id)"
                      :style="{ animationDelay: index * 0.08 + 's' }"
                      :class="{ active: activeIndex === index }">
 
                     <!-- Collapsed header -->
-                    <div class="card-header" @click="toggleProject(index)">
+                    <button type="button" class="card-header" :aria-expanded="activeIndex === index" :aria-controls="`details-${index}`" @click="toggleProject(index)">
                         <img v-if="item.Image" :src="item.Image" alt="" class="card-thumbnail">
-                        <div class="card-meta">
+                        <span class="card-meta">
                             <span class="project-number">{{ String(index + 1).padStart(2, '0') }}</span>
                             <span class="project-title">{{ item.Title.replace(/^Project \d+:\s*/, '') }}</span>
-                        </div>
+                        </span>
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
-                    </div>
+                    </button>
 
                     <!-- Expanded content -->
                     <transition name="slide-fade" @enter="startTransition" @leave="endTransition">
                         <div v-show="activeIndex === index"
-                             class="dropdown-content"
+                             :id="`details-${index}`" class="dropdown-content"
                              :class="{ visible: activeIndex === index }"
                              @click.stop>
 
@@ -135,7 +136,7 @@ export default {
                     Link: project.repository
                 })),
                 {
-                    id: 1,
+                    id: "fitica",
                     Title: "Fitica · iOS Fitness App",
                     Image: home_page,
                     Image1: creation_workout,
@@ -261,6 +262,11 @@ export default {
         }
     },
     mounted() {
+        const projectIndex = this.projects.findIndex(project => '#' + project.id === this.$route.hash);
+        if (projectIndex >= 0) {
+            this.activeIndex = projectIndex;
+            this.$nextTick(() => document.getElementById(String(this.projects[projectIndex].id))?.querySelector('button')?.focus());
+        }
         this.initParticles();
         window.addEventListener('scroll', this.updateScrollProgress);
         this.theme = localStorage.getItem('theme') || 'dark';
@@ -541,6 +547,12 @@ export default {
    Card Header
    ===================== */
 .card-header {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 0.9rem;

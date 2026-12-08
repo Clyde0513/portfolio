@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import fit4youImage from '../assets/home_page.png';
 import quantumImage from '../assets/qubits.png';
 import datafestImage from '../assets/datafest.png';
@@ -59,7 +59,21 @@ const skills = [
   { group: 'FOUNDATIONS', items: ['Full-stack systems', 'Machine learning', 'Quantum computing', 'Linguistics', 'Human-computer interaction'] }
 ];
 
-const selectAgent = (agent) => { activeAgent.value = agent; };
+const menuButton = ref(null);
+const firstNavLink = ref(null);
+async function toggleNav() {
+  mobileNavOpen.value = !mobileNavOpen.value;
+  if (mobileNavOpen.value) {
+    await nextTick();
+    firstNavLink.value?.focus();
+  }
+}
+function dismissNav() {
+  if (mobileNavOpen.value) {
+    closeNav();
+    menuButton.value?.focus();
+  }
+}
 const closeNav = () => { mobileNavOpen.value = false; };
 const updateScroll = () => { scrolled.value = window.scrollY > 24; };
 
@@ -68,22 +82,24 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
 </script>
 
 <template>
-  <main class="portfolio" :data-agent="activeAgent.name.toLowerCase()" :style="themeVars">
+  <div class="portfolio" :data-agent="activeAgent.name.toLowerCase()" :style="themeVars">
     <div class="grain" aria-hidden="true"></div>
 
-    <header class="site-header" :class="{ scrolled }">
-      <a class="brand" href="#top" aria-label="Clyde Villacrusis, home" @click="closeNav">
-        <span class="brand-mark">CV</span>
-        <span class="brand-copy"><strong>Clyde Villacrusis</strong><small>Developer · Researcher</small></span>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header @keydown.esc="dismissNav" class="site-header" :class="{ scrolled }">
+      <a class="brand" href="#top" @click="closeNav">
+        <span class="brand-mark" aria-hidden="true">CV</span><span class="sr-only">Clyde Villacrusis, home</span>
+        <span class="brand-copy" aria-hidden="true"><strong>Clyde Villacrusis</strong><small>Developer · Researcher</small></span>
       </a>
-      <button class="menu-toggle" type="button" :aria-expanded="mobileNavOpen" aria-label="Toggle navigation" @click="mobileNavOpen = !mobileNavOpen"><span></span><span></span></button>
-      <nav class="main-nav" :class="{ open: mobileNavOpen }" aria-label="Main navigation">
-        <a href="#work" @click="closeNav">Work</a><a href="#research" @click="closeNav">Research</a><a href="#about" @click="closeNav">About</a><a href="#contact" @click="closeNav">Contact</a>
+      <button ref="menuButton" class="menu-toggle" aria-controls="main-navigation" type="button" :aria-expanded="mobileNavOpen" aria-label="Toggle navigation" @click="toggleNav"><span></span><span></span></button>
+      <nav id="main-navigation" class="main-nav" :class="{ open: mobileNavOpen }" aria-label="Main navigation">
+        <a ref="firstNavLink" href="#work" @click="closeNav">Work</a><a href="#research" @click="closeNav">Research</a><a href="#about" @click="closeNav">About</a><a href="#contact" @click="closeNav">Contact</a>
       </nav>
-      <a class="header-status" href="mailto:ivillacrusis3@gatech.edu"><span></span> Open to opportunities</a>
+      <a class="header-status" href="mailto:ivillacrusis3@gatech.edu"><span></span> Open to opportunities<span class="sr-only"> — email Clyde (opens your mail app)</span></a>
     </header>
 
-    <section id="top" class="hero section-shell">
+    <main id="main-content" tabindex="-1">
+    <section tabindex="-1" id="top" class="hero section-shell">
       <div class="hero-copy">
         <div class="queue-label"><span>PLAYER CARD</span><span>Bay Area · PST</span></div>
         <p class="kicker">HELLO, I’M CLYDE (add me on val too: clyde IU STAN#iu13)</p>
@@ -94,16 +110,16 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
         </h1>
         <p class="hero-intro"><strong>Computer Science</strong> &amp; Linguistics graduate from UCLA, now pursuing an M.S. at Georgia Tech. I work across full-stack engineering, AI, and quantum computing.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">View selected work <span>↘</span></a>
+          <a class="button button-primary" href="#work">Explore selected projects <span aria-hidden="true">↘</span></a>
           <div class="hero-document-links">
             <a class="button button-ghost" href="https://drive.google.com/file/d/1zvQ5qNPD8jVhOXbjH_Ek0ZwptB2Qh6tg/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="https://drive.google.com/file/d/10oQjbHweIGsOqsK8_pGTT9ajQ7Ma6Yao/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="https://drive.google.com/file/d/10oQjbHweIGsOqsK8_pGTT9ajQ7Ma6Yao/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (curriculum vitae)</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="player-note"><span class="player-note-year">’20</span><div><small>PLAYING SINCE</small><strong>Clove · Reyna · Sage</strong></div></div>
       </div>
 
-      <div class="agent-stage" :aria-label="`${activeAgent.name}, ${activeAgent.role}`">
+      <div class="agent-stage">
         <div class="stage-grid" aria-hidden="true"></div><div class="stage-number" aria-hidden="true">{{ activeAgent.name.slice(0, 2).toUpperCase() }}</div>
         <transition name="agent-swap" mode="out-in"><img v-if="activeAgent" :key="activeAgent.name" class="agent-portrait" :src="activeAgent.image" :alt="`${activeAgent.name} character artwork`"></transition>
         <div class="agent-caption">
@@ -115,17 +131,19 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
         </div>
       </div>
 
-      <div class="agent-select" role="group" aria-label="Choose an agent theme">
-        <button v-for="agent in agents" :key="agent.name" class="agent-option" :class="{ active: activeAgent.name === agent.name }" type="button" :aria-label="`${agent.name}, ${agent.role}`" :aria-pressed="activeAgent.name === agent.name" @click="selectAgent(agent)">
-          <img :src="agent.icon" alt=""><span><strong>{{ agent.name }}</strong><small>{{ agent.role }}</small></span>
-        </button>
-      </div>
+      <fieldset class="agent-select">
+        <legend class="sr-only">Choose an agent theme and portfolio highlights</legend>
+        <label v-for="agent in agents" :key="agent.name" class="agent-option" :class="{ active: activeAgent.name === agent.name }">
+          <input v-model="activeAgent" type="radio" name="agent-theme" :value="agent" :aria-labelledby="`agent-label-${agent.name}`">
+          <img :src="agent.icon" alt=""><span :id="`agent-label-${agent.name}`"><strong>{{ agent.name }}</strong><small>{{ agent.role }}</small></span>
+        </label>
+      </fieldset>
     </section>
 
-    <section id="work" class="work-section section-shell" aria-labelledby="work-heading">
+    <section tabindex="-1" id="work" class="work-section section-shell" aria-labelledby="work-heading">
       <div class="section-heading featured-section-heading">
         <h2 id="work-heading" class="kicker featured-section-title">Selected Projects</h2>
-        <router-link class="panel-link" to="/projects">View all projects <span aria-hidden="true">↗</span></router-link>
+        <router-link class="panel-link" to="/projects">Project archive <span aria-hidden="true">↗</span></router-link>
       </div>
       <div class="work-layout">
         <aside class="work-sidebar" aria-label="Portfolio overview and highlights">
@@ -160,8 +178,8 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
             </div>
           </section>
         </aside>
-        <div id="project-feed" class="project-feed" tabindex="-1">
-          <article
+        <ul id="project-feed" aria-labelledby="work-heading" class="project-feed" tabindex="-1">
+          <li
             v-for="project in featuredProjects"
             :id="`project-${project.id}`"
             :key="project.id"
@@ -177,21 +195,21 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
               <div class="project-footer">
                 <div class="tag-row"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
                 <div class="project-links">
-                  <a v-if="project.website" :href="project.website" target="_blank" rel="noopener noreferrer" :aria-label="`Visit the ${project.title} website`">Website ↗</a>
-                  <a v-if="project.repository" :href="project.repository" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${project.title} on GitHub`">GitHub ↗</a>
-                  <router-link v-else to="/projects" :aria-label="`Read about ${project.title}`">Details ↗</router-link>
+                  <a v-if="project.website" :href="project.website" target="_blank" rel="noopener noreferrer">Website<span class="sr-only"> for {{ project.title }}</span> <span aria-hidden="true">↗</span></a>
+                  <a v-if="project.repository" :href="project.repository" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for {{ project.title }}</span> <span aria-hidden="true">↗</span></a>
+                  <router-link v-else :to="{ path: '/projects', hash: `#${project.id}` }">{{ project.title }} project details <span aria-hidden="true">↗</span></router-link>
                 </div>
               </div>
             </div>
-          </article>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="research" class="research-section section-shell" aria-labelledby="research-heading">
+    <section tabindex="-1" id="research" class="research-section section-shell" aria-labelledby="research-heading">
       <div class="section-heading featured-section-heading">
         <h2 id="research-heading" class="kicker featured-section-title">Research</h2>
-        <router-link class="panel-link" to="/research">View all research <span aria-hidden="true">↗</span></router-link>
+        <router-link class="panel-link" to="/research">Research archive <span aria-hidden="true">↗</span></router-link>
       </div>
       <ul class="research-list">
         <li
@@ -210,15 +228,14 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
           <a
             class="panel-link research-link"
             :href="paper.links[0].href"
-            :aria-label="`${paper.links[0].label} for ${paper.title}`"
             target="_blank"
             rel="noopener noreferrer"
-          >{{ paper.links[0].label }} <span aria-hidden="true">↗</span></a>
+          >{{ paper.links[0].label }}<span class="sr-only"> — {{ paper.title }}</span> <span aria-hidden="true">↗</span></a>
         </li>
       </ul>
     </section>
 
-    <section id="about" class="about-section section-shell" aria-labelledby="about-heading">
+    <section tabindex="-1" id="about" class="about-section section-shell" aria-labelledby="about-heading">
       <div class="profile-card">
         <div class="profile-header">
           <div class="profile-portrait"><img :src="profileImage" alt="Clyde Villacrusis" width="78" height="88" loading="lazy"></div>
@@ -252,26 +269,27 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
     </section>
 
     <section class="arsenal-section section-shell">
-      <div class="section-heading compact"><div><p class="kicker"></p><h2>Tools I Use </h2></div></div>
+      <div class="section-heading compact"><div><h2>Tools I Use </h2></div></div>
       <div class="skill-grid"><div v-for="skill in skills" :key="skill.group" class="skill-column"><span>{{ skill.group }}</span><p v-for="item in skill.items" :key="item">{{ item }}</p></div></div>
     </section>
 
-    <section id="contact" class="contact-section section-shell" aria-labelledby="contact-heading">
+    <section tabindex="-1" id="contact" class="contact-section section-shell" aria-labelledby="contact-heading">
       <div class="contact-card">
         <div class="contact-copy">
           <h2 id="contact-heading">Contact</h2>
           <p>I’m open to software engineering roles and research collaborations.</p>
         </div>
         <div class="contact-channels">
-          <a class="panel-link contact-email" href="mailto:ivillacrusis3@gatech.edu">Email me <span aria-hidden="true">↗</span></a>
+          <a class="panel-link contact-email" href="mailto:ivillacrusis3@gatech.edu">Email me<span class="sr-only"> (opens your mail app)</span> <span aria-hidden="true">↗</span></a>
           <a class="panel-link" href="https://github.com/Clyde0513" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a class="panel-link" href="https://www.linkedin.com/in/clydevillacrusis/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <footer class="site-footer section-shell"><a class="brand" href="#top"><span class="brand-mark">CV</span><span class="brand-copy"><strong>Clyde Villacrusis</strong><small>Designed &amp; built with intention.</small></span></a><p>Inspired by the game I’ve loved since 2020.</p><span>© {{ new Date().getFullYear() }}</span></footer>
-  </main>
+    </main>
+    <footer class="site-footer section-shell"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">CV</span><span class="sr-only">Clyde Villacrusis, home</span><span class="brand-copy" aria-hidden="true"><strong>Clyde Villacrusis</strong><small>Designed &amp; built with intention.</small></span></a><p>Inspired by the game I’ve loved since 2020.</p><span>© {{ new Date().getFullYear() }}</span></footer>
+  </div>
 </template>
 
 <style scoped>
@@ -307,7 +325,7 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
 }
 .portfolio *,.portfolio *::before,.portfolio *::after{box-sizing:border-box}.portfolio a{color:inherit;text-decoration:none}.portfolio button{font:inherit}.grain{position:fixed;inset:0;z-index:20;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}.section-shell{width:min(1240px,calc(100% - 64px));margin:0 auto}
 
-.site-header{position:fixed;inset:0 0 auto;z-index:30;height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(32px,calc((100vw - 1240px)/2));border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease}.site-header.scrolled{background:rgba(var(--surface-rgb),.94);border-color:var(--line);backdrop-filter:blur(16px)}.brand{display:inline-flex;align-items:center;gap:12px;width:max-content}.brand-mark{display:grid;place-items:center;width:38px;height:38px;color:#101016;background:var(--agent-accent);font:700 19px/1 'Barlow Condensed',sans-serif;clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);transition:background .35s ease}.brand-copy{display:flex;flex-direction:column;gap:2px}.brand-copy strong{font:700 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.brand-copy small{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.main-nav{display:flex;align-items:center;gap:34px}.main-nav a{position:relative;color:#c7c4cd;font-size:12px;letter-spacing:.11em;text-transform:uppercase}.main-nav a::after{content:'';position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:var(--agent-accent);transition:right .2s ease}.main-nav a:hover::after{right:0}.header-status{justify-self:end;display:flex;align-items:center;gap:9px;font-size:11px;color:#c8c5ce;letter-spacing:.08em;text-transform:uppercase}.header-status span,.availability i{width:7px;height:7px;border-radius:50%;background:#5cf0bc;box-shadow:0 0 0 4px rgba(92,240,188,.10)}.menu-toggle{display:none}
+.site-header{position:fixed;inset:0 0 auto;z-index:30;height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(32px,calc((100vw - 1240px)/2));border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease}.site-header.scrolled{background:rgba(var(--surface-rgb),.94);border-color:var(--line);backdrop-filter:blur(16px)}.brand{display:inline-flex;align-items:center;gap:12px;width:max-content}.brand-mark{display:grid;place-items:center;width:38px;height:38px;color:#101016;background:var(--agent-accent);font:700 19px/1 'Barlow Condensed',sans-serif;clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);transition:background .35s ease}.brand-copy{display:flex;flex-direction:column;gap:2px}.brand-copy strong{font:700 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.brand-copy small{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.main-nav{display:flex;align-items:center;gap:34px}.main-nav a{position:relative;color:#c7c4cd;font-size:12px;letter-spacing:.11em;text-transform:uppercase}.main-nav a::after{content:'';position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:var(--agent-accent);transition:right .2s ease}.main-nav a:hover::after{right:0}.header-status{justify-self:end;display:flex;align-items:center;gap:9px;font-size:11px;color:#c8c5ce;letter-spacing:.08em;text-transform:uppercase}.header-status > span:first-child,.availability i{width:7px;height:7px;border-radius:50%;background:#5cf0bc;box-shadow:0 0 0 4px rgba(92,240,188,.10)}.menu-toggle{display:none}
 
 .hero{position:relative;min-height:820px;height:100vh;max-height:980px;display:grid;grid-template-columns:minmax(0,.93fr) minmax(430px,.86fr) 180px;align-items:center;gap:34px;padding-top:78px}.hero-copy{position:relative;z-index:5;padding-top:28px}.queue-label{display:flex;align-items:center;justify-content:space-between;width:min(480px,100%);padding-bottom:13px;border-bottom:1px solid var(--line);color:#777582;font:700 10px/1 'DM Sans',sans-serif;letter-spacing:.16em}.kicker{margin:0 0 18px;color:var(--agent-accent);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:color .35s ease}.hero .kicker{margin-top:30px}h1,h2,h3{margin:0}h1,h2{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;text-transform:uppercase}h1{max-width:690px;line-height:.86;letter-spacing:-.035em}h1 em,h2 em{color:transparent;-webkit-text-stroke:1px rgba(244,241,232,.62);font-style:normal}.hero-intro{max-width:610px;margin:30px 0 0;color:#afacb6;font-size:16px;line-height:1.75}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:0 21px;border:1px solid var(--line);cursor:pointer;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:600;transition:transform .2s ease,background .2s ease,border-color .2s ease}.button:hover{transform:translateY(-2px)}.button-primary{color:#111118!important;border-color:var(--agent-accent);background:var(--agent-accent)}.button-ghost{color:var(--ink);background:transparent}.button-ghost:hover{border-color:var(--agent-accent)}.player-note{display:flex;align-items:center;gap:13px;margin-top:38px;color:var(--muted)}.player-note-year{font:700 35px/1 'Barlow Condensed',sans-serif;color:var(--agent-accent)}.player-note div{display:flex;flex-direction:column;gap:4px}.player-note small{font-size:9px;letter-spacing:.15em}.player-note strong{color:#d5d2dc;font-size:12px;font-weight:500}
 
@@ -317,7 +335,7 @@ onUnmounted(() => { window.removeEventListener('scroll', updateScroll); });
 
 .arsenal-section{border-top:1px solid var(--line)}.section-heading.compact{align-items:center}.availability{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.skill-column{min-height:250px;padding:28px 32px;border-right:1px solid var(--line);background:linear-gradient(145deg,rgba(var(--agent-accent-rgb),.035),transparent)}.skill-column:last-child{border-right:0}.skill-column>span{display:block;margin-bottom:25px;color:var(--agent-accent);font-size:9px;letter-spacing:.2em}.skill-column p{margin:0;padding:8px 0;color:#cbc8d1;font:700 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 
-.site-footer{min-height:130px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:34px;border-top:1px solid var(--line);color:#74717d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.site-footer .brand-copy strong{color:#d0cdd5}
+.site-footer{min-height:130px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:34px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}.site-footer .brand-copy strong{color:#d0cdd5}
 
 @media(max-width:1050px){.hero{grid-template-columns:minmax(0,.9fr) minmax(370px,.75fr)}.agent-select{position:absolute;right:10px;bottom:16px;flex-direction:row}.agent-option{width:58px;height:58px;display:block;padding:0}.agent-option img{width:58px;height:58px}.agent-option>span{display:none}}
 @media(max-width:820px){.section-shell{width:min(100% - 36px,680px)}.site-header{height:68px;grid-template-columns:1fr auto;padding:0 18px}.site-header .brand-copy,.header-status{display:none}.menu-toggle{position:relative;z-index:3;display:grid;gap:6px;width:42px;height:42px;padding:12px 9px;color:var(--ink);background:transparent;border:1px solid var(--line)}.menu-toggle span{display:block;height:1px;background:currentColor}.main-nav{position:fixed;inset:68px 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 18px 22px;background:rgba(var(--surface-rgb),.98);border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .25s ease}.main-nav.open{transform:translateY(0)}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:112px;padding-bottom:62px}.queue-label{width:100%}.hero-copy{padding:0}.hero-intro{font-size:14px}.agent-stage{order:-1;height:400px;min-height:0;margin:-25px -22px 20px}.agent-stage::before,.stage-grid{inset:2% 5% 4%}.stage-number{top:6%;left:4%;font-size:170px}.agent-portrait{width:122%;height:106%;left:-11%;bottom:-1%}.agent-select{position:static;order:-1;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px}.agent-option{width:auto;height:56px;display:grid;grid-template-columns:50px 1fr}.agent-option img{width:50px;height:54px}.agent-option>span{display:flex}.agent-option strong{font-size:15px}.agent-option small{font-size:7px}.work-section,.arsenal-section{padding-top:85px;padding-bottom:85px}.section-heading{align-items:flex-start}.skill-grid{grid-template-columns:1fr}.skill-column{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.skill-column:last-child{border-bottom:0}.site-footer{grid-template-columns:1fr auto}.site-footer>p{display:none}}
@@ -822,9 +840,17 @@ a.contact-email:hover, a.contact-email:focus-visible { background: var(--agent-s
   .experience-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 @media (max-width: 820px) {
-  .main-nav:not(.open) { visibility: hidden; }
+  .main-nav:not(.open) { display: none; }
 }
 @media (max-width: 680px) {
   .research-item { grid-template-columns: 1fr; }
 }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.skip-link { position:fixed; left:1rem; top:1rem; z-index:40; padding:.75rem 1rem; background:var(--panel); transform:translateY(-200%); }
+.skip-link:focus { transform:none; }
+.agent-select { margin-inline:0; padding:0; min-width:0; border:0; }
+.agent-option input { position:absolute; z-index:1; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.portfolio :focus-visible, .agent-option:has(input:focus-visible) { outline:3px solid var(--agent-soft); outline-offset:3px; }
+.project-feed { margin:0; padding:0; list-style:none; }
+.portfolio :is(a, button, input, [tabindex]):focus { scroll-margin-block-start:96px; }
 </style>

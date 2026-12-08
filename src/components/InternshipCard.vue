@@ -31,23 +31,23 @@
                      :style="{ animationDelay: index * 0.12 + 's' }"
                      :class="{ active: activeIndex === index }">
 
-                    <div class="card-header" @click="toggleInternship(index)">
-                        <img v-if="internship.logo" :src="internship.logo" :alt="internship.company" class="company-logo">
-                        <div class="card-meta">
+                    <button type="button" class="card-header" :aria-expanded="activeIndex === index" :aria-controls="`details-${index}`" @click="toggleInternship(index)">
+                        <img v-if="internship.logo" :src="internship.logo" alt="" class="company-logo">
+                        <span class="card-meta">
                             <span class="company-name">{{ internship.company }}</span>
                             <span class="position-title">{{ internship.position }}</span>
-                        </div>
-                        <div class="card-right">
+                        </span>
+                        <span class="card-right">
                             <span class="date-badge">{{ internship.period }}</span>
                             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                 <polyline points="6 9 12 15 18 9"/>
                             </svg>
-                        </div>
-                    </div>
+                        </span>
+                    </button>
 
                     <transition name="slide-fade" @enter="startTransition" @leave="endTransition">
                         <div v-show="activeIndex === index"
-                             class="dropdown-content"
+                             :id="`details-${index}`" class="dropdown-content"
                              :class="{ visible: activeIndex === index }"
                              @click.stop>
                             <ul class="description-list">
@@ -517,6 +517,12 @@ export default {
    Card Header
    ===================== */
 .card-header {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 1rem;
